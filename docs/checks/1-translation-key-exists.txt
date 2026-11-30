@@ -1,0 +1,27 @@
+$ git diff
+diff --git a/snippets/product-card.liquid b/snippets/product-card.liquid
+index f0d1051..c2f576c 100644
+--- a/snippets/product-card.liquid
++++ b/snippets/product-card.liquid
+@@ -39,7 +39,7 @@
+     when 'Jacket'
+       assign category = 'products.category.jacket' | t
+     when 'Tent'
+-      assign category = 'products.category.tent' | t
++      assign category = 'products.category.tnet' | t
+     when 'Boots'
+       assign category = 'products.category.boots' | t
+     when 'Pack'
+
+$ shopify theme check
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+ info
+  :\Users\gwiny\trailhead-gear-theme\snippets\product-card.liquid
+  [error]: TranslationKeyExists
+  'products.category.tnet' does not have a matching entry in
+  'locales/en.default.json'
+  42  assign category = 'products.category.tnet' | t
+ info
+  Theme Check Summary.
+  45 files inspected with 1 total offenses found across 1 files.
+  1 errors.

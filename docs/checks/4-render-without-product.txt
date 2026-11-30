@@ -1,0 +1,33 @@
+$ git diff
+diff --git a/sections/collection.liquid b/sections/collection.liquid
+index 5f06927..105da22 100644
+--- a/sections/collection.liquid
++++ b/sections/collection.liquid
+@@ -32,7 +32,7 @@
+           endif
+         -%}
+         <li class="product-grid__item">
+-          {% render 'product-card', product: product, eager: eager %}
++          {% render 'product-card', eager: eager %}
+         </li>
+       {%- else -%}
+         <li class="product-grid__empty">{{ 'collections.empty' | t }}</li>
+
+$ shopify theme check
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+ success
+  Theme Check Summary.
+  45 files inspected with no offenses found.
+
+The terminal passes it. What caught it: the VS Code Shopify Liquid extension
+(shopify.theme-check-vscode v3.11.16), in the Problems panel for
+sections/collection.liquid, which checks render arguments against the
+snippet's {% doc %} header:
+
+  [Warning] theme-check MissingRenderSnippetArguments, line 35:
+  Missing required argument 'product' in render tag for snippet 'product-card'.
+
+The CLI's Theme Check (CLI 5.0.1) runs no such check from the terminal, so this
+is also checked by reading every render against its @param list, and by opening
+the collection page in the theme dev preview: every card would be an empty
+placeholder with no title and no price.

@@ -1,0 +1,25 @@
+$ git diff
+diff --git a/snippets/product-card.liquid b/snippets/product-card.liquid
+index f0d1051..7ccfeb9 100644
+--- a/snippets/product-card.liquid
++++ b/snippets/product-card.liquid
+@@ -24,6 +24,7 @@
+   assign variant = product.selected_or_first_available_variant
+   assign image = variant.featured_image | default: product.featured_image
+   assign level = heading_level | default: 2
++  assign unused_label = product.vendor | upcase
+ 
+   assign loading = 'lazy'
+   if eager
+
+$ shopify theme check
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+ info
+  :\Users\gwiny\trailhead-gear-theme\snippets\product-card.liquid
+  [warning]: UnusedAssign
+  The variable 'unused_label' is assigned but not used
+  27  assign unused_label = product.vendor | upcase
+ info
+  Theme Check Summary.
+  45 files inspected with 1 total offenses found across 1 files.
+  1 warnings.

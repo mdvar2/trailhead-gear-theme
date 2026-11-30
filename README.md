@@ -203,7 +203,7 @@ check whether it is "in audit mode".
 | Theme Check doesn't check | How I check it |
 | --- | --- |
 | That a badge matches the stock table | The audit page, row by row against question 2, for all 30 products; and the threshold change to "5 or under". |
-| `render` arguments against the doc header: a missing, unknown or wrongly typed one passes in the terminal | Reading every `render` against the snippet's `@param` list; the VS Code Shopify Liquid extension's diagnostics; and opening each page. See "Checks I've seen fail" below for what caught a card rendered without its product. |
+| `render` arguments against the doc header: a missing, unknown or wrongly typed one passes in the terminal | **The VS Code Shopify Liquid extension caught it:** a card rendered without its `product` showed *MissingRenderSnippetArguments: Missing required argument 'product' in render tag for snippet 'product-card'* in the Problems panel, while `shopify theme check` said "no offenses". I don't rely on the extension alone either: I read every `render` against the snippet's `@param` list, and open each page in the preview, where a card with no product is an empty placeholder with no title and no price. |
 | `image_url` with no width or height | Reading every `image_url`, and checking the `srcset` in DevTools on a phone-sized window. |
 | That the right image size downloads | DevTools, Network tab, at phone, tablet and laptop widths. |
 | Eager and lazy | DevTools: `loading="eager"` on cards 1–4 only, on each page. |
@@ -211,6 +211,18 @@ check whether it is "in audit mode".
 | A long title breaking the grid | Looking at the trail map's card at 360px wide. |
 | That a translation reads right, and that plural forms are complete | Reading the locale file, and the audit page for products with 1 and 4 left. |
 | That the merchant's settings survived a merge | `git log --oneline --graph` and `git diff` on `config/settings_data.json` after merging `main`. |
+
+## Checks I've seen fail
+
+Each rule was broken on purpose, one at a time, and undone before the next. The full output is in
+[docs/checks](docs/checks).
+
+| Broken on purpose | What reported it |
+| --- | --- |
+| A translation key misspelt in the card (`products.category.tnet`) | `shopify theme check`: **TranslationKeyExists** (error) |
+| The card pulled in with `include` from a new snippet | `shopify theme check`: **DeprecatedTag** (warning), "Use the 'render' tag instead of 'include'" |
+| A variable assigned and never used | `shopify theme check`: **UnusedAssign** (warning) |
+| The card rendered without its `product` | `shopify theme check`: **no offenses**. The VS Code Shopify Liquid extension: **MissingRenderSnippetArguments**. See question 8. |
 
 ## Legacy
 
