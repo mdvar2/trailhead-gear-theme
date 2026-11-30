@@ -11,9 +11,10 @@
 
 {% paginate collection.products by 50 %}
   <div class="audit">
-    <h1 class="audit__title">
-      {{ 'audit.title' | t }}: {{ collection.title | escape }}
-    </h1>
+    <div>
+      <h1 class="audit__title">{{ 'audit.title' | t }}</h1>
+      <p class="audit__collection">{{ collection.title | escape }}</p>
+    </div>
 
     <div class="audit__scroll">
       <table class="audit__table">
@@ -25,6 +26,7 @@
             <th scope="col">{{ 'audit.columns.quantity' | t }}</th>
             <th scope="col">{{ 'audit.columns.policy' | t }}</th>
             <th scope="col">{{ 'audit.columns.available' | t }}</th>
+            <th scope="col">{{ 'audit.columns.price' | t }}</th>
             <th scope="col">{{ 'audit.columns.compare_at' | t }}</th>
             <th scope="col">{{ 'audit.columns.badges' | t }}</th>
           </tr>
@@ -51,17 +53,17 @@
                   {{ 'audit.no' | t }}
                 {%- endif -%}
               </td>
+              <td class="audit__number">{{ variant.price | money }}</td>
               <td class="audit__number">
-                {{- variant.price | money }}
                 {%- if variant.compare_at_price -%}
-                  / {{ variant.compare_at_price | money -}}
+                  {{ variant.compare_at_price | money }}
                 {%- endif -%}
               </td>
               <td>{% render 'stock-badges', variant: variant %}</td>
             </tr>
           {%- else -%}
             <tr>
-              <td colspan="8">{{ 'collections.empty' | t }}</td>
+              <td colspan="9">{{ 'collections.empty' | t }}</td>
             </tr>
           {%- endfor -%}
         </tbody>

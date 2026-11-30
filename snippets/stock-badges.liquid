@@ -35,7 +35,6 @@
   assign stock_badge = 'none'
   if variant.available == false
     assign stock_badge = 'sold_out'
-    assign on_sale = false
   elsif tracked
     if variant.inventory_policy == 'continue'
       if quantity <= 0

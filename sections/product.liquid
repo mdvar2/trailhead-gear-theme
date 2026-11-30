@@ -6,7 +6,20 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/product
 {% endcomment %}
 
-{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+
+  # One column on phones and tablets, two from 990px with a 2rem gap, inside
+  # the page margins, capped at the page width the merchant picks.
+  assign margins = settings.min_page_margin | default: 20 | times: 2
+  assign page_px = settings.max_page_width | remove: 'rem' | times: 16
+  assign widest_image = page_px | minus: margins | minus: 32 | divided_by: 2
+  assign two_column_minus = margins | plus: 32
+-%}
+
+{%- capture media_sizes -%}
+  (min-width: {{ page_px }}px) {{ widest_image }}px, (min-width: 990px) calc((100vw - {{ two_column_minus }}px) / 2), calc(100vw - {{ margins }}px)
+{%- endcapture -%}
 
 <div class="product">
   <div class="product__media">
@@ -22,7 +35,7 @@
         | image_url: width: 1440
         | image_tag:
           widths: '360, 540, 720, 960, 1200, 1440',
-          sizes: '(min-width: 1800px) 860px, (min-width: 990px) calc((100vw - 72px) / 2), calc(100vw - 40px)',
+          sizes: media_sizes,
           loading: loading,
           class: 'product__image'
       }}
@@ -188,6 +201,12 @@
 
   .related__item {
     min-width: 0;
+  }
+
+  @media (min-width: 750px) {
+    .related__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 990px) {

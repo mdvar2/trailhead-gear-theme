@@ -35,6 +35,15 @@
     assign card_class = card_class | append: ' product-card--sold-out'
   endunless
 
+  # sizes follows the grid: 2, 3 or 4 columns with 16px gaps inside the page
+  # margins, capped at the page width the merchant picks in the theme editor.
+  assign margins = settings.min_page_margin | default: 20 | times: 2
+  assign page_px = settings.max_page_width | remove: 'rem' | times: 16
+  assign widest_card = page_px | minus: margins | minus: 48 | divided_by: 4
+  assign laptop_minus = margins | plus: 48
+  assign tablet_minus = margins | plus: 32
+  assign phone_minus = margins | plus: 16
+
   case product.type
     when 'Jacket'
       assign category = 'products.category.jacket' | t
@@ -49,6 +58,10 @@
   endcase
 -%}
 
+{%- capture sizes -%}
+  (min-width: {{ page_px }}px) {{ widest_card }}px, (min-width: 990px) calc((100vw - {{ laptop_minus }}px) / 4), (min-width: 750px) calc((100vw - {{ tablet_minus }}px) / 3), calc((100vw - {{ phone_minus }}px) / 2)
+{%- endcapture -%}
+
 <article class="{{ card_class }}">
   <div class="product-card__media">
     {%- if image -%}
@@ -57,7 +70,7 @@
         | image_url: width: 840
         | image_tag:
           widths: '165, 240, 330, 420, 600, 840',
-          sizes: '(min-width: 1800px) 420px, (min-width: 990px) calc((100vw - 88px) / 4), (min-width: 750px) calc((100vw - 72px) / 3), calc((100vw - 56px) / 2)',
+          sizes: sizes,
           loading: loading,
           class: 'product-card__image'
       }}

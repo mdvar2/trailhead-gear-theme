@@ -96,7 +96,7 @@ The audit page lists the variant each card uses, by title, so this can be checke
 | Tracked, continue, 1 to 4 left | tracked, continue, qty 1–4, available | nothing: it can't run out, so a scarcity badge would be untrue |
 | On sale and low at once | compare-at > price, tracked, deny, qty 1–4 | **Only N left**, then **Sale** |
 | On sale and back-ordered | compare-at > price, tracked, continue, qty ≤ 0 | **Ships on back-order**, then **Sale** |
-| On sale and sold out | compare-at > price, not available | **Sold out** only. A sale on something you can't buy is noise. The struck-through price still shows. |
+| On sale and sold out | compare-at > price, not available | **Sold out**, then **Sale**. The Sale badge follows the variant's own prices, as the brief's badge table says, so it never disagrees with the struck-through price beside it. |
 | On sale, otherwise nothing | compare-at > price | **Sale** |
 
 **Yes, a card can show two badges, never more.** The order is: first the stock badge (Sold out, Only N left or Ships
@@ -150,8 +150,13 @@ picks Wide.
 
 - `image_url: width: 840`: the largest file, enough for a 420px card on a 2x screen.
 - `widths: '165, 240, 330, 420, 600, 840'`: so a phone (2 × 190px) picks 420 or less, not 840.
-- `sizes: '(min-width: 1800px) 420px, (min-width: 990px) calc((100vw - 88px) / 4), (min-width: 750px) calc((100vw - 72px) / 3), calc((100vw - 56px) / 2)'`.
-  These match the columns above: the page margins plus the gaps, divided by the number of columns.
+- `sizes` is worked out in the card from the merchant's own **page width** and **page margin** settings, so it stays
+  true when they change them in the theme editor. With the defaults (90rem, 20px) it is
+  `(min-width: 1440px) 338px, (min-width: 990px) calc((100vw - 88px) / 4), (min-width: 750px) calc((100vw - 72px) / 3), calc((100vw - 56px) / 2)`:
+  the page margins plus the gaps, divided by the number of columns, and a fixed width once the page stops growing.
+  "Also in this collection" uses the same 2, 3 and 4 columns, so the same `sizes` is true there too.
+- The product page's photo is one column below 990px and half the page above it, worked out the same way
+  (`image_url: width: 1440`, `widths: '360, 540, 720, 960, 1200, 1440'`), eager for the first photo only.
 - **Eager for the first 4 cards on every page, lazy after.** 4 is the widest row (laptop), so the first row is never
   lazy on any screen. On a phone that also makes the second row eager, which costs two small images. The grid works
   this out from `forloop.index` and passes `eager` to the card, because `forloop` doesn't reach inside a rendered

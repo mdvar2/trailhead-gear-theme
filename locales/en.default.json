@@ -98,7 +98,8 @@
       "quantity": "Quantity",
       "policy": "When out of stock",
       "available": "Available",
-      "compare_at": "Price / compare-at",
+      "price": "Price",
+      "compare_at": "Compare-at price",
       "badges": "Badges"
     }
   }
