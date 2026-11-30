@@ -71,12 +71,12 @@ the first variant. The card takes its price, compare-at price, Sale badge and st
 `product.price`, `product.compare_at_price_max` and `product.available` are never read on the card, because
 they mix variants.
 
-- **Summit Down Jacket:** when its first size is sold out, the card describes the next size that can be bought. It
-  shows that size's price and that size's stock. It does not show Sold out, because the jacket can still be bought in
-  that size. If all sizes are sold out, the card describes the first size and says Sold out.
-- **Fynbos Fleece:** the card shows Sale only if the variant it describes has a compare-at price above its own price.
-  If another colour or size is discounted but the described one isn't, the card shows the full price with nothing
-  struck through and no Sale badge. The legacy snippet got this wrong (see Legacy).
+- **Summit Down Jacket** (S: 0 left, M: 2, L: 9, all R 2 499,00, tracked, deny). Small is sold out, so the card
+  describes **M**: R 2 499,00 and **Only 2 left**. It doesn't say Sold out, because the jacket can still be bought in M,
+  and it doesn't say 9 left, because that's L's stock. If all three sizes sold out, it would describe S and say Sold out.
+- **Fynbos Fleece** (S and M: R 999,00; L: R 799,00, compare-at R 999,00). Every size is in stock, so the card
+  describes **S**: **R 999,00, nothing struck through and no Sale badge**. Only L is on sale, and L isn't the variant the
+  card describes. Reading `product.compare_at_price_max` would have put Sale on this card.
 
 The audit page lists the variant each card uses, by title, so this can be checked for every product.
 
@@ -85,19 +85,22 @@ The audit page lists the variant each card uses, by title, so this can be checke
 `tracked` means the variant's `inventory_management` is not blank (Shopify tracks its quantity). `deny` and
 `continue` are its `inventory_policy`. `available` is the variant's `available`.
 
-| Case | Variant state | Card shows |
-| --- | --- | --- |
-| Tracked, 1 left | tracked, deny, qty 1, available | **Only 1 left** |
-| Tracked, 4 left | tracked, deny, qty 4, available | **Only 4 left** |
-| Tracked, 5 left | tracked, deny, qty 5, available | nothing (5 is not under 5) |
-| Tracked, 0 left | tracked, deny, qty 0, not available | **Sold out** (image greyed) |
-| Not tracked | `inventory_management` blank, always available | nothing: `inventory_quantity` is the number sold, not the number left |
-| 0 left, still for sale (back-ordered) | tracked, continue, qty ≤ 0, available | **Ships on back-order**, never "Only N left" and never Sold out |
-| Tracked, continue, 1 to 4 left | tracked, continue, qty 1–4, available | nothing: it can't run out, so a scarcity badge would be untrue |
-| On sale and low at once | compare-at > price, tracked, deny, qty 1–4 | **Only N left**, then **Sale** |
-| On sale and back-ordered | compare-at > price, tracked, continue, qty ≤ 0 | **Ships on back-order**, then **Sale** |
-| On sale and sold out | compare-at > price, not available | **Sold out**, then **Sale**. The Sale badge follows the variant's own prices, as the brief's badge table says, so it never disagrees with the struck-through price beside it. |
-| On sale, otherwise nothing | compare-at > price | **Sale** |
+| Case | Variant state | Card shows | Trailhead Gear products (the variant the card describes) |
+| --- | --- | --- | --- |
+| Tracked, 1 left | tracked, deny, qty 1, available | **Only 1 left** | Bivvy Shelter; Otter Approach Shoe (size 8, because 7 is sold out) |
+| Tracked, 4 left | tracked, deny, qty 4, available | **Only 4 left** | Hydration Pack 10 L |
+| Tracked, 2 or 3 left | tracked, deny, qty 2–3 | **Only 2 left**, **Only 3 left** | Summit Down Jacket (M), Amatola Hiking Boot (7) |
+| Tracked, 5 left | tracked, deny, qty 5, available | nothing (5 is not under 5) | Drakensberg Insulated Vest (5 of each size), Sleeping Mat |
+| Tracked, 0 left | tracked, deny, qty 0, not available | **Sold out** (image greyed) | Karoo Windbreaker (every size), Trekking Poles |
+| Not tracked | `inventory_management` blank, always available | nothing: `inventory_quantity` is the number sold, not the number left | Ultralight Trail Tent (made to order), Camp Slide, Sleeping Bag -5 C |
+| 0 left, still for sale (back-ordered) | tracked, continue, qty ≤ 0, available | **Ships on back-order**, never "Only N left" and never Sold out | Family Cabin Tent |
+| Tracked, continue, 1 to 4 left | tracked, continue, qty 1–4, available | nothing: it can't run out, so a scarcity badge would be untrue | none in the CSV |
+| On sale and low at once | compare-at > price, tracked, deny, qty 1–4 | **Only N left**, then **Sale** | Basecamp Dome Tent (2-person: 4 left), Trek Pack 45 L (45 L: 3 left), Camp Stove (2 left) |
+| On sale and back-ordered | compare-at > price, tracked, continue, qty ≤ 0 | **Ships on back-order**, then **Sale** | Expedition Pack 65 L |
+| On sale and sold out | compare-at > price, not available | **Sold out**, then **Sale**. The Sale badge follows the variant's own prices, as the brief's badge table says, so it never disagrees with the struck-through price beside it. | none in the CSV |
+| On sale, otherwise nothing | compare-at > price | **Sale** | Trail Runner (every size on sale, 8 left) |
+| Compare-at **equal** to price | compare-at = price | nothing: the test is "above", so nothing is struck through either | Coastal Softshell (R 1 299,00 and R 1 299,00) |
+| Everything else | tracked, deny, 6 or more | nothing | the other 12 products |
 
 **Yes, a card can show two badges, never more.** The order is: first the stock badge (Sold out, Only N left or Ships
 on back-order, at most one), then Sale. Stock comes first because it decides whether the shopper gets the item
@@ -111,6 +114,10 @@ renders for it, so this table can be checked row by row.
 In one line of one file: `snippets/stock-badges.liquid`, `assign low_stock_below = 5`, next to the only comparison
 that uses it. The card, the product page and the audit page all render that snippet, and no other file looks at
 stock. Making it "under 3" changes **one file**.
+
+In the threshold twist ("5 or under" instead of "under 5"), two products in the CSV have exactly 5 of the card's
+variant, so both must change on the audit page: the **Drakensberg Insulated Vest** and the **Sleeping Mat** go from
+nothing to **Only 5 left**. Nothing else changes.
 
 ### 4. Every word a shopper reads, and its key
 
@@ -213,7 +220,7 @@ check whether it is "in audit mode".
 | That the right image size downloads | DevTools, Network tab, at phone, tablet and laptop widths. |
 | Eager and lazy | DevTools: `loading="eager"` on cards 1–4 only, on each page. |
 | Pagination numbers and the last page ("25–30", not "25–36") | Opening pages 1, 2 and 3 of `/collections/all`, Camping, Footwear and Coming soon. |
-| A long title breaking the grid | Looking at the trail map's card at 360px wide. |
+| A long title breaking the grid | Looking at the trail map's card at 360px wide. (In the CSV the title is `Trail Map: Drakensberg North`, 28 characters; the card wraps any title, even one long unbroken word, with `overflow-wrap: anywhere` and `minmax(0, 1fr)` columns.) |
 | That a translation reads right, and that plural forms are complete | Reading the locale file, and the audit page for products with 1 and 4 left. |
 | That the merchant's settings survived a merge | `git log --oneline --graph` and `git diff` on `config/settings_data.json` after merging `main`. |
 
@@ -257,13 +264,16 @@ reference only. It is **not** in the theme.
 
 | # | Problem | Product it gets wrong | What a shopper sees |
 | --- | --- | --- | --- |
-| 1 | **The badge leaks from one product to the next.** `badge_text` is assigned only when a condition is true and never cleared. `include` shares the collection page's variables, so the value lives on through the loop. This only shows after the first product on sale. | **Fynbos Fleece**, or any full-stock product after the first sale item | **"SALE!"** on a fleece that isn't on sale, at full price. It is the previous product's badge. |
-| 2 | **Low stock on untracked stock.** For an untracked variant, `inventory_quantity` is the number sold (often 0 or negative), so `< 5` is true. | **Basecamp Dome Tent**, made to order (not tracked) | **"Low stock"** on a tent that can't run out. The shopper goes to a rival shop. |
-| 3 | **Low stock on a back-ordered variant.** A variant with 0 left that can be sold past zero (`continue`) has `inventory_quantity` 0 or below, so `< 5` is true. | Any back-ordered tent or pack | **"Low stock"** when there is none and it ships later. It should say it ships on back-order. |
-| 4 | **Sale hides everything else.** There's only one badge, and Sale is tested first. A sold-out product on sale says SALE!, and a sale item with one left never says so. | A discounted pair of boots with one pair left | **"SALE!"** and no warning that it's the last pair; or SALE! on boots that are sold out. |
-| 5 | **"Low stock" has no number, and the threshold and words are typed into the markup.** | **Drakensberg Insulated Vest** with 4 of a size left | **"Low stock"**: no count, in English only, whatever the store's language. |
-| 6 | **It mixes the product and the variant.** Sold out tests `product.available`, but sale and stock test `current_variant`. | **Summit Down Jacket** with its first size sold out | Right today only because `selected_or_first_available_variant` happens to agree. On a product page with a sold-out size selected, `product.available` is true, so it says "Low stock" (0 < 5) instead of Sold out. |
+| 1 | **The badge leaks from one product to the next.** `badge_text` is assigned only when a condition is true and never cleared. `include` shares the collection page's variables, so the value lives on through the loop: a product with no badge of its own shows the last one. It only shows up after the first product with a badge, and the Sale case after the first product on sale. | In the CSV's order: **Titanium Spork** (60 in stock, R 149,00, not on sale) after the **Camp Stove**; **Drakensberg Insulated Vest** and **Coastal Softshell** after the **Karoo Windbreaker**; **Storm Tarp** (14 left) after the Bivvy Shelter | **"SALE!"** on a spork at full price. **"Sold out"** on a vest with 5 of every size in stock, so the shopper doesn't even try. **"Low stock"** on a tarp with 14. Each is the previous product's badge. |
+| 2 | **Low stock on untracked stock.** For an untracked variant, `inventory_quantity` is the number sold (0 on a new store), so `< 5` is true. | **Ultralight Trail Tent** (made to order, not tracked); also Camp Slide and Sleeping Bag -5 C | **"Low stock"** on a tent that is made to order and can't run out. The shopper goes to a rival shop. |
+| 3 | **Low stock on a back-ordered variant.** 0 left with `continue` is still `available`, and `0 < 5`. | **Family Cabin Tent** (0 left, still for sale) | **"Low stock"** when there are none and it ships later. It should say it ships on back-order. |
+| 4 | **Sale hides everything else.** There's only one badge, and Sale is tested first, so a sale item never says it's nearly gone, and a back-ordered sale item never says it ships later. | **Basecamp Dome Tent** (2-person: 4 left), **Camp Stove** (2 left), **Trek Pack 45 L** (3 left); **Expedition Pack 65 L** (0 left, back-ordered) | **"SALE!"** only. No warning that there are 2 stoves left, and nothing to say the Expedition Pack won't ship for weeks. |
+| 5 | **"Low stock" has no number, and the threshold and words are typed into the markup.** | **Bivvy Shelter** (the last one) | **"Low stock"**, not "Only 1 left": the shopper can't tell the last one from four. In English only, whatever the store's language. |
+| 6 | **It mixes the product and the variant.** Sold out tests `product.available`, but sale and stock test `current_variant`. | **Summit Down Jacket** with size S selected on a product page (`?variant=`); also Otter Approach Shoe size 7 | `product.available` is true (M and L are in stock), so it skips Sold out and says **"Low stock"** (S has 0, and 0 < 5) about a size that can't be bought. |
 | 7 | **It depends on names it was never given.** `include` silently relies on `product` and `current_variant` existing in the caller with exactly those names. | Any page that names its loop variable differently, such as "Also in this collection" | No badge at all, silently: the snippet reads variables that aren't there. |
+
+These rows were worked out by running the old snippet's rules over `trailhead-gear-products.csv`, in the CSV's order.
+Row 1's exact neighbours depend on the order `/collections/all` lists products in.
 
 ### What `include` allowed that `render` won't
 
