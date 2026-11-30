@@ -122,7 +122,7 @@ All keys are in `locales/en.default.json`. No shopper-facing word is written in 
 | Badge | Only 1 left / Only 4 left | `products.badges.only_left` | **count** (`one`, `other`) |
 | Badge | Sold out | `products.badges.sold_out` | – |
 | Badge | Ships on back-order | `products.badges.backorder` | – |
-| Card, product page | Price / Regular price (read by screen readers) | `products.price.price`, `products.price.regular_price` | – |
+| Card, product page | Price, Sale price, Regular price (read by screen readers before each amount) | `products.price.price`, `.sale_price`, `.regular_price` | – |
 | Card | Jacket, Tent, Boots, Pack, Accessory | `products.category.jacket` … `products.category.accessory` | – |
 | Grid | Showing 13–24 of 30 | `collections.showing` | **values** `from`, `to`, `total` |
 | Grid | Pages (the nav's label), Previous, Next | `collections.pagination.label`, `.previous`, `.next` | – |
@@ -167,12 +167,14 @@ picks Wide.
 | `snippets/stock-badges.liquid` (new) | Snippet: a reusable piece, given values, that outputs HTML | The only file that decides badges, given a variant. Card, product page and audit page all render it. |
 | `snippets/price.liquid` (new) | snippet | One variant's price with `money`, and its compare-at struck through when it's on sale. Card and product page share it. |
 | `snippets/product-card.liquid` (new) | snippet | The card: documented, given a product (and whether its image is eager). Used by the grid and "Also in this collection". |
+| `snippets/pagination.liquid` (new) | snippet | The page links in a labelled `nav`, only when there's more than one page. The grid and the audit page both page. |
 | `sections/collection.liquid` (changed) | Section: what a template is made of, editable in the theme editor | The grid: 12 a page, the "Showing" line, the page links, the empty message. |
 | `sections/product.liquid` (changed) | section | The product page: badges beside the price, and "Also in this collection". |
 | `sections/collection-audit.liquid` (new) | section | The audit table. |
 | `templates/collection.audit.json` (new) | Template: which sections a page type shows | An alternate collection template that shows only the audit section. |
 | `locales/en.default.json` (changed) | Locale: the words | Every word above. |
 | `locales/en.default.schema.json` (changed) | Locale for the theme editor | The audit section's name in the editor. |
+| `assets/critical.css` (changed) | Asset: a static file every page loads | One `.visually-hidden` class, for words only screen readers need ("Sale price"). |
 | `layout/theme.liquid` | Layout: the page shell | **Not changed.** The head, header and footer need nothing new. |
 | `config/settings_data.json` | Config | **Never changed on a branch.** It belongs to the merchant (see question 7). |
 

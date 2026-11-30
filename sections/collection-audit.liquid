@@ -1,0 +1,124 @@
+{% comment %}
+  The stock audit: every product in the collection, the variant its card
+  describes, that variant's stock fields, and the badges, rendered by the same
+  snippet the card uses. Opened with ?view=audit on any collection, through
+  templates/collection.audit.json. It pages, so it isn't cut off at the for
+  loop's limit of 50 when the store grows.
+
+  The badges column must match the stock table in the README (Theme
+  decisions, question 2) row by row.
+{% endcomment %}
+
+{% paginate collection.products by 50 %}
+  <div class="audit">
+    <h1 class="audit__title">
+      {{ 'audit.title' | t }}: {{ collection.title | escape }}
+    </h1>
+
+    <div class="audit__scroll">
+      <table class="audit__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'audit.columns.product' | t }}</th>
+            <th scope="col">{{ 'audit.columns.variant' | t }}</th>
+            <th scope="col">{{ 'audit.columns.tracked' | t }}</th>
+            <th scope="col">{{ 'audit.columns.quantity' | t }}</th>
+            <th scope="col">{{ 'audit.columns.policy' | t }}</th>
+            <th scope="col">{{ 'audit.columns.available' | t }}</th>
+            <th scope="col">{{ 'audit.columns.compare_at' | t }}</th>
+            <th scope="col">{{ 'audit.columns.badges' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for product in collection.products -%}
+            {%- assign variant = product.selected_or_first_available_variant -%}
+            <tr>
+              <th scope="row"><a href="{{ product.url }}">{{ product.title | escape }}</a></th>
+              <td>{{ variant.title | escape }}</td>
+              <td>
+                {%- if variant.inventory_management == blank -%}
+                  {{ 'audit.no' | t }}
+                {%- else -%}
+                  {{ 'audit.yes' | t }} ({{ variant.inventory_management }})
+                {%- endif -%}
+              </td>
+              <td class="audit__number">{{ variant.inventory_quantity }}</td>
+              <td>{{ variant.inventory_policy }}</td>
+              <td>
+                {%- if variant.available -%}
+                  {{ 'audit.yes' | t }}
+                {%- else -%}
+                  {{ 'audit.no' | t }}
+                {%- endif -%}
+              </td>
+              <td class="audit__number">
+                {{- variant.price | money }}
+                {%- if variant.compare_at_price -%}
+                  / {{ variant.compare_at_price | money -}}
+                {%- endif -%}
+              </td>
+              <td>{% render 'stock-badges', variant: variant %}</td>
+            </tr>
+          {%- else -%}
+            <tr>
+              <td colspan="8">{{ 'collections.empty' | t }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {% render 'pagination', paginate: paginate %}
+  </div>
+{% endpaginate %}
+
+{% stylesheet %}
+  .audit {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  .audit__scroll {
+    overflow-x: auto;
+  }
+
+  .audit__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .audit__table th,
+  .audit__table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.15);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .audit__table thead th {
+    white-space: nowrap;
+  }
+
+  .audit__table tbody th {
+    font-weight: normal;
+    min-width: 14rem;
+  }
+
+  .audit__number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.stock_audit",
+  "settings": [],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}

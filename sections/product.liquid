@@ -1,45 +1,201 @@
 {% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
+  The product page: media, the selected variant's price and badges, the
+  add-to-cart form, and up to four other products from the product's first
+  collection.
 
   https://shopify.dev/docs/storefronts/themes/architecture/templates/product
 {% endcomment %}
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<div class="product">
+  <div class="product__media">
+    {%- for image in product.images -%}
+      {%- liquid
+        assign loading = 'lazy'
+        if forloop.first
+          assign loading = 'eager'
+        endif
+      -%}
+      {{
+        image
+        | image_url: width: 1440
+        | image_tag:
+          widths: '360, 540, 720, 960, 1200, 1440',
+          sizes: '(min-width: 1800px) 860px, (min-width: 990px) calc((100vw - 72px) / 2), calc(100vw - 40px)',
+          loading: loading,
+          class: 'product__image'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product__image product__placeholder' }}
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info">
+    <h1 class="product__title">{{ product.title | escape }}</h1>
+
+    <div class="product__price-row">
+      {% render 'price', variant: current_variant %}
+      {% render 'stock-badges', variant: current_variant %}
+    </div>
+
+    <div class="product__description">{{ product.description }}</div>
+
+    {% form 'product', product, class: 'product__form' %}
+      {%- unless product.has_only_default_variant -%}
+        <label for="ProductVariant-{{ section.id }}">{{ 'products.product.variant' | t }}</label>
+        <select id="ProductVariant-{{ section.id }}" name="id" data-variant-select>
+          {%- for variant in product.variants -%}
+            <option
+              value="{{ variant.id }}"
+              {% if variant == current_variant %}
+                selected="selected"
+              {% endif %}
+            >
+              {{ variant.title | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {%- endunless -%}
+
+      <label for="ProductQuantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+      <input id="ProductQuantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+
+      <button type="submit" {% unless current_variant.available %}disabled{% endunless %}>
+        {%- if current_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+      {{ form | payment_button }}
+    {% endform %}
+  </div>
 </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+{%- liquid
+  assign related_collection = product.collections.first
+  assign related_shown = 0
+-%}
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+{%- if related_collection -%}
+  {%- capture related_cards -%}
+    {%- comment -%}
+      limit is applied before continue, so count what is shown instead: skip
+      this product, then stop after four.
+    {%- endcomment -%}
+    {%- for item in related_collection.products -%}
+      {%- if item.id == product.id -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- if related_shown >= 4 -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- assign related_shown = related_shown | plus: 1 -%}
+      <li class="related__item">
+        {% render 'product-card', product: item, heading_level: 3 %}
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
+{%- if related_shown > 0 -%}
+  <section class="related" aria-labelledby="Related-{{ section.id }}">
+    <h2 id="Related-{{ section.id }}" class="related__title">{{ 'products.product.also_in_collection' | t }}</h2>
+    <ul class="related__grid" role="list">
+      {{ related_cards }}
+    </ul>
+  </section>
+{%- endif -%}
 
-    <input type="text" name="quantity" min="1" value="1">
+{% javascript %}
+  // A changed size or colour reloads the page for that variant, so the price
+  // and badges beside it are worked out by the same Liquid as everywhere else.
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('[data-variant-select]');
+    if (!select) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('variant', select.value);
+    window.location.assign(url);
+  });
+{% endjavascript %}
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
-</div>
+{% stylesheet %}
+  .product {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  @media (min-width: 990px) {
+    .product {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .product__media {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .product__image {
+    width: 100%;
+    border-radius: 0.5rem;
+  }
+
+  .product__placeholder {
+    aspect-ratio: 1;
+    background: rgb(0 0 0 / 0.05);
+    fill: rgb(0 0 0 / 0.35);
+  }
+
+  .product__info,
+  .product__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .product__title {
+    overflow-wrap: anywhere;
+  }
+
+  .product__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .related {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+
+  .related__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related__item {
+    min-width: 0;
+  }
+
+  @media (min-width: 990px) {
+    .related__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
