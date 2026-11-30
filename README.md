@@ -1,160 +1,259 @@
-<h1 align="center" style="position: relative;">
-  <br>
-    <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
-  <br>
-  Shopify Skeleton Theme
-</h1>
+# Trailhead Gear theme
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
+Trailhead Gear's Shopify theme. It is built on Shopify's [Skeleton theme](https://github.com/Shopify/skeleton-theme)
+release v1.0.0 (MIT, see [LICENSE.md](LICENSE.md)). Skeleton is the first commit in this repo, unchanged.
 
-<p align="center">
-  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
-</p>
+## Run it
 
-## Getting started
+You need:
 
-### Prerequisites
-
-Before starting, ensure you have the latest Shopify CLI installed:
-
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
-
-If you use VS Code:
-
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
-
-### Clone
-
-Clone this repository using Git or Shopify CLI:
-
-```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
-```
-
-### Preview
-
-Preview this theme using Shopify CLI:
-
-```bash
-shopify theme dev
-```
-
-## Theme architecture
-
-```bash
-.
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
-```
-
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
-
-### Templates
-
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
-
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
-
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
-
-### Sections
-
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
-
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
-
-### Blocks
-
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
-
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
-
-## Schemas
-
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
-
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
-
-  ```liquid
-  <div class="collection" style="--gap: {{ block.settings.gap }}px">
-    ...
-  </div>
-
-  {% stylesheet %}
-    .collection {
-      gap: var(--gap);
-    }
-  {% endstylesheet %}
-
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
+- **Shopify CLI 5.0.1**, pinned, with auto-upgrade off (5.0.2 and 5.1.0 are newer than two weeks):
+  ```bash
+  npm install -g @shopify/cli@5.0.1
+  shopify config autoupgrade off
+  shopify version            # 5.0.1
   ```
+- **Node 22.12 or newer** (developed on Node 24).
+- **VS Code** with the **Shopify Liquid** extension.
+- Access to the dev store, which is on the Plus plan.
 
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
+Start a preview against the store from your working branch:
 
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
+```bash
+git switch assignment-13-1
+git pull                     # the theme editor commits to main; see Theme decisions, question 7
+shopify theme dev --store <your-store>.myshopify.com --store-password "<storefront password>"
+```
 
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
+A dev store is always password-protected. The storefront password is set under **Online Store, Preferences**.
+It is never written in this repo or its pull requests. Ask the store owner for it privately.
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
+`shopify theme dev` prints a local URL (`http://127.0.0.1:9292`) and a share link. The audit page is at
+`/collections/all?view=audit`.
 
-## CSS & JavaScript
+Lint before every push:
 
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
+```bash
+shopify theme check          # must report no offenses; nothing is turned off in .theme-check.yml
+```
 
-### `critical.css`
+### Where the products come from
 
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
+The store starts empty: it was created from the Dev Dashboard with **Generate test data** left unticked. Then:
 
-## Contributing
+1. The store currency was set to South African rand (ZAR) **before** any product was added (Settings, General,
+   Store defaults, the ⋯ menu, Change store currency).
+2. The 30 products were imported from `trailhead-gear-products.csv`, from the course instructor (Products, Import).
+   All 30 are active. The CSV isn't in this repo; ask the instructor for it.
+3. Three collections were added by hand (Products, Collections, Add collection):
+   - **Camping**: the product tag is `camping` (smart collection).
+   - **Footwear**: the product type is `Boots` (smart collection).
+   - **Coming soon**: manual, with no products.
+4. Two products have a photo taken by the store owner, with alt text. The other 28 have no image, on purpose, so
+   the card's placeholder can be seen.
 
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
+### Branches and themes
 
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+| Git branch | Shopify theme | Who writes to it |
+| --- | --- | --- |
+| `main` | **trailhead-gear-theme/main**, connected through Online Store, Themes, Add theme, Connect from GitHub. Unpublished. | Merged pull requests, and Shopify itself whenever someone saves in the theme editor |
+| `assignment-13-1` | A development theme made by `shopify theme dev` | The developer |
 
-## License
+## Theme decisions
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+Written before any Liquid. A reviewer checks the theme against these answers.
+
+### 1. Which variant does a card describe?
+
+**One variant: `product.selected_or_first_available_variant`.** On a collection page no variant is selected, so
+this is **the first variant that is available**, in the product's variant order. If every variant is sold out, it is
+the first variant. The card takes its price, compare-at price, Sale badge and stock badge from that one variant only.
+`product.price`, `product.compare_at_price_max` and `product.available` are never read on the card, because
+they mix variants.
+
+- **Summit Down Jacket:** when its first size is sold out, the card describes the next size that can be bought. It
+  shows that size's price and that size's stock. It does not show Sold out, because the jacket can still be bought in
+  that size. If all sizes are sold out, the card describes the first size and says Sold out.
+- **Fynbos Fleece:** the card shows Sale only if the variant it describes has a compare-at price above its own price.
+  If another colour or size is discounted but the described one isn't, the card shows the full price with nothing
+  struck through and no Sale badge. The legacy snippet got this wrong (see Legacy).
+
+The audit page lists the variant each card uses, by title, so this can be checked for every product.
+
+### 2. The stock table
+
+`tracked` means the variant's `inventory_management` is not blank (Shopify tracks its quantity). `deny` and
+`continue` are its `inventory_policy`. `available` is the variant's `available`.
+
+| Case | Variant state | Card shows |
+| --- | --- | --- |
+| Tracked, 1 left | tracked, deny, qty 1, available | **Only 1 left** |
+| Tracked, 4 left | tracked, deny, qty 4, available | **Only 4 left** |
+| Tracked, 5 left | tracked, deny, qty 5, available | nothing (5 is not under 5) |
+| Tracked, 0 left | tracked, deny, qty 0, not available | **Sold out** (image greyed) |
+| Not tracked | `inventory_management` blank, always available | nothing: `inventory_quantity` is the number sold, not the number left |
+| 0 left, still for sale (back-ordered) | tracked, continue, qty ≤ 0, available | **Ships on back-order**, never "Only N left" and never Sold out |
+| Tracked, continue, 1 to 4 left | tracked, continue, qty 1–4, available | nothing: it can't run out, so a scarcity badge would be untrue |
+| On sale and low at once | compare-at > price, tracked, deny, qty 1–4 | **Only N left**, then **Sale** |
+| On sale and back-ordered | compare-at > price, tracked, continue, qty ≤ 0 | **Ships on back-order**, then **Sale** |
+| On sale and sold out | compare-at > price, not available | **Sold out** only. A sale on something you can't buy is noise. The struck-through price still shows. |
+| On sale, otherwise nothing | compare-at > price | **Sale** |
+
+**Yes, a card can show two badges, never more.** The order is: first the stock badge (Sold out, Only N left or Ships
+on back-order, at most one), then Sale. Stock comes first because it decides whether the shopper gets the item
+before their trip; the price is already on the card.
+
+The audit page (`/collections/all?view=audit`) shows every product's variant state next to the badges the snippet
+renders for it, so this table can be checked row by row.
+
+### 3. Where "under 5" lives
+
+In one line of one file: `snippets/stock-badges.liquid`, `assign low_stock_below = 5`, next to the only comparison
+that uses it. The card, the product page and the audit page all render that snippet, and no other file looks at
+stock. Making it "under 3" changes **one file**.
+
+### 4. Every word a shopper reads, and its key
+
+All keys are in `locales/en.default.json`. No shopper-facing word is written in the markup.
+
+| Where | Words | Key | Count or values |
+| --- | --- | --- | --- |
+| Badge | Sale | `products.badges.sale` | – |
+| Badge | Only 1 left / Only 4 left | `products.badges.only_left` | **count** (`one`, `other`) |
+| Badge | Sold out | `products.badges.sold_out` | – |
+| Badge | Ships on back-order | `products.badges.backorder` | – |
+| Card, product page | Price / Regular price (read by screen readers) | `products.price.price`, `products.price.regular_price` | – |
+| Card | Jacket, Tent, Boots, Pack, Accessory | `products.category.jacket` … `products.category.accessory` | – |
+| Grid | Showing 13–24 of 30 | `collections.showing` | **values** `from`, `to`, `total` |
+| Grid | Pages (the nav's label), Previous, Next | `collections.pagination.label`, `.previous`, `.next` | – |
+| Grid | Page 2 (screen-reader label of a page link) | `collections.pagination.page` | **values** `number` |
+| Grid | There are no products in this collection yet. | `collections.empty` | – |
+| Product page | Also in this collection | `products.product.also_in_collection` | – |
+| Product page | Options, Quantity, Add to cart, Sold out (button) | `products.product.variant`, `.quantity`, `.add_to_cart`, `.sold_out` | – |
+| Audit page (staff only) | Column headings, Yes, No | `audit.*` | – |
+
+"Only 1 left" and "Only 3 left" are the same key with a `count`, so a language with different plural forms can
+translate it properly. The collection and product titles, descriptions and variant titles come from the store's data
+and are escaped.
+
+### 5. Images
+
+The grid has 2 columns on a phone (under 750px), 3 on a tablet (750–989px) and 4 on a laptop (990px and up),
+with 16px gaps, inside the page margin (20px a side by default). The page is 90rem wide, or 110rem if the merchant
+picks Wide.
+
+| Screen | Card width |
+| --- | --- |
+| Phone, 360–430px wide | about 150–190px |
+| Tablet, 750–989px | about 220–300px |
+| Laptop, 1280px | about 300px; at most about 420px on the widest page |
+
+- `image_url: width: 840`: the largest file, enough for a 420px card on a 2x screen.
+- `widths: '165, 240, 330, 420, 600, 840'`: so a phone (2 × 190px) picks 420 or less, not 840.
+- `sizes: '(min-width: 1800px) 420px, (min-width: 990px) calc((100vw - 88px) / 4), (min-width: 750px) calc((100vw - 72px) / 3), calc((100vw - 56px) / 2)'`.
+  These match the columns above: the page margins plus the gaps, divided by the number of columns.
+- **Eager for the first 4 cards on every page, lazy after.** 4 is the widest row (laptop), so the first row is never
+  lazy on any screen. On a phone that also makes the second row eager, which costs two small images. The grid works
+  this out from `forloop.index` and passes `eager` to the card, because `forloop` doesn't reach inside a rendered
+  snippet. "Also in this collection" is below the fold, so its cards are all lazy.
+- The image sits in a square box (`aspect-ratio: 1`, `object-fit: cover`), so the grid doesn't shift as images
+  load, whatever the photo's shape.
+- **No photo:** `placeholder_svg_tag` (`product-1`) in the same square box, never a broken `<img>`.
+
+### 6. Files added or changed, and why there
+
+| File | Folder's job | Why it's there |
+| --- | --- | --- |
+| `snippets/stock-badges.liquid` (new) | Snippet: a reusable piece, given values, that outputs HTML | The only file that decides badges, given a variant. Card, product page and audit page all render it. |
+| `snippets/price.liquid` (new) | snippet | One variant's price with `money`, and its compare-at struck through when it's on sale. Card and product page share it. |
+| `snippets/product-card.liquid` (new) | snippet | The card: documented, given a product (and whether its image is eager). Used by the grid and "Also in this collection". |
+| `sections/collection.liquid` (changed) | Section: what a template is made of, editable in the theme editor | The grid: 12 a page, the "Showing" line, the page links, the empty message. |
+| `sections/product.liquid` (changed) | section | The product page: badges beside the price, and "Also in this collection". |
+| `sections/collection-audit.liquid` (new) | section | The audit table. |
+| `templates/collection.audit.json` (new) | Template: which sections a page type shows | An alternate collection template that shows only the audit section. |
+| `locales/en.default.json` (changed) | Locale: the words | Every word above. |
+| `locales/en.default.schema.json` (changed) | Locale for the theme editor | The audit section's name in the editor. |
+| `layout/theme.liquid` | Layout: the page shell | **Not changed.** The head, header and footer need nothing new. |
+| `config/settings_data.json` | Config | **Never changed on a branch.** It belongs to the merchant (see question 7). |
+
+**Why the audit page is an alternate template, not a change to the collection template:** the shoppers' collection
+page stays exactly what shoppers see. The audit is a different view of the same collection object, so it gets its own
+template (`collection.audit.json`), opened with `?view=audit` on any collection, with no admin setting. It renders
+the same badge snippet as the card, so it shows the real logic, not a copy of it. Nothing on the shoppers' page has to
+check whether it is "in audit mode".
+
+### 7. Git flow
+
+- `main` is connected to the unpublished **trailhead-gear-theme/main** theme. Shopify commits to `main` whenever
+  someone saves in the theme editor (batched about ten seconds apart), so `main` moves without me.
+- I work on `assignment-13-1`, with `shopify theme dev` running from it (a development theme, not the connected one).
+  I never use `--theme-editor-sync` and never push to `main`.
+- **Before I start, every time:** `git fetch origin` and `git merge origin/main` on my branch.
+- **Before every push:** `git fetch origin`, `git merge origin/main` if `main` moved, `shopify theme check` (no
+  offenses), then push the branch.
+- **Before opening the pull request:** merge `origin/main` once more so the merchant's latest editor commit is in my
+  branch. I keep their `config/settings_data.json` (I never edit it, so the merge doesn't conflict). Then check
+  `git log --oneline --graph`, check the merchant's values are still in `settings_data.json`, and run Theme Check.
+- The pull request is merged with a merge commit, never by force-pushing, so Shopify's commit stays in the history.
+
+### 8. What Theme Check can't tell me, and how I check it instead
+
+| Theme Check doesn't check | How I check it |
+| --- | --- |
+| That a badge matches the stock table | The audit page, row by row against question 2, for all 30 products; and the threshold change to "5 or under". |
+| `render` arguments against the doc header: a missing, unknown or wrongly typed one passes in the terminal | Reading every `render` against the snippet's `@param` list; the VS Code Shopify Liquid extension's diagnostics; and opening each page. See "Checks I've seen fail" below for what caught a card rendered without its product. |
+| `image_url` with no width or height | Reading every `image_url`, and checking the `srcset` in DevTools on a phone-sized window. |
+| That the right image size downloads | DevTools, Network tab, at phone, tablet and laptop widths. |
+| Eager and lazy | DevTools: `loading="eager"` on cards 1–4 only, on each page. |
+| Pagination numbers and the last page ("25–30", not "25–36") | Opening pages 1, 2 and 3 of `/collections/all`, Camping, Footwear and Coming soon. |
+| A long title breaking the grid | Looking at the trail map's card at 360px wide. |
+| That a translation reads right, and that plural forms are complete | Reading the locale file, and the audit page for products with 1 and 4 left. |
+| That the merchant's settings survived a merge | `git log --oneline --graph` and `git diff` on `config/settings_data.json` after merging `main`. |
+
+## Legacy
+
+Trailhead Gear's last developer left this badge snippet and the collection page that used it. It is kept here for
+reference only. It is **not** in the theme.
+
+```liquid
+{% comment %} snippets/badge.liquid, from the old theme {% endcomment %}
+{% if current_variant.compare_at_price > current_variant.price %}
+  {% assign badge_text = 'SALE!' %}
+{% elsif product.available == false %}
+  {% assign badge_text = 'Sold out' %}
+{% elsif current_variant.inventory_quantity < 5 %}
+  {% assign badge_text = 'Low stock' %}
+{% endif %}
+{% if badge_text %}<span class="badge">{{ badge_text }}</span>{% endif %}
+
+{% comment %} In the old collection page: {% endcomment %}
+{% for product in collection.products %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
+  {% include 'badge' %}
+  …
+{% endfor %}
+```
+
+### What's wrong with it
+
+| # | Problem | Product it gets wrong | What a shopper sees |
+| --- | --- | --- | --- |
+| 1 | **The badge leaks from one product to the next.** `badge_text` is assigned only when a condition is true and never cleared. `include` shares the collection page's variables, so the value lives on through the loop. This only shows after the first product on sale. | **Fynbos Fleece**, or any full-stock product after the first sale item | **"SALE!"** on a fleece that isn't on sale, at full price. It is the previous product's badge. |
+| 2 | **Low stock on untracked stock.** For an untracked variant, `inventory_quantity` is the number sold (often 0 or negative), so `< 5` is true. | **Basecamp Dome Tent**, made to order (not tracked) | **"Low stock"** on a tent that can't run out. The shopper goes to a rival shop. |
+| 3 | **Low stock on a back-ordered variant.** A variant with 0 left that can be sold past zero (`continue`) has `inventory_quantity` 0 or below, so `< 5` is true. | Any back-ordered tent or pack | **"Low stock"** when there is none and it ships later. It should say it ships on back-order. |
+| 4 | **Sale hides everything else.** There's only one badge, and Sale is tested first. A sold-out product on sale says SALE!, and a sale item with one left never says so. | A discounted pair of boots with one pair left | **"SALE!"** and no warning that it's the last pair; or SALE! on boots that are sold out. |
+| 5 | **"Low stock" has no number, and the threshold and words are typed into the markup.** | **Drakensberg Insulated Vest** with 4 of a size left | **"Low stock"**: no count, in English only, whatever the store's language. |
+| 6 | **It mixes the product and the variant.** Sold out tests `product.available`, but sale and stock test `current_variant`. | **Summit Down Jacket** with its first size sold out | Right today only because `selected_or_first_available_variant` happens to agree. On a product page with a sold-out size selected, `product.available` is true, so it says "Low stock" (0 < 5) instead of Sold out. |
+| 7 | **It depends on names it was never given.** `include` silently relies on `product` and `current_variant` existing in the caller with exactly those names. | Any page that names its loop variable differently, such as "Also in this collection" | No badge at all, silently: the snippet reads variables that aren't there. |
+
+### What `include` allowed that `render` won't
+
+`include` runs the snippet **inside the caller's scope**. It reads the caller's variables (`product`,
+`current_variant`) without being given them, and its `assign` writes back into the caller (`badge_text`), so a
+value survives into the next loop iteration. That is how problem 1 happens.
+
+`render` gives the snippet its **own scope**. It sees only what it is passed, and nothing it assigns comes back
+out. So the replacement must be **passed the variant explicitly**:
+`{% render 'stock-badges', variant: product.selected_or_first_available_variant %}`. Every badge starts empty
+for every product, because each render is a fresh scope. That is also why the badge snippet outputs the badges itself:
+a rendered snippet can't hand a value back.
