@@ -69,7 +69,8 @@ def main():
     print(f"{len(saved)} stats saved in {template_path}, {len(rendered)} rendered at {url}")
     failures = 0
     for (block_id, settings), shown in zip(saved, rendered + [("", "")] * len(saved)):
-        want = (" ".join(settings.get("value", "").split()), " ".join(settings.get("label", "").split()))
+        value = " ".join((settings.get("value", "") + " " + settings.get("unit", "")).split())
+        want = (value, " ".join(settings.get("label", "").split()))
         ok = want == shown
         failures += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} {block_id}: saved {want!r}, shown {shown!r}")

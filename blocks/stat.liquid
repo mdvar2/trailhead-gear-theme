@@ -4,19 +4,64 @@
   group's "Stats row" preset). The Trail-ready section doesn't accept a stat
   on its own (README, Editor decisions, question 2).
 
+  The number is large and the unit small (README, Editor decisions, question
+  7). The unit is the optional unit setting; when that is empty, it is the
+  value's last word, when that word has no digit and the rest of the value
+  has one: "1.6 kg" is 1.6 and kg, "20 000 mm" is 20 000 and mm, "2 years" is
+  2 and years, "Free returns" stays whole. So stats saved before the unit
+  setting existed get the small unit without anyone opening the editor. No
+  setting id was renamed or removed: value and label are read as before.
+
   It follows the colour scheme of the section it's in: the section sets the
   scheme's class, and the stat only uses currentcolor.
 
   Empty: it needs a value. Without one, a shopper sees nothing; the editor
-  shows a note. The label is optional.
+  shows a note. The label and the unit are optional.
 
   @example
   {% content_for 'block', type: 'stat', id: 'stat' %}
 {% enddoc %}
 
-{%- if block.settings.value != blank -%}
+{%- liquid
+  assign value = block.settings.value | strip
+  assign number = value
+  assign unit = block.settings.unit | strip
+
+  if unit == blank
+    assign words = value | split: ' '
+    if words.size > 1
+      assign last_word = words | last
+      assign rest = value | remove_last: last_word | strip
+
+      assign last_has_digit = false
+      assign rest_has_digit = false
+      assign digits = '0,1,2,3,4,5,6,7,8,9' | split: ','
+      for digit in digits
+        if last_word contains digit
+          assign last_has_digit = true
+        endif
+        if rest contains digit
+          assign rest_has_digit = true
+        endif
+      endfor
+
+      if rest_has_digit and last_has_digit == false
+        assign number = rest
+        assign unit = last_word
+      endif
+    endif
+  endif
+-%}
+
+{%- if value != blank -%}
   <div class="stat" {{ block.shopify_attributes }}>
-    <p class="stat__value">{{ block.settings.value | escape }}</p>
+    <p class="stat__value">
+      {%- if unit != blank -%}
+        <span class="stat__number">{{ number | escape }}</span> <span class="stat__unit">{{ unit | escape }}</span>
+      {%- else -%}
+        <span class="stat__number">{{ number | escape }}</span>
+      {%- endif -%}
+    </p>
     {%- if block.settings.label != blank -%}
       <p class="stat__label">{{ block.settings.label | escape }}</p>
     {%- endif -%}
@@ -40,6 +85,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .stat__unit {
+    font-size: 0.5em;
+    font-weight: 600;
+  }
+
   .stat__label {
     font-size: 0.9375rem;
     opacity: 0.85;
@@ -57,6 +107,12 @@
       "label": "t:blocks.stat.value",
       "info": "t:blocks.stat.value_info",
       "default": "1.6 kg"
+    },
+    {
+      "type": "text",
+      "id": "unit",
+      "label": "t:blocks.stat.unit",
+      "info": "t:blocks.stat.unit_info"
     },
     {
       "type": "text",
