@@ -236,6 +236,19 @@ Each rule was broken on purpose, one at a time, and undone before the next. The 
 | A variable assigned and never used | `shopify theme check`: **UnusedAssign** (warning) |
 | The card rendered without its `product` | `shopify theme check`: **no offenses**. The VS Code Shopify Liquid extension: **MissingRenderSnippetArguments**. See question 8. |
 
+## After merging: the connected theme
+
+PR #1 was merged into `main` with a merge commit (`8029014`, parents `8310ade` and `d7b5621`). Shopify synced `main` to
+the connected **trailhead-gear-theme/main** theme, which stays **unpublished**; Horizon is still the live theme. The connected
+theme now shows the grid in the merchant's settings: `--color-background: #E8EFE5` and `--page-width: 110rem` (Wide). Its
+page 1 cards are identical to the preview's. Details: [connected-theme-after-merge.txt](docs/evidence/connected-theme-after-merge.txt).
+
+| Before the merge: Skeleton's list, already in the merchant's colours | After the merge: the Trailhead grid, in the merchant's colours and width |
+| --- | --- |
+| ![before](docs/evidence/12-connected-theme-before-merge-1920.png) | ![after](docs/evidence/13-connected-theme-after-merge-1920.png) |
+
+The audit page and a phone, on the connected theme: [audit](docs/evidence/14-connected-theme-audit.png), [phone](docs/evidence/15-connected-theme-phone.png).
+
 ## Still open
 
 | Requirement | Status |
