@@ -1,0 +1,15 @@
+Connected theme after PR #1 was merged (2026-12-01)
+
+main: 8029014 "Merge pull request #1 from mdvar2/assignment-13-1" (a merge commit; parents 8310ade, d7b5621)
+main's tree is identical to the reviewed PR head d7b5621.
+config/settings_data.json on main: "max_page_width": "110rem", "background_color": "#E8EFE5" (the merchant's, from 8310ade)
+
+shopify theme list:
+  Horizon                     [live]           #190870192361
+  trailhead-gear-theme/main   [unpublished]    #190893654249   <- the connected theme; still not published
+  Development (...)           [development]    #190893785321   <- the theme dev preview
+
+The connected theme, /collections/all?preview_theme_id=190893654249, after Shopify synced main:
+  rendered by theme 190893654249; --color-background: #E8EFE5; --page-width: 110rem
+  "Showing 1-12 of 30", 12 product cards
+  Its 12 cards (class, title, price, badges) are identical to the theme dev preview's page 1: True
