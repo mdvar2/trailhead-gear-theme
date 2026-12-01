@@ -49,8 +49,8 @@ The store starts empty: it was created from the Dev Dashboard with **Generate te
    - **Camping**: the product tag is `camping` (smart collection).
    - **Footwear**: the product type is `Boots` (smart collection).
    - **Coming soon**: manual, with no products.
-4. Two products have a photo taken by the store owner, with alt text. The other 28 have no image, on purpose, so
-   the card's placeholder can be seen.
+4. **Not done yet:** two products are meant to have a photo taken by the store owner, with alt text, and the other 28
+   none, so the card's placeholder can be seen. For now all 30 have no image (see [Still open](#still-open)).
 
 ### Branches and themes
 
@@ -235,6 +235,18 @@ Each rule was broken on purpose, one at a time, and undone before the next. The 
 | The card pulled in with `include` from a new snippet | `shopify theme check`: **DeprecatedTag** (warning), "Use the 'render' tag instead of 'include'" |
 | A variable assigned and never used | `shopify theme check`: **UnusedAssign** (warning) |
 | The card rendered without its `product` | `shopify theme check`: **no offenses**. The VS Code Shopify Liquid extension: **MissingRenderSnippetArguments**. See question 8. |
+
+## Still open
+
+| Requirement | Status |
+| --- | --- |
+| **Two real photos**, taken by the store owner, with alt text, on two products (Part 1) | **Incomplete.** No product has a photo yet, so all 30 cards show the placeholder. |
+| A card **with** a photo: `srcset` from the question 5 `widths`, a `sizes` that follows the merchant's page width, eager for cards 1–4 and lazy after (Part 3) | **Not verified on the store.** The Liquid is written, and every card without a photo is checked to show the placeholder. But no `<img>` has been rendered yet, so the image attributes haven't been checked in real HTML. |
+| A product page with a real photo (PR evidence) | **Missing**, for the same reason. |
+
+To finish: add two photos with alt text (the Amatola Hiking Boot and the Basecamp Dome Tent are good choices: the first is
+card 1 on `/collections/all` and in Footwear, the second is in Camping). Then rerun the storefront checks, which test every
+`<img>` for `srcset`, `sizes`, `width`, `height` and eager/lazy, and add the screenshots.
 
 ## Legacy
 
