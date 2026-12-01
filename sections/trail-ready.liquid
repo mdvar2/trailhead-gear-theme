@@ -1,0 +1,307 @@
+{% comment %}
+  Trail-ready: a band for the home page, built by the merchant in the theme
+  editor from theme blocks. README, Editor decisions, questions 1 to 8.
+
+  - Colour: one colour scheme. The scheme's class is the only colour here.
+  - The heading is a static block (id "heading"): always first, editable and
+    hideable, never removed or moved.
+  - Layout: stacked (one column) or split (two columns from 750px; a phone
+    always stacks). Settings that only apply to one layout use visible_if.
+  - Blocks: heading, text, image, button, gear pick and group, at most 8.
+    A stat goes in a group (the Stats row preset), never on its own.
+{% endcomment %}
+
+{%- liquid
+  assign layout = section.settings.layout
+
+  case section.settings.split_ratio
+    when 'wide_left'
+      assign columns = '3fr 2fr'
+    when 'wide_right'
+      assign columns = '2fr 3fr'
+    else
+      assign columns = '1fr 1fr'
+  endcase
+-%}
+
+<div
+  class="trail-ready full-width color-{{ section.settings.color_scheme.id }}{% unless request.design_mode %} trail-ready--shopper{% endunless %}"
+  style="
+    --trail-padding-top: {{ section.settings.padding_top }}px;
+    --trail-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --trail-gap: {{ section.settings.gap }}px;
+    --trail-columns: {{ columns }};
+  "
+>
+  <div class="trail-ready__inner trail-ready--{{ layout }} trail-ready--{{ section.settings.content_width }} trail-ready--align-{{ section.settings.vertical_alignment }}">
+    {% content_for 'block', type: 'heading', id: 'heading' %}
+
+    <div class="trail-ready__blocks">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .trail-ready {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    padding-block: var(--trail-padding-top) var(--trail-padding-bottom);
+  }
+
+  .trail-ready__inner {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--trail-gap);
+    min-width: 0;
+  }
+
+  .trail-ready__blocks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--trail-gap);
+    min-width: 0;
+  }
+
+  /*
+    For shoppers: no empty blocks area, and no empty band when the heading is
+    hidden and no block has anything to show. The editor keeps both, so the
+    merchant can still find the section.
+  */
+  .trail-ready--shopper .trail-ready__blocks:not(:has(> *)) {
+    display: none;
+  }
+
+  .trail-ready--shopper:not(:has(.heading, .trail-ready__blocks > *)) {
+    display: none;
+  }
+
+  .trail-ready--stacked.trail-ready--narrow {
+    width: 100%;
+    max-width: 48rem;
+  }
+
+  @media (min-width: 750px) {
+    .trail-ready--split .trail-ready__blocks {
+      display: grid;
+      grid-template-columns: var(--trail-columns);
+      align-items: start;
+    }
+
+    .trail-ready--split.trail-ready--align-center .trail-ready__blocks {
+      align-items: center;
+    }
+
+    .trail-ready--split .trail-ready__blocks > * {
+      min-width: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.trail_ready.name",
+  "tag": "section",
+  "class": "trail-ready-section",
+  "blocks": [
+    { "type": "heading" },
+    { "type": "text" },
+    { "type": "image" },
+    { "type": "button" },
+    { "type": "gear-pick" },
+    { "type": "group" }
+  ],
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.trail_ready.colour"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:info.color_scheme",
+      "default": "trail-light"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.trail_ready.layout",
+      "info": "t:sections.trail_ready.layout_info",
+      "options": [
+        { "value": "stacked", "label": "t:sections.trail_ready.layout_stacked" },
+        { "value": "split", "label": "t:sections.trail_ready.layout_split" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:sections.trail_ready.content_width",
+      "info": "t:sections.trail_ready.content_width_info",
+      "visible_if": "{{ section.settings.layout == 'stacked' }}",
+      "options": [
+        { "value": "full", "label": "t:sections.trail_ready.width_full" },
+        { "value": "narrow", "label": "t:sections.trail_ready.width_narrow" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "select",
+      "id": "split_ratio",
+      "label": "t:sections.trail_ready.split_ratio",
+      "info": "t:sections.trail_ready.split_ratio_info",
+      "visible_if": "{{ section.settings.layout == 'split' }}",
+      "options": [
+        { "value": "equal", "label": "t:sections.trail_ready.ratio_equal" },
+        { "value": "wide_left", "label": "t:sections.trail_ready.ratio_wide_left" },
+        { "value": "wide_right", "label": "t:sections.trail_ready.ratio_wide_right" }
+      ],
+      "default": "equal"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "t:sections.trail_ready.vertical_alignment",
+      "visible_if": "{{ section.settings.layout == 'split' }}",
+      "options": [
+        { "value": "top", "label": "t:sections.trail_ready.align_top" },
+        { "value": "center", "label": "t:sections.trail_ready.align_center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.trail_ready.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.trail_ready.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.trail_ready.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:labels.gap",
+      "info": "t:sections.trail_ready.gap_info",
+      "min": 8,
+      "max": 64,
+      "step": 8,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.trail_ready.preset_stats",
+      "category": "t:sections.trail_ready.category",
+      "settings": {
+        "color_scheme": "night-camp",
+        "layout": "stacked"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": { "heading": "Built for the trail" }
+        },
+        "stats": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "padding": 0,
+            "gap": 32
+          },
+          "blocks": {
+            "stat_1": {
+              "type": "stat",
+              "settings": { "value": "1.6 kg", "label": "Pack weight" }
+            },
+            "stat_2": {
+              "type": "stat",
+              "settings": { "value": "20 000 mm", "label": "Waterproof rating" }
+            },
+            "stat_3": {
+              "type": "stat",
+              "settings": { "value": "2 years", "label": "Warranty" }
+            }
+          },
+          "block_order": ["stat_1", "stat_2", "stat_3"]
+        },
+        "button": {
+          "type": "button",
+          "settings": { "label": "Shop the range", "link": "/collections/all", "style": "primary" }
+        }
+      },
+      "block_order": ["stats", "button"]
+    },
+    {
+      "name": "t:sections.trail_ready.preset_image_text",
+      "category": "t:sections.trail_ready.category",
+      "settings": {
+        "color_scheme": "trail-light",
+        "layout": "split",
+        "split_ratio": "equal",
+        "vertical_alignment": "center"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": { "heading": "Made for the mountains" }
+        },
+        "image": {
+          "type": "image",
+          "settings": { "aspect_ratio": "landscape" }
+        },
+        "copy": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 24
+          },
+          "blocks": {
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              }
+            },
+            "button": {
+              "type": "button",
+              "settings": { "label": "Shop now", "link": "/collections/all", "style": "primary" }
+            }
+          },
+          "block_order": ["text", "button"]
+        }
+      },
+      "block_order": ["image", "copy"]
+    }
+  ]
+}
+{% endschema %}
