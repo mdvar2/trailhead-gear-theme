@@ -1,0 +1,23 @@
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\blocks\stat.liquid                       │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSchemaTranslations                                            │
+│  't:blocks.stat.value_info' does not have a matching entry in                │
+│  'locales/en.default.schema.json'                                            │
+│                                                                              │
+│  58  "info": "t:blocks.stat.value_info",                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  51 files inspected with 1 total offenses found across 1 files.              │
+│  1 errors.                                                                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

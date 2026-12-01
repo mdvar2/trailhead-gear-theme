@@ -1,0 +1,29 @@
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\sections\trail-ready.liquid              │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block type "buton" must be allowed in "blocks" at the root of this    │
+│  schema.                                                                     │
+│                                                                              │
+│  253  "type": "buton",                                                       │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/buton.liquid' does not exist.                           │
+│                                                                              │
+│  253  "type": "buton",                                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  51 files inspected with 2 total offenses found across 1 files.              │
+│  2 errors.                                                                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

@@ -239,7 +239,7 @@ theme blocks. Written before any schema. A partner and a reviewer check the sect
 | Block (file) | Settings (id: type, default) | Needs | Empty, as a shopper sees it | Empty, in the editor |
 | --- | --- | --- | --- | --- |
 | Heading (`blocks/heading.liquid`, new) | `heading`: text, "Built for the trail"; `size`: select large/medium, large; `alignment`: text alignment, left | `heading` | Nothing | Note: "Heading: add a heading, or hide this block" |
-| Text (`blocks/text.liquid`, Skeleton's) | `text`: text, "Text"; `text_style`: select, title; `alignment`: text alignment, left. **Unchanged ids.** | `text` | Nothing | Note: "Text: add some text" |
+| Text (`blocks/text.liquid`, Skeleton's) | `text`: text, "Text"; `text_style`: select, title; `alignment`: text alignment, left. **Unchanged ids.** A second preset, **Paragraph**, starts as normal text. | `text` | Nothing | Note: "Text: add some text" |
 | Image (`blocks/image.liquid`, new) | `image`: image picker (no default possible); `aspect_ratio`: select original/landscape/square/portrait, landscape | `image` | Nothing (never a broken `<img>`) | Shopify's landscape placeholder drawing, in the chosen shape, with the note "Image: choose a photo" |
 | Button (`blocks/button.liquid`, new) | `label`: text, "Shop now"; `link`: URL, `/collections/all`; `style`: select primary/secondary, primary | `label` **and** `link` | Nothing (a button without both is a dead button) | Note: "Button: add a label and a link" |
 | Stat (`blocks/stat.liquid`, new) | `value`: text, "1.6 kg"; `label`: text, "Pack weight" | `value` | Nothing (a label without a number says nothing) | Note: "Stat: add a value, such as 1.6 kg" |
@@ -290,6 +290,16 @@ recolour pages this assignment doesn't touch. The schemes colour sections; the t
 shipped pass; a scheme they change is checked with the same contrast script (question 8), and the info line on the
 setting says so.
 
+**Found while building:** Shopify refuses a scheme group whose background role has no gradient
+(`role: background.gradient must refer to a definition with type: color_background`, from the upload, not from Theme
+Check). So each scheme also has an optional `background_gradient`, empty in both schemes. It is used, not just
+declared: when set, `css-variables.liquid` draws it over the background colour; its info line asks for a gradient
+close to that colour so the contrast above still holds.
+
+**Why `config/settings_data.json` changed on this branch:** a scheme's colours are stored there, under
+`current.color_schemes` (the schema only describes the fields). The commit only adds `trail-light` and `night-camp`;
+the merchant's saved `max_page_width` and `background_color` are kept byte for byte.
+
 ### 4. The layout setting
 
 `layout` (select), on the section:
@@ -330,7 +340,7 @@ added by the merchant: it isn't in a preset, because a preset that shows nothing
 
 | File | Setting ids |
 | --- | --- |
-| `config/settings_schema.json` | `color_schemes` (group; each scheme `background`, `text`, `button`, `button_label`); Skeleton's ids unchanged |
+| `config/settings_schema.json` | `color_schemes` (group; each scheme `background`, `background_gradient`, `text`, `button`, `button_label`); scheme ids `trail-light`, `night-camp`; Skeleton's ids unchanged |
 | `sections/trail-ready.liquid` | `color_scheme`, `layout`, `content_width`, `split_ratio`, `vertical_alignment`, `padding_top`, `padding_bottom`, `gap` |
 | `blocks/heading.liquid` | `heading`, `size`, `alignment` |
 | `blocks/text.liquid` | `text`, `text_style`, `alignment` (Skeleton's) |
@@ -405,6 +415,17 @@ Each rule was broken on purpose, one at a time, and undone before the next. The 
 | The card pulled in with `include` from a new snippet | `shopify theme check`: **DeprecatedTag** (warning), "Use the 'render' tag instead of 'include'" |
 | A variable assigned and never used | `shopify theme check`: **UnusedAssign** (warning) |
 | The card rendered without its `product` | `shopify theme check`: **no offenses**. The VS Code Shopify Liquid extension: **MissingRenderSnippetArguments**. See question 8. |
+
+### Assignment 13.2
+
+Full output in [docs/checks/13.2](docs/checks/13.2).
+
+| Broken on purpose | What reported it |
+| --- | --- |
+| The stats preset's button named `buton`, a block type that doesn't exist | `shopify theme check`: **ValidBlockTarget** (2 errors): "Theme block 'blocks/buton.liquid' does not exist", and it isn't in the section's `blocks` |
+| The stat's `t:blocks.stat.value_info` key removed from `en.default.schema.json` | `shopify theme check`: **ValidSchemaTranslations** (error) |
+| `blocks/stat.liquid` renamed after the partner's page uses it | **Not run yet**: needs the partner's `templates/index.json` (expected: **JSONMissingBlock**) |
+| A stat setting id renamed (Part 6's wrong way), on a throwaway branch | **Not run yet**: needs the partner's page. Theme Check is expected to say nothing; `tools/check_home.py` and the page itself are what catch it (question 8) |
 
 ## After merging: the connected theme
 
