@@ -14,5 +14,39 @@
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --color-button: {{ settings.foreground_color }};
+    --color-button-label: {{ settings.background_color }};
+    --color-badge-low: #9a3412;
+    --color-badge-backorder: #1e40af;
+    --color-sale: #991b1b;
   }
+
+  {% comment %}
+    Colour schemes (README, Editor decisions, question 3). This is the only place a scheme's colours are written:
+    a section adds the class color-<scheme id> and everything inside it follows. The badge and sale colours are
+    picked by the background's brightness, so they stay readable on any scheme the merchant makes.
+  {% endcomment %}
+  {%- for scheme in settings.color_schemes %}
+    {%- assign brightness = scheme.settings.background | color_brightness %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-foreground: {{ scheme.settings.text }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-label: {{ scheme.settings.button_label }};
+      {%- if brightness < 128 %}
+        --color-badge-low: #fdba74;
+        --color-badge-backorder: #93c5fd;
+        --color-sale: #fca5a5;
+      {%- else %}
+        --color-badge-low: #9a3412;
+        --color-badge-backorder: #1e40af;
+        --color-sale: #991b1b;
+      {%- endif %}
+      background-color: var(--color-background);
+      {%- if scheme.settings.background_gradient != blank %}
+        background-image: {{ scheme.settings.background_gradient }};
+      {%- endif %}
+      color: var(--color-foreground);
+    }
+  {%- endfor %}
 {% endstyle %}

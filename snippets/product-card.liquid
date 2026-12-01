@@ -13,11 +13,13 @@
   @param {product} product - The product to show
   @param {boolean} [eager] - Load the image eagerly, for cards in the first row. Defaults to lazy.
   @param {number} [heading_level] - The level of the title's heading. Defaults to 2.
+  @param {string} [sizes] - The image's sizes, for a card outside the grid (the gear pick block). Defaults to the grid's.
 
   @example
   {% render 'product-card', product: product %}
   {% render 'product-card', product: product, eager: true %}
   {% render 'product-card', product: item, heading_level: 3 %}
+  {% render 'product-card', product: product, heading_level: 3, sizes: '352px' %}
 {% enddoc %}
 
 {%- liquid
@@ -58,9 +60,10 @@
   endcase
 -%}
 
-{%- capture sizes -%}
+{%- capture grid_sizes -%}
   (min-width: {{ page_px }}px) {{ widest_card }}px, (min-width: 990px) calc((100vw - {{ laptop_minus }}px) / 4), (min-width: 750px) calc((100vw - {{ tablet_minus }}px) / 3), calc((100vw - {{ phone_minus }}px) / 2)
 {%- endcapture -%}
+{%- assign sizes = sizes | default: grid_sizes -%}
 
 <article class="{{ card_class }}">
   <div class="product-card__media">
@@ -107,7 +110,7 @@
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 0.5rem;
-    background: rgb(0 0 0 / 0.05);
+    background: color-mix(in srgb, currentcolor 6%, transparent);
   }
 
   .product-card__image {
@@ -117,7 +120,7 @@
   }
 
   .product-card__placeholder {
-    fill: rgb(0 0 0 / 0.35);
+    fill: color-mix(in srgb, currentcolor 35%, transparent);
   }
 
   .product-card--sold-out .product-card__image {
