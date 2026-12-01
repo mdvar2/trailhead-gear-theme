@@ -1,0 +1,13 @@
+diff --git a/snippets/stock-badges.liquid b/snippets/stock-badges.liquid
+index 14b1e09..fca4427 100644
+--- a/snippets/stock-badges.liquid
++++ b/snippets/stock-badges.liquid
+@@ -41,7 +41,7 @@
+         assign stock_badge = 'backorder'
+       endif
+     elsif quantity > 0
+-      if quantity < low_stock_below
++      if quantity <= low_stock_below
+         assign stock_badge = 'only_left'
+       endif
+     endif
