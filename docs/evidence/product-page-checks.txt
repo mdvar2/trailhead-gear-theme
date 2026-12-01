@@ -1,0 +1,35 @@
+PASS summit-down-jacket: badges beside the price ['Only 2 left'] == ['Only 2 left']
+PASS summit-down-jacket: button 'Add to cart'
+PASS summit-down-jacket (S): badges beside the price ['Sold out'] == ['Sold out']
+PASS summit-down-jacket (S): button 'Sold out'
+PASS summit-down-jacket (L): badges beside the price [] == []
+PASS summit-down-jacket (L): button 'Add to cart'
+PASS fynbos-fleece: badges beside the price [] == []
+PASS fynbos-fleece: button 'Add to cart'
+PASS fynbos-fleece (L): badges beside the price ['Sale'] == ['Sale']
+PASS fynbos-fleece (L): button 'Add to cart'
+PASS basecamp-dome-tent: badges beside the price ['Only 4 left', 'Sale'] == ['Only 4 left', 'Sale']
+PASS basecamp-dome-tent: button 'Add to cart'
+PASS basecamp-dome-tent (4-person): badges beside the price ['Sale'] == ['Sale']
+PASS basecamp-dome-tent (4-person): button 'Add to cart'
+PASS family-cabin-tent: badges beside the price ['Ships on back-order'] == ['Ships on back-order']
+PASS family-cabin-tent: button 'Add to cart'
+PASS ultralight-trail-tent: badges beside the price [] == []
+PASS ultralight-trail-tent: button 'Add to cart'
+PASS karoo-windbreaker: badges beside the price ['Sold out'] == ['Sold out']
+PASS karoo-windbreaker: button 'Sold out'
+PASS expedition-pack-65-l: badges beside the price ['Ships on back-order', 'Sale'] == ['Ships on back-order', 'Sale']
+PASS expedition-pack-65-l: button 'Add to cart'
+PASS basecamp-dome-tent: Also in this collection = ['First Aid Kit', 'Water Filter', 'Sleeping Bag -5 C', 'Sleeping Mat'] (1-4 cards, never itself)
+PASS basecamp-dome-tent: heading 'Also in this collection'
+PASS camp-slide: Also in this collection = ['First Aid Kit', 'Water Filter', 'Sleeping Bag -5 C', 'Sleeping Mat'] (1-4 cards, never itself)
+PASS camp-slide: heading 'Also in this collection'
+PASS amatola-hiking-boot: Also in this collection = ['Camp Slide', 'Otter Approach Shoe', 'Trail Runner'] (1-4 cards, never itself)
+PASS amatola-hiking-boot: heading 'Also in this collection'
+PASS trail-runner: Also in this collection = ['Camp Slide', 'Otter Approach Shoe', 'Amatola Hiking Boot'] (1-4 cards, never itself)
+PASS trail-runner: heading 'Also in this collection'
+PASS ridgeline-rain-jacket: in no collection, so no heading and no empty row
+PASS fynbos-fleece: in no collection, so no heading and no empty row
+PASS trail-map-drakensberg-north: in no collection, so no heading and no empty row
+
+0 failure(s)

@@ -24,6 +24,8 @@
       {%- endif -%}
 
       {%- for part in paginate.parts -%}
+        {%- comment -%} part.title is a number for page parts; compare both as text. {%- endcomment -%}
+        {%- assign part_title = part.title | append: '' -%}
         <li>
           {%- if part.is_link -%}
             <a
@@ -33,7 +35,7 @@
             >
               {{- part.title -}}
             </a>
-          {%- elsif part.title == current_title -%}
+          {%- elsif part_title == current_title -%}
             <span class="pagination__link pagination__link--current" aria-current="page">{{ part.title }}</span>
           {%- else -%}
             <span class="pagination__gap">{{ part.title }}</span>
@@ -56,6 +58,7 @@
   .pagination__list {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 0.5rem;
     padding: 0;
