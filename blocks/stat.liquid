@@ -1,0 +1,70 @@
+{% doc %}
+  Renders one stat: a value, such as "1.6 kg", above a label, such as "Pack
+  weight". At home in a group, so a row of stats is a group of stats (the
+  group's "Stats row" preset). The Trail-ready section doesn't accept a stat
+  on its own (README, Editor decisions, question 2).
+
+  It follows the colour scheme of the section it's in: the section sets the
+  scheme's class, and the stat only uses currentcolor.
+
+  Empty: it needs a value. Without one, a shopper sees nothing; the editor
+  shows a note. The label is optional.
+
+  @example
+  {% content_for 'block', type: 'stat', id: 'stat' %}
+{% enddoc %}
+
+{%- if block.settings.value != blank -%}
+  <div class="stat" {{ block.shopify_attributes }}>
+    <p class="stat__value">{{ block.settings.value | escape }}</p>
+    {%- if block.settings.label != blank -%}
+      <p class="stat__label">{{ block.settings.label | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="editor-note" {{ block.shopify_attributes }}>{{ 'editor.stat_empty' | t }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .stat__value {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__label {
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.stat.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:blocks.stat.value",
+      "info": "t:blocks.stat.value_info",
+      "default": "1.6 kg"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.stat.label",
+      "default": "Pack weight"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.stat.name" }]
+}
+{% endschema %}

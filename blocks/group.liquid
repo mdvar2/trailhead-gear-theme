@@ -7,14 +7,20 @@
   This component is a wrapper concerned only with rendering its children in
   the specified layout direction with appropriate padding and alignment.
 
+  Trailhead Gear: the children wrap onto a new line when a row is too narrow
+  (three stats on a phone), with a gap between them. The Stats row preset is a
+  row of three stats, so the merchant never builds one by hand (README, Editor
+  decisions, question 2).
+
   @example
   {% content_for 'block', type: 'group', id: 'group' %}
 {% enddoc %}
 
 <div
-  class="group {{ block.settings.layout_direction }}"
+  class="group {{ block.settings.layout_direction }}{% unless request.design_mode %} group--shopper{% endunless %}"
   style="
     --padding: {{ block.settings.padding }}px;
+    --gap: {{ block.settings.gap }}px;
     --alignment: {{ block.settings.alignment }};
   "
   {{ block.shopify_attributes }}
@@ -25,15 +31,20 @@
 {% stylesheet %}
   .group {
     display: flex;
-    flex-wrap: nowrap;
-    overflow: hidden;
+    flex-wrap: wrap;
+    gap: var(--gap);
     width: 100%;
+  }
+
+  /* For shoppers, a group whose blocks all have nothing to show takes no space. */
+  .group--shopper:not(:has(> *)) {
+    display: none;
   }
 
   .group--horizontal {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     padding: 0 var(--padding);
   }
 
@@ -47,6 +58,7 @@
 {% schema %}
 {
   "name": "t:general.group",
+  "tag": null,
   "blocks": [{ "type": "@theme" }],
   "settings": [
     {
@@ -80,6 +92,17 @@
       "max": 200,
       "step": 2,
       "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:labels.gap",
+      "info": "t:info.group_gap",
+      "default": 24,
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px"
     }
   ],
   "presets": [
@@ -99,6 +122,30 @@
         "layout_direction": "group--horizontal",
         "padding": 0
       }
+    },
+    {
+      "name": "t:general.stats_row",
+      "category": "t:general.layout",
+      "settings": {
+        "layout_direction": "group--horizontal",
+        "padding": 0,
+        "gap": 32
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": { "value": "1.6 kg", "label": "Pack weight" }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": { "value": "20 000 mm", "label": "Waterproof rating" }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": { "value": "2 years", "label": "Warranty" }
+        }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3"]
     }
   ]
 }

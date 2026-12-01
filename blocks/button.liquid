@@ -1,0 +1,94 @@
+{% doc %}
+  Renders a link styled as a button, in the colours of the section's scheme:
+  primary is the scheme's button colour, secondary an outline in its text
+  colour.
+
+  Empty: it needs both a label and a link. Without either, a shopper sees
+  nothing (never a dead button); the editor shows a note (README, Editor
+  decisions, question 1).
+
+  @example
+  {% content_for 'block', type: 'button', id: 'button' %}
+{% enddoc %}
+
+{%- if block.settings.label != blank and block.settings.link != blank -%}
+  <a
+    class="button button--{{ block.settings.style }}"
+    href="{{ block.settings.link }}"
+    {{ block.shopify_attributes }}
+  >
+    {{- block.settings.label | escape -}}
+  </a>
+{%- elsif request.design_mode -%}
+  <p class="editor-note" {{ block.shopify_attributes }}>{{ 'editor.button_empty' | t }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    width: fit-content;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.5rem;
+    border: 2px solid var(--color-button);
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .button--primary {
+    background: var(--color-button);
+    color: var(--color-button-label);
+  }
+
+  .button--secondary {
+    border-color: currentcolor;
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.button.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.button.label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:blocks.button.link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.button.style",
+      "options": [
+        { "value": "primary", "label": "t:blocks.button.style_primary" },
+        { "value": "secondary", "label": "t:blocks.button.style_secondary" }
+      ],
+      "default": "primary"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.button.name" }]
+}
+{% endschema %}

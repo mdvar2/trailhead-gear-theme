@@ -38,6 +38,14 @@
       "page": "Page {{ number }}"
     }
   },
+  "editor": {
+    "heading_empty": "Heading: add a heading, or hide this block.",
+    "text_empty": "Text: add some text.",
+    "image_empty": "Image: choose a photo. Shoppers see nothing here until you do.",
+    "button_empty": "Button: add a label and a link. Shoppers see nothing here until both are set.",
+    "stat_empty": "Stat: add a value, such as 1.6 kg.",
+    "gear_pick_empty": "Gear pick: choose a product. Shoppers see nothing here until you do."
+  },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",

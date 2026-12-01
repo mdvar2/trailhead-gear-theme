@@ -1,17 +1,24 @@
 {% doc %}
   Renders a text block.
 
+  Empty: a shopper sees nothing; the editor shows a note so the merchant can
+  find the block (README, Editor decisions, question 1).
+
   @example
   {% content_for 'block', type: 'text', id: 'text' %}
 {% enddoc %}
 
-<div
-  class="text {{ block.settings.text_style }}"
-  style="--text-align: {{ block.settings.alignment }}"
-  {{ block.shopify_attributes }}
->
-  {{ block.settings.text }}
-</div>
+{%- if block.settings.text != blank -%}
+  <div
+    class="text {{ block.settings.text_style }}"
+    style="--text-align: {{ block.settings.alignment }}"
+    {{ block.shopify_attributes }}
+  >
+    {{ block.settings.text }}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="editor-note" {{ block.shopify_attributes }}>{{ 'editor.text_empty' | t }}</p>
+{%- endif -%}
 
 {% stylesheet %}
   .text {
@@ -24,11 +31,16 @@
   .text--subtitle {
     font-size: 1.5rem;
   }
+  .text--normal {
+    max-width: 65ch;
+    line-height: 1.6;
+  }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.text",
+  "tag": null,
   "settings": [
     {
       "type": "text",
@@ -54,6 +66,15 @@
       "default": "left"
     }
   ],
-  "presets": [{ "name": "t:general.text" }]
+  "presets": [
+    { "name": "t:general.text" },
+    {
+      "name": "t:blocks.text.paragraph",
+      "settings": {
+        "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
+        "text_style": "text--normal"
+      }
+    }
+  ]
 }
 {% endschema %}
