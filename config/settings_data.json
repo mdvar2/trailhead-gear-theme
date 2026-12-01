@@ -8,5 +8,9 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "max_page_width": "110rem",
+    "background_color": "#E8EFE5",
+    "content_for_index": []
+  }
 }
