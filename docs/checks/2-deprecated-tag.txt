@@ -1,0 +1,29 @@
+$ cat snippets/card-via-include.liquid
+{% doc %}
+  Deliberately wrong: includes the product card instead of rendering it.
+
+  @param {product} product - The product to show
+
+  @example
+  {% render 'card-via-include', product: product %}
+{% enddoc %}
+
+{% include 'product-card' %}
+
+$ shopify theme check
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+ info
+  :\Users\gwiny\trailhead-gear-theme\snippets\card-via-include.liquid
+  [warning]: DeprecatedTag
+  Use the 'render' tag instead of 'include'
+  10  {% include 'product-card' %}
+  [warning]: OrphanedSnippet
+  This snippet is not referenced by any other files
+  1  {% doc %}
+  [warning]: UnusedDocParam
+  The parameter 'product' is defined but not used in this file.
+  4  @param {product} product - The product to show
+ info
+  Theme Check Summary.
+  46 files inspected with 3 total offenses found across 1 files.
+  3 warnings.

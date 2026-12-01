@@ -1,0 +1,106 @@
+{% doc %}
+  Renders the badges for one variant: at most one stock badge (Sold out,
+  Only N left or Ships on back-order), then Sale. Outputs nothing when no
+  badge applies.
+
+  This is the only file in the theme that decides badges, and the only place
+  the low-stock threshold lives. The product card, the product page and the
+  stock audit page all render it. The rules are the stock table in the README
+  (Theme decisions, question 2).
+
+  @param {variant} variant - The one variant the card or page describes
+
+  @example
+  {% render 'stock-badges', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  # The low-stock threshold: "Only N left" shows for 1 to (low_stock_below - 1).
+  assign low_stock_below = 5
+
+  assign quantity = variant.inventory_quantity | default: 0
+  assign compare_at_price = variant.compare_at_price | default: 0
+
+  assign on_sale = false
+  if compare_at_price > variant.price
+    assign on_sale = true
+  endif
+
+  # Untracked stock: inventory_quantity counts items sold, not items left.
+  assign tracked = true
+  if variant.inventory_management == blank
+    assign tracked = false
+  endif
+
+  assign stock_badge = 'none'
+  if variant.available == false
+    assign stock_badge = 'sold_out'
+  elsif tracked
+    if variant.inventory_policy == 'continue'
+      if quantity <= 0
+        assign stock_badge = 'backorder'
+      endif
+    elsif quantity > 0
+      if quantity < low_stock_below
+        assign stock_badge = 'only_left'
+      endif
+    endif
+  endif
+
+  assign has_badges = on_sale
+  if stock_badge != 'none'
+    assign has_badges = true
+  endif
+-%}
+
+{%- if has_badges -%}
+  <ul class="badges" role="list">
+    {%- case stock_badge -%}
+      {%- when 'sold_out' -%}
+        <li class="badge badge--sold-out">{{ 'products.badges.sold_out' | t }}</li>
+      {%- when 'only_left' -%}
+        <li class="badge badge--low">{{ 'products.badges.only_left' | t: count: quantity }}</li>
+      {%- when 'backorder' -%}
+        <li class="badge badge--backorder">{{ 'products.badges.backorder' | t }}</li>
+    {%- endcase -%}
+    {%- if on_sale -%}
+      <li class="badge badge--sale">{{ 'products.badges.sale' | t }}</li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badge {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid currentcolor;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .badge--sold-out {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .badge--low {
+    color: #9a3412;
+  }
+
+  .badge--backorder {
+    color: #1e40af;
+  }
+
+  .badge--sale {
+    color: #991b1b;
+  }
+{% endstylesheet %}

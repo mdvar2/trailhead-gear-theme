@@ -1,0 +1,39 @@
+$ git log --oneline --graph --all
+*   9e135ae Merge main (the merchant's theme-editor settings) into assignment-13-1
+|\  
+| * 8310ade Update from Shopify for theme trailhead-gear-theme/main by Imi Gwinya
+* | bf78486 docs(evidence): the threshold twist: '5 or under' changes the Drakensberg vest and the Sleeping Mat, and nothing else; undone
+* | 84712b2 fix(pagination): mark the current page; Shopify gives its title as a number
+* | 962b210 docs: questions 1, 2 and 3 and the Legacy table checked against trailhead-gear-products.csv
+* | 6920d30 fix: Sale follows the variant's own prices when sold out; image sizes follow the merchant's page width and margin
+* | 9636c94 docs(checks): four rules broken on purpose; the card without its product passes the terminal, the editor catches it
+* | 8f43bd8 feat: 12-a-page collection grid, product page badges and 'Also in this collection', stock audit template
+* | ff56e4c feat: product card, price, stock badges and pagination snippets, each with a doc header
+* | b75347c docs: Run it, Theme decisions 1-8 and the Legacy badge review, before any Liquid
+|/  
+* 4c866ee chore: Skeleton theme v1.0.0 from shopify theme init
+
+$ git show --stat 8310ade
+8310ade shopify[bot]
+2026-12-01 08:00:18 +0000
+Update from Shopify for theme trailhead-gear-theme/main by Imi Gwinya
+
+ config/settings_data.json | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+$ git diff 4c866ee 8310ade -- config/settings_data.json
+diff --git a/config/settings_data.json b/config/settings_data.json
+index 512f358..2d2237a 100644
+--- a/config/settings_data.json
++++ b/config/settings_data.json
+@@ -8,5 +8,9 @@
+  * ------------------------------------------------------------
+  */
+ {
+-  "current": {}
++  "current": {
++    "max_page_width": "110rem",
++    "background_color": "#E8EFE5",
++    "content_for_index": []
++  }
+ }

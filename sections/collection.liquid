@@ -1,41 +1,84 @@
 {% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
+  The collection page: any collection's products, twelve a page, as product
+  cards. Works on every collection, including an empty one.
 
   https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
+{% paginate collection.products by 12 %}
+  <div class="collection">
+    <h1 class="collection__title">{{ collection.title | escape }}</h1>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
-      </div>
-    {% endfor %}
+    {%- if paginate.items > 0 -%}
+      {%- liquid
+        assign first_shown = paginate.current_offset | plus: 1
+        assign last_shown = paginate.current_offset | plus: paginate.page_size
+        if last_shown > paginate.items
+          assign last_shown = paginate.items
+        endif
+      -%}
+      <p class="collection__count">
+        {{ 'collections.showing' | t: from: first_shown, to: last_shown, total: paginate.items }}
+      </p>
+    {%- endif -%}
 
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
-</div>
+    <ul class="product-grid" role="list">
+      {%- for product in collection.products -%}
+        {%- liquid
+          # The widest row is four cards, so the first four are the first row on every screen.
+          assign eager = false
+          if forloop.index <= 4
+            assign eager = true
+          endif
+        -%}
+        <li class="product-grid__item">
+          {% render 'product-card', product: product, eager: eager %}
+        </li>
+      {%- else -%}
+        <li class="product-grid__empty">{{ 'collections.empty' | t }}</li>
+      {%- endfor -%}
+    </ul>
+
+    {% render 'pagination', paginate: paginate %}
+  </div>
+{% endpaginate %}
 
 {% stylesheet %}
-  .collection-products {
+  .collection {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 750px) {
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 990px) {
+    .product-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .product-grid__item {
+    min-width: 0;
+  }
+
+  .product-grid__empty {
+    grid-column: 1 / -1;
+    padding-block: 3rem;
+    text-align: center;
   }
 {% endstylesheet %}
 

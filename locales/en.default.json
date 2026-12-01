@@ -28,7 +28,15 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "showing": "Showing {{ from }}–{{ to }} of {{ total }}",
+    "empty": "There are no products in this collection yet.",
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    }
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -48,5 +56,51 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "products": {
+    "badges": {
+      "sale": "Sale",
+      "sold_out": "Sold out",
+      "backorder": "Ships on back-order",
+      "only_left": {
+        "one": "Only {{ count }} left",
+        "other": "Only {{ count }} left"
+      }
+    },
+    "category": {
+      "jacket": "Jacket",
+      "tent": "Tent",
+      "boots": "Boots",
+      "pack": "Pack",
+      "accessory": "Accessory"
+    },
+    "price": {
+      "price": "Price",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price"
+    },
+    "product": {
+      "variant": "Options",
+      "quantity": "Quantity",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "also_in_collection": "Also in this collection"
+    }
+  },
+  "audit": {
+    "title": "Stock audit",
+    "yes": "Yes",
+    "no": "No",
+    "columns": {
+      "product": "Product",
+      "variant": "Variant on the card",
+      "tracked": "Stock tracked",
+      "quantity": "Quantity",
+      "policy": "When out of stock",
+      "available": "Available",
+      "price": "Price",
+      "compare_at": "Compare-at price",
+      "badges": "Badges"
+    }
   }
 }

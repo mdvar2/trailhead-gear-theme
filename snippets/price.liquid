@@ -1,0 +1,48 @@
+{% doc %}
+  Renders one variant's price, formatted by the store's money format. When
+  that variant's compare-at price is above its price, the compare-at price is
+  shown struck through after it. Only this variant's prices are read, never
+  another variant's.
+
+  @param {variant} variant - The one variant the card or page describes
+
+  @example
+  {% render 'price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign compare_at_price = variant.compare_at_price | default: 0
+-%}
+
+<p class="price">
+  {%- if compare_at_price > variant.price -%}
+    <span class="visually-hidden">{{ 'products.price.sale_price' | t }}</span>
+    <span class="price__current price__current--sale">{{ variant.price | money }}</span>
+    <span class="visually-hidden">{{ 'products.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at_price | money }}</s>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'products.price.price' | t }}</span>
+    <span class="price__current">{{ variant.price | money }}</span>
+  {%- endif -%}
+</p>
+
+{% stylesheet %}
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .price__current {
+    font-weight: bold;
+  }
+
+  .price__current--sale {
+    color: #991b1b;
+  }
+
+  .price__compare {
+    opacity: 0.7;
+  }
+{% endstylesheet %}

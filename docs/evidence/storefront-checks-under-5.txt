@@ -1,0 +1,428 @@
+== threshold: under 5
+PASS all p1: /collections/all?page=1 returns 200
+PASS all p1: 12 cards (expected 12)
+PASS all p1: showing line 'Showing 1–12 of 30' (expected 'Showing 1–12 of 30')
+PASS all p1: page links present, labelled 'Pages'
+PASS all p1: current page marked ['1'] (expected ['1'])
+PASS all p1: Amatola Hiking Boot: badges ['Only 3 left'] == ['Only 3 left']
+PASS all p1: Amatola Hiking Boot: price R 2,299.00 is the card variant's (7)
+PASS all p1: Amatola Hiking Boot: compare-at struck through only when on sale (None)
+PASS all p1: Amatola Hiking Boot: category Boots
+PASS all p1: Amatola Hiking Boot: sold-out class matches availability
+PASS all p1: Amatola Hiking Boot: no photo, so a placeholder SVG
+PASS all p1: Basecamp Dome Tent: badges ['Only 4 left', 'Sale'] == ['Only 4 left', 'Sale']
+PASS all p1: Basecamp Dome Tent: price R 2,999.00 is the card variant's (2-person)
+PASS all p1: Basecamp Dome Tent: compare-at struck through only when on sale (R 3,499.00)
+PASS all p1: Basecamp Dome Tent: category Tent
+PASS all p1: Basecamp Dome Tent: sold-out class matches availability
+PASS all p1: Basecamp Dome Tent: no photo, so a placeholder SVG
+PASS all p1: Bivvy Shelter: badges ['Only 1 left'] == ['Only 1 left']
+PASS all p1: Bivvy Shelter: price R 1,499.00 is the card variant's (Default Title)
+PASS all p1: Bivvy Shelter: compare-at struck through only when on sale (None)
+PASS all p1: Bivvy Shelter: category Tent
+PASS all p1: Bivvy Shelter: sold-out class matches availability
+PASS all p1: Bivvy Shelter: no photo, so a placeholder SVG
+PASS all p1: Camp Slide: badges [] == []
+PASS all p1: Camp Slide: price R 399.00 is the card variant's (7)
+PASS all p1: Camp Slide: compare-at struck through only when on sale (None)
+PASS all p1: Camp Slide: category Boots
+PASS all p1: Camp Slide: sold-out class matches availability
+PASS all p1: Camp Slide: no photo, so a placeholder SVG
+PASS all p1: Camp Stove: badges ['Only 2 left', 'Sale'] == ['Only 2 left', 'Sale']
+PASS all p1: Camp Stove: price R 899.00 is the card variant's (Default Title)
+PASS all p1: Camp Stove: compare-at struck through only when on sale (R 1,099.00)
+PASS all p1: Camp Stove: category Accessory
+PASS all p1: Camp Stove: sold-out class matches availability
+PASS all p1: Camp Stove: no photo, so a placeholder SVG
+PASS all p1: Coastal Softshell: badges [] == []
+PASS all p1: Coastal Softshell: price R 1,299.00 is the card variant's (S)
+PASS all p1: Coastal Softshell: compare-at struck through only when on sale (None)
+PASS all p1: Coastal Softshell: category Jacket
+PASS all p1: Coastal Softshell: sold-out class matches availability
+PASS all p1: Coastal Softshell: no photo, so a placeholder SVG
+PASS all p1: Daypack 25 L: badges [] == []
+PASS all p1: Daypack 25 L: price R 899.00 is the card variant's (Default Title)
+PASS all p1: Daypack 25 L: compare-at struck through only when on sale (None)
+PASS all p1: Daypack 25 L: category Pack
+PASS all p1: Daypack 25 L: sold-out class matches availability
+PASS all p1: Daypack 25 L: no photo, so a placeholder SVG
+PASS all p1: Drakensberg Insulated Vest: badges [] == []
+PASS all p1: Drakensberg Insulated Vest: price R 899.00 is the card variant's (S)
+PASS all p1: Drakensberg Insulated Vest: compare-at struck through only when on sale (None)
+PASS all p1: Drakensberg Insulated Vest: category Jacket
+PASS all p1: Drakensberg Insulated Vest: sold-out class matches availability
+PASS all p1: Drakensberg Insulated Vest: no photo, so a placeholder SVG
+PASS all p1: Dry Bag Set: badges [] == []
+PASS all p1: Dry Bag Set: price R 449.00 is the card variant's (Default Title)
+PASS all p1: Dry Bag Set: compare-at struck through only when on sale (None)
+PASS all p1: Dry Bag Set: category Pack
+PASS all p1: Dry Bag Set: sold-out class matches availability
+PASS all p1: Dry Bag Set: no photo, so a placeholder SVG
+PASS all p1: Expedition Pack 65 L: badges ['Ships on back-order', 'Sale'] == ['Ships on back-order', 'Sale']
+PASS all p1: Expedition Pack 65 L: price R 3,499.00 is the card variant's (Default Title)
+PASS all p1: Expedition Pack 65 L: compare-at struck through only when on sale (R 3,999.00)
+PASS all p1: Expedition Pack 65 L: category Pack
+PASS all p1: Expedition Pack 65 L: sold-out class matches availability
+PASS all p1: Expedition Pack 65 L: no photo, so a placeholder SVG
+PASS all p1: Family Cabin Tent: badges ['Ships on back-order'] == ['Ships on back-order']
+PASS all p1: Family Cabin Tent: price R 6,999.00 is the card variant's (6-person)
+PASS all p1: Family Cabin Tent: compare-at struck through only when on sale (None)
+PASS all p1: Family Cabin Tent: category Tent
+PASS all p1: Family Cabin Tent: sold-out class matches availability
+PASS all p1: Family Cabin Tent: no photo, so a placeholder SVG
+PASS all p1: First Aid Kit: badges [] == []
+PASS all p1: First Aid Kit: price R 499.00 is the card variant's (Default Title)
+PASS all p1: First Aid Kit: compare-at struck through only when on sale (None)
+PASS all p1: First Aid Kit: category Accessory
+PASS all p1: First Aid Kit: sold-out class matches availability
+PASS all p1: First Aid Kit: no photo, so a placeholder SVG
+PASS all p2: /collections/all?page=2 returns 200
+PASS all p2: 12 cards (expected 12)
+PASS all p2: showing line 'Showing 13–24 of 30' (expected 'Showing 13–24 of 30')
+PASS all p2: page links present, labelled 'Pages'
+PASS all p2: current page marked ['2'] (expected ['2'])
+PASS all p2: Fynbos Fleece: badges [] == []
+PASS all p2: Fynbos Fleece: price R 999.00 is the card variant's (S)
+PASS all p2: Fynbos Fleece: compare-at struck through only when on sale (None)
+PASS all p2: Fynbos Fleece: category Jacket
+PASS all p2: Fynbos Fleece: sold-out class matches availability
+PASS all p2: Fynbos Fleece: no photo, so a placeholder SVG
+PASS all p2: Gaiters: badges [] == []
+PASS all p2: Gaiters: price R 399.00 is the card variant's (S/M)
+PASS all p2: Gaiters: compare-at struck through only when on sale (None)
+PASS all p2: Gaiters: category Accessory
+PASS all p2: Gaiters: sold-out class matches availability
+PASS all p2: Gaiters: no photo, so a placeholder SVG
+PASS all p2: Hydration Pack 10 L: badges ['Only 4 left'] == ['Only 4 left']
+PASS all p2: Hydration Pack 10 L: price R 699.00 is the card variant's (Default Title)
+PASS all p2: Hydration Pack 10 L: compare-at struck through only when on sale (None)
+PASS all p2: Hydration Pack 10 L: category Pack
+PASS all p2: Hydration Pack 10 L: sold-out class matches availability
+PASS all p2: Hydration Pack 10 L: no photo, so a placeholder SVG
+PASS all p2: Karoo Windbreaker: badges ['Sold out'] == ['Sold out']
+PASS all p2: Karoo Windbreaker: price R 649.00 is the card variant's (S)
+PASS all p2: Karoo Windbreaker: compare-at struck through only when on sale (None)
+PASS all p2: Karoo Windbreaker: category Jacket
+PASS all p2: Karoo Windbreaker: sold-out class matches availability
+PASS all p2: Karoo Windbreaker: no photo, so a placeholder SVG
+PASS all p2: Otter Approach Shoe: badges ['Only 1 left'] == ['Only 1 left']
+PASS all p2: Otter Approach Shoe: price R 1,899.00 is the card variant's (8)
+PASS all p2: Otter Approach Shoe: compare-at struck through only when on sale (None)
+PASS all p2: Otter Approach Shoe: category Boots
+PASS all p2: Otter Approach Shoe: sold-out class matches availability
+PASS all p2: Otter Approach Shoe: no photo, so a placeholder SVG
+PASS all p2: Ridgeline Rain Jacket: badges [] == []
+PASS all p2: Ridgeline Rain Jacket: price R 1,899.00 is the card variant's (S)
+PASS all p2: Ridgeline Rain Jacket: compare-at struck through only when on sale (None)
+PASS all p2: Ridgeline Rain Jacket: category Jacket
+PASS all p2: Ridgeline Rain Jacket: sold-out class matches availability
+PASS all p2: Ridgeline Rain Jacket: no photo, so a placeholder SVG
+PASS all p2: Sleeping Bag -5 C: badges [] == []
+PASS all p2: Sleeping Bag -5 C: price R 2,799.00 is the card variant's (Default Title)
+PASS all p2: Sleeping Bag -5 C: compare-at struck through only when on sale (None)
+PASS all p2: Sleeping Bag -5 C: category Accessory
+PASS all p2: Sleeping Bag -5 C: sold-out class matches availability
+PASS all p2: Sleeping Bag -5 C: no photo, so a placeholder SVG
+PASS all p2: Sleeping Mat: badges [] == []
+PASS all p2: Sleeping Mat: price R 1,199.00 is the card variant's (Default Title)
+PASS all p2: Sleeping Mat: compare-at struck through only when on sale (None)
+PASS all p2: Sleeping Mat: category Accessory
+PASS all p2: Sleeping Mat: sold-out class matches availability
+PASS all p2: Sleeping Mat: no photo, so a placeholder SVG
+PASS all p2: Storm Tarp: badges [] == []
+PASS all p2: Storm Tarp: price R 899.00 is the card variant's (Default Title)
+PASS all p2: Storm Tarp: compare-at struck through only when on sale (None)
+PASS all p2: Storm Tarp: category Tent
+PASS all p2: Storm Tarp: sold-out class matches availability
+PASS all p2: Storm Tarp: no photo, so a placeholder SVG
+PASS all p2: Summit Down Jacket: badges ['Only 2 left'] == ['Only 2 left']
+PASS all p2: Summit Down Jacket: price R 2,499.00 is the card variant's (M)
+PASS all p2: Summit Down Jacket: compare-at struck through only when on sale (None)
+PASS all p2: Summit Down Jacket: category Jacket
+PASS all p2: Summit Down Jacket: sold-out class matches availability
+PASS all p2: Summit Down Jacket: no photo, so a placeholder SVG
+PASS all p2: Titanium Spork: badges [] == []
+PASS all p2: Titanium Spork: price R 149.00 is the card variant's (Default Title)
+PASS all p2: Titanium Spork: compare-at struck through only when on sale (None)
+PASS all p2: Titanium Spork: category Accessory
+PASS all p2: Titanium Spork: sold-out class matches availability
+PASS all p2: Titanium Spork: no photo, so a placeholder SVG
+PASS all p2: Trail Headlamp: badges [] == []
+PASS all p2: Trail Headlamp: price R 599.00 is the card variant's (Default Title)
+PASS all p2: Trail Headlamp: compare-at struck through only when on sale (None)
+PASS all p2: Trail Headlamp: category Accessory
+PASS all p2: Trail Headlamp: sold-out class matches availability
+PASS all p2: Trail Headlamp: no photo, so a placeholder SVG
+PASS all p3: /collections/all?page=3 returns 200
+PASS all p3: 6 cards (expected 6)
+PASS all p3: showing line 'Showing 25–30 of 30' (expected 'Showing 25–30 of 30')
+PASS all p3: page links present, labelled 'Pages'
+PASS all p3: current page marked ['3'] (expected ['3'])
+PASS all p3: Trail Map: Drakensberg North: badges [] == []
+PASS all p3: Trail Map: Drakensberg North: price R 249.00 is the card variant's (Default Title)
+PASS all p3: Trail Map: Drakensberg North: compare-at struck through only when on sale (None)
+PASS all p3: Trail Map: Drakensberg North: category Accessory
+PASS all p3: Trail Map: Drakensberg North: sold-out class matches availability
+PASS all p3: Trail Map: Drakensberg North: no photo, so a placeholder SVG
+PASS all p3: Trail Runner: badges ['Sale'] == ['Sale']
+PASS all p3: Trail Runner: price R 1,499.00 is the card variant's (7)
+PASS all p3: Trail Runner: compare-at struck through only when on sale (R 1,799.00)
+PASS all p3: Trail Runner: category Boots
+PASS all p3: Trail Runner: sold-out class matches availability
+PASS all p3: Trail Runner: no photo, so a placeholder SVG
+PASS all p3: Trek Pack 45 L: badges ['Only 3 left', 'Sale'] == ['Only 3 left', 'Sale']
+PASS all p3: Trek Pack 45 L: price R 2,199.00 is the card variant's (45 L)
+PASS all p3: Trek Pack 45 L: compare-at struck through only when on sale (R 2,599.00)
+PASS all p3: Trek Pack 45 L: category Pack
+PASS all p3: Trek Pack 45 L: sold-out class matches availability
+PASS all p3: Trek Pack 45 L: no photo, so a placeholder SVG
+PASS all p3: Trekking Poles: badges ['Sold out'] == ['Sold out']
+PASS all p3: Trekking Poles: price R 799.00 is the card variant's (Default Title)
+PASS all p3: Trekking Poles: compare-at struck through only when on sale (None)
+PASS all p3: Trekking Poles: category Accessory
+PASS all p3: Trekking Poles: sold-out class matches availability
+PASS all p3: Trekking Poles: no photo, so a placeholder SVG
+PASS all p3: Ultralight Trail Tent: badges [] == []
+PASS all p3: Ultralight Trail Tent: price R 4,999.00 is the card variant's (1-person)
+PASS all p3: Ultralight Trail Tent: compare-at struck through only when on sale (None)
+PASS all p3: Ultralight Trail Tent: category Tent
+PASS all p3: Ultralight Trail Tent: sold-out class matches availability
+PASS all p3: Ultralight Trail Tent: no photo, so a placeholder SVG
+PASS all p3: Water Filter: badges [] == []
+PASS all p3: Water Filter: price R 549.00 is the card variant's (Default Title)
+PASS all p3: Water Filter: compare-at struck through only when on sale (None)
+PASS all p3: Water Filter: category Accessory
+PASS all p3: Water Filter: sold-out class matches availability
+PASS all p3: Water Filter: no photo, so a placeholder SVG
+PASS all: 30 different products across 3 pages (30)
+PASS camping p1: /collections/camping?page=1 returns 200
+PASS camping p1: 12 cards (expected 12)
+PASS camping p1: showing line 'Showing 1–12 of 16' (expected 'Showing 1–12 of 16')
+PASS camping p1: page links present, labelled 'Pages'
+PASS camping p1: current page marked ['1'] (expected ['1'])
+PASS camping p1: First Aid Kit: badges [] == []
+PASS camping p1: First Aid Kit: price R 499.00 is the card variant's (Default Title)
+PASS camping p1: First Aid Kit: compare-at struck through only when on sale (None)
+PASS camping p1: First Aid Kit: category Accessory
+PASS camping p1: First Aid Kit: sold-out class matches availability
+PASS camping p1: First Aid Kit: no photo, so a placeholder SVG
+PASS camping p1: Water Filter: badges [] == []
+PASS camping p1: Water Filter: price R 549.00 is the card variant's (Default Title)
+PASS camping p1: Water Filter: compare-at struck through only when on sale (None)
+PASS camping p1: Water Filter: category Accessory
+PASS camping p1: Water Filter: sold-out class matches availability
+PASS camping p1: Water Filter: no photo, so a placeholder SVG
+PASS camping p1: Sleeping Bag -5 C: badges [] == []
+PASS camping p1: Sleeping Bag -5 C: price R 2,799.00 is the card variant's (Default Title)
+PASS camping p1: Sleeping Bag -5 C: compare-at struck through only when on sale (None)
+PASS camping p1: Sleeping Bag -5 C: category Accessory
+PASS camping p1: Sleeping Bag -5 C: sold-out class matches availability
+PASS camping p1: Sleeping Bag -5 C: no photo, so a placeholder SVG
+PASS camping p1: Sleeping Mat: badges [] == []
+PASS camping p1: Sleeping Mat: price R 1,199.00 is the card variant's (Default Title)
+PASS camping p1: Sleeping Mat: compare-at struck through only when on sale (None)
+PASS camping p1: Sleeping Mat: category Accessory
+PASS camping p1: Sleeping Mat: sold-out class matches availability
+PASS camping p1: Sleeping Mat: no photo, so a placeholder SVG
+PASS camping p1: Titanium Spork: badges [] == []
+PASS camping p1: Titanium Spork: price R 149.00 is the card variant's (Default Title)
+PASS camping p1: Titanium Spork: compare-at struck through only when on sale (None)
+PASS camping p1: Titanium Spork: category Accessory
+PASS camping p1: Titanium Spork: sold-out class matches availability
+PASS camping p1: Titanium Spork: no photo, so a placeholder SVG
+PASS camping p1: Camp Stove: badges ['Only 2 left', 'Sale'] == ['Only 2 left', 'Sale']
+PASS camping p1: Camp Stove: price R 899.00 is the card variant's (Default Title)
+PASS camping p1: Camp Stove: compare-at struck through only when on sale (R 1,099.00)
+PASS camping p1: Camp Stove: category Accessory
+PASS camping p1: Camp Stove: sold-out class matches availability
+PASS camping p1: Camp Stove: no photo, so a placeholder SVG
+PASS camping p1: Trail Headlamp: badges [] == []
+PASS camping p1: Trail Headlamp: price R 599.00 is the card variant's (Default Title)
+PASS camping p1: Trail Headlamp: compare-at struck through only when on sale (None)
+PASS camping p1: Trail Headlamp: category Accessory
+PASS camping p1: Trail Headlamp: sold-out class matches availability
+PASS camping p1: Trail Headlamp: no photo, so a placeholder SVG
+PASS camping p1: Dry Bag Set: badges [] == []
+PASS camping p1: Dry Bag Set: price R 449.00 is the card variant's (Default Title)
+PASS camping p1: Dry Bag Set: compare-at struck through only when on sale (None)
+PASS camping p1: Dry Bag Set: category Pack
+PASS camping p1: Dry Bag Set: sold-out class matches availability
+PASS camping p1: Dry Bag Set: no photo, so a placeholder SVG
+PASS camping p1: Expedition Pack 65 L: badges ['Ships on back-order', 'Sale'] == ['Ships on back-order', 'Sale']
+PASS camping p1: Expedition Pack 65 L: price R 3,499.00 is the card variant's (Default Title)
+PASS camping p1: Expedition Pack 65 L: compare-at struck through only when on sale (R 3,999.00)
+PASS camping p1: Expedition Pack 65 L: category Pack
+PASS camping p1: Expedition Pack 65 L: sold-out class matches availability
+PASS camping p1: Expedition Pack 65 L: no photo, so a placeholder SVG
+PASS camping p1: Trek Pack 45 L: badges ['Only 3 left', 'Sale'] == ['Only 3 left', 'Sale']
+PASS camping p1: Trek Pack 45 L: price R 2,199.00 is the card variant's (45 L)
+PASS camping p1: Trek Pack 45 L: compare-at struck through only when on sale (R 2,599.00)
+PASS camping p1: Trek Pack 45 L: category Pack
+PASS camping p1: Trek Pack 45 L: sold-out class matches availability
+PASS camping p1: Trek Pack 45 L: no photo, so a placeholder SVG
+PASS camping p1: Camp Slide: badges [] == []
+PASS camping p1: Camp Slide: price R 399.00 is the card variant's (7)
+PASS camping p1: Camp Slide: compare-at struck through only when on sale (None)
+PASS camping p1: Camp Slide: category Boots
+PASS camping p1: Camp Slide: sold-out class matches availability
+PASS camping p1: Camp Slide: no photo, so a placeholder SVG
+PASS camping p1: Storm Tarp: badges [] == []
+PASS camping p1: Storm Tarp: price R 899.00 is the card variant's (Default Title)
+PASS camping p1: Storm Tarp: compare-at struck through only when on sale (None)
+PASS camping p1: Storm Tarp: category Tent
+PASS camping p1: Storm Tarp: sold-out class matches availability
+PASS camping p1: Storm Tarp: no photo, so a placeholder SVG
+PASS camping p2: /collections/camping?page=2 returns 200
+PASS camping p2: 4 cards (expected 4)
+PASS camping p2: showing line 'Showing 13–16 of 16' (expected 'Showing 13–16 of 16')
+PASS camping p2: page links present, labelled 'Pages'
+PASS camping p2: current page marked ['2'] (expected ['2'])
+PASS camping p2: Bivvy Shelter: badges ['Only 1 left'] == ['Only 1 left']
+PASS camping p2: Bivvy Shelter: price R 1,499.00 is the card variant's (Default Title)
+PASS camping p2: Bivvy Shelter: compare-at struck through only when on sale (None)
+PASS camping p2: Bivvy Shelter: category Tent
+PASS camping p2: Bivvy Shelter: sold-out class matches availability
+PASS camping p2: Bivvy Shelter: no photo, so a placeholder SVG
+PASS camping p2: Family Cabin Tent: badges ['Ships on back-order'] == ['Ships on back-order']
+PASS camping p2: Family Cabin Tent: price R 6,999.00 is the card variant's (6-person)
+PASS camping p2: Family Cabin Tent: compare-at struck through only when on sale (None)
+PASS camping p2: Family Cabin Tent: category Tent
+PASS camping p2: Family Cabin Tent: sold-out class matches availability
+PASS camping p2: Family Cabin Tent: no photo, so a placeholder SVG
+PASS camping p2: Ultralight Trail Tent: badges [] == []
+PASS camping p2: Ultralight Trail Tent: price R 4,999.00 is the card variant's (1-person)
+PASS camping p2: Ultralight Trail Tent: compare-at struck through only when on sale (None)
+PASS camping p2: Ultralight Trail Tent: category Tent
+PASS camping p2: Ultralight Trail Tent: sold-out class matches availability
+PASS camping p2: Ultralight Trail Tent: no photo, so a placeholder SVG
+PASS camping p2: Basecamp Dome Tent: badges ['Only 4 left', 'Sale'] == ['Only 4 left', 'Sale']
+PASS camping p2: Basecamp Dome Tent: price R 2,999.00 is the card variant's (2-person)
+PASS camping p2: Basecamp Dome Tent: compare-at struck through only when on sale (R 3,499.00)
+PASS camping p2: Basecamp Dome Tent: category Tent
+PASS camping p2: Basecamp Dome Tent: sold-out class matches availability
+PASS camping p2: Basecamp Dome Tent: no photo, so a placeholder SVG
+PASS footwear: /collections/footwear returns 200
+PASS footwear: 4 cards (expected 4)
+PASS footwear: showing line 'Showing 1–4 of 4' (expected 'Showing 1–4 of 4')
+PASS footwear: page links absent
+PASS footwear: Camp Slide: badges [] == []
+PASS footwear: Camp Slide: price R 399.00 is the card variant's (7)
+PASS footwear: Camp Slide: compare-at struck through only when on sale (None)
+PASS footwear: Camp Slide: category Boots
+PASS footwear: Camp Slide: sold-out class matches availability
+PASS footwear: Camp Slide: no photo, so a placeholder SVG
+PASS footwear: Otter Approach Shoe: badges ['Only 1 left'] == ['Only 1 left']
+PASS footwear: Otter Approach Shoe: price R 1,899.00 is the card variant's (8)
+PASS footwear: Otter Approach Shoe: compare-at struck through only when on sale (None)
+PASS footwear: Otter Approach Shoe: category Boots
+PASS footwear: Otter Approach Shoe: sold-out class matches availability
+PASS footwear: Otter Approach Shoe: no photo, so a placeholder SVG
+PASS footwear: Trail Runner: badges ['Sale'] == ['Sale']
+PASS footwear: Trail Runner: price R 1,499.00 is the card variant's (7)
+PASS footwear: Trail Runner: compare-at struck through only when on sale (R 1,799.00)
+PASS footwear: Trail Runner: category Boots
+PASS footwear: Trail Runner: sold-out class matches availability
+PASS footwear: Trail Runner: no photo, so a placeholder SVG
+PASS footwear: Amatola Hiking Boot: badges ['Only 3 left'] == ['Only 3 left']
+PASS footwear: Amatola Hiking Boot: price R 2,299.00 is the card variant's (7)
+PASS footwear: Amatola Hiking Boot: compare-at struck through only when on sale (None)
+PASS footwear: Amatola Hiking Boot: category Boots
+PASS footwear: Amatola Hiking Boot: sold-out class matches availability
+PASS footwear: Amatola Hiking Boot: no photo, so a placeholder SVG
+PASS coming soon: /collections/coming-soon returns 200
+PASS coming soon: empty message 'There are no products in this collection yet.', no cards
+PASS coming soon: no page links, no showing line
+PASS audit: returns 200
+PASS audit: 30 rows (expected 30)
+PASS audit: Amatola Hiking Boot: variant '7' == card variant '7'
+PASS audit: Amatola Hiking Boot: badges ['Only 3 left'] == ['Only 3 left']
+PASS audit: Amatola Hiking Boot: same badges as its card on /collections/all
+PASS audit: Basecamp Dome Tent: variant '2-person' == card variant '2-person'
+PASS audit: Basecamp Dome Tent: badges ['Only 4 left', 'Sale'] == ['Only 4 left', 'Sale']
+PASS audit: Basecamp Dome Tent: same badges as its card on /collections/all
+PASS audit: Bivvy Shelter: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Bivvy Shelter: badges ['Only 1 left'] == ['Only 1 left']
+PASS audit: Bivvy Shelter: same badges as its card on /collections/all
+PASS audit: Camp Slide: variant '7' == card variant '7'
+PASS audit: Camp Slide: badges [] == []
+PASS audit: Camp Slide: same badges as its card on /collections/all
+PASS audit: Camp Stove: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Camp Stove: badges ['Only 2 left', 'Sale'] == ['Only 2 left', 'Sale']
+PASS audit: Camp Stove: same badges as its card on /collections/all
+PASS audit: Coastal Softshell: variant 'S' == card variant 'S'
+PASS audit: Coastal Softshell: badges [] == []
+PASS audit: Coastal Softshell: same badges as its card on /collections/all
+PASS audit: Daypack 25 L: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Daypack 25 L: badges [] == []
+PASS audit: Daypack 25 L: same badges as its card on /collections/all
+PASS audit: Drakensberg Insulated Vest: variant 'S' == card variant 'S'
+PASS audit: Drakensberg Insulated Vest: badges [] == []
+PASS audit: Drakensberg Insulated Vest: same badges as its card on /collections/all
+PASS audit: Dry Bag Set: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Dry Bag Set: badges [] == []
+PASS audit: Dry Bag Set: same badges as its card on /collections/all
+PASS audit: Expedition Pack 65 L: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Expedition Pack 65 L: badges ['Ships on back-order', 'Sale'] == ['Ships on back-order', 'Sale']
+PASS audit: Expedition Pack 65 L: same badges as its card on /collections/all
+PASS audit: Family Cabin Tent: variant '6-person' == card variant '6-person'
+PASS audit: Family Cabin Tent: badges ['Ships on back-order'] == ['Ships on back-order']
+PASS audit: Family Cabin Tent: same badges as its card on /collections/all
+PASS audit: First Aid Kit: variant 'Default Title' == card variant 'Default Title'
+PASS audit: First Aid Kit: badges [] == []
+PASS audit: First Aid Kit: same badges as its card on /collections/all
+PASS audit: Fynbos Fleece: variant 'S' == card variant 'S'
+PASS audit: Fynbos Fleece: badges [] == []
+PASS audit: Fynbos Fleece: same badges as its card on /collections/all
+PASS audit: Gaiters: variant 'S/M' == card variant 'S/M'
+PASS audit: Gaiters: badges [] == []
+PASS audit: Gaiters: same badges as its card on /collections/all
+PASS audit: Hydration Pack 10 L: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Hydration Pack 10 L: badges ['Only 4 left'] == ['Only 4 left']
+PASS audit: Hydration Pack 10 L: same badges as its card on /collections/all
+PASS audit: Karoo Windbreaker: variant 'S' == card variant 'S'
+PASS audit: Karoo Windbreaker: badges ['Sold out'] == ['Sold out']
+PASS audit: Karoo Windbreaker: same badges as its card on /collections/all
+PASS audit: Otter Approach Shoe: variant '8' == card variant '8'
+PASS audit: Otter Approach Shoe: badges ['Only 1 left'] == ['Only 1 left']
+PASS audit: Otter Approach Shoe: same badges as its card on /collections/all
+PASS audit: Ridgeline Rain Jacket: variant 'S' == card variant 'S'
+PASS audit: Ridgeline Rain Jacket: badges [] == []
+PASS audit: Ridgeline Rain Jacket: same badges as its card on /collections/all
+PASS audit: Sleeping Bag -5 C: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Sleeping Bag -5 C: badges [] == []
+PASS audit: Sleeping Bag -5 C: same badges as its card on /collections/all
+PASS audit: Sleeping Mat: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Sleeping Mat: badges [] == []
+PASS audit: Sleeping Mat: same badges as its card on /collections/all
+PASS audit: Storm Tarp: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Storm Tarp: badges [] == []
+PASS audit: Storm Tarp: same badges as its card on /collections/all
+PASS audit: Summit Down Jacket: variant 'M' == card variant 'M'
+PASS audit: Summit Down Jacket: badges ['Only 2 left'] == ['Only 2 left']
+PASS audit: Summit Down Jacket: same badges as its card on /collections/all
+PASS audit: Titanium Spork: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Titanium Spork: badges [] == []
+PASS audit: Titanium Spork: same badges as its card on /collections/all
+PASS audit: Trail Headlamp: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Trail Headlamp: badges [] == []
+PASS audit: Trail Headlamp: same badges as its card on /collections/all
+PASS audit: Trail Map: Drakensberg North: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Trail Map: Drakensberg North: badges [] == []
+PASS audit: Trail Map: Drakensberg North: same badges as its card on /collections/all
+PASS audit: Trail Runner: variant '7' == card variant '7'
+PASS audit: Trail Runner: badges ['Sale'] == ['Sale']
+PASS audit: Trail Runner: same badges as its card on /collections/all
+PASS audit: Trek Pack 45 L: variant '45 L' == card variant '45 L'
+PASS audit: Trek Pack 45 L: badges ['Only 3 left', 'Sale'] == ['Only 3 left', 'Sale']
+PASS audit: Trek Pack 45 L: same badges as its card on /collections/all
+PASS audit: Trekking Poles: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Trekking Poles: badges ['Sold out'] == ['Sold out']
+PASS audit: Trekking Poles: same badges as its card on /collections/all
+PASS audit: Ultralight Trail Tent: variant '1-person' == card variant '1-person'
+PASS audit: Ultralight Trail Tent: badges [] == []
+PASS audit: Ultralight Trail Tent: same badges as its card on /collections/all
+PASS audit: Water Filter: variant 'Default Title' == card variant 'Default Title'
+PASS audit: Water Filter: badges [] == []
+PASS audit: Water Filter: same badges as its card on /collections/all
+
+0 failure(s)
