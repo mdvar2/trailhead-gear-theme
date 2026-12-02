@@ -9,12 +9,158 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "trail_ready_zhC46h": {
+      "type": "trail-ready",
+      "blocks": {
+        "group_f4gaVJ": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 32
+          },
+          "blocks": {
+            "stat_jQ8Na9": {
+              "type": "stat",
+              "settings": {
+                "value": "1.6 kg",
+                "label": "Pack weight"
+              },
+              "blocks": {}
+            },
+            "stat_7WXGR7": {
+              "type": "stat",
+              "settings": {
+                "value": "20 000 mm",
+                "label": "Waterproof rating"
+              },
+              "blocks": {}
+            },
+            "stat_tBRMDG": {
+              "type": "stat",
+              "settings": {
+                "value": "2 years",
+                "label": "Warranty"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "stat_jQ8Na9",
+            "stat_7WXGR7",
+            "stat_tBRMDG"
+          ]
+        },
+        "button_aNYKVp": {
+          "type": "button",
+          "settings": {
+            "label": "Shop the range",
+            "link": "/collections/all",
+            "style": "primary"
+          },
+          "blocks": {}
+        },
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Built for the trail",
+            "size": "large",
+            "alignment": "left"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_f4gaVJ",
+        "button_aNYKVp"
+      ],
+      "name": "t:sections.trail_ready.preset_stats",
+      "settings": {
+        "color_scheme": "night-camp",
+        "layout": "stacked",
+        "content_width": "full",
+        "split_ratio": "equal",
+        "vertical_alignment": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "gap": 32
+      }
+    },
+    "trail_ready_fJRPWk": {
+      "type": "trail-ready",
+      "blocks": {
+        "image_A3t7ye": {
+          "type": "image",
+          "settings": {
+            "aspect_ratio": "landscape"
+          },
+          "blocks": {}
+        },
+        "group_ELDLNx": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 24
+          },
+          "blocks": {
+            "text_Adcw7E": {
+              "type": "text",
+              "settings": {
+                "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "button_9mphc9": {
+              "type": "button",
+              "settings": {
+                "label": "Shop now",
+                "link": "/collections/all",
+                "style": "primary"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_Adcw7E",
+            "button_9mphc9"
+          ]
+        },
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Made for the mountains",
+            "size": "large",
+            "alignment": "left"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_A3t7ye",
+        "group_ELDLNx"
+      ],
+      "name": "t:sections.trail_ready.preset_image_text",
+      "settings": {
+        "color_scheme": "trail-light",
+        "layout": "split",
+        "content_width": "full",
+        "split_ratio": "equal",
+        "vertical_alignment": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "gap": 32
+      }
     }
   },
   "order": [
-    "main"
+    "trail_ready_zhC46h",
+    "trail_ready_fJRPWk"
   ]
 }
