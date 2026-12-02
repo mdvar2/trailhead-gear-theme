@@ -545,6 +545,31 @@ card 1 on `/collections/all` and in Footwear, the second is in Camping). Then re
 | The photo fits the brief's "a photo" beside text about an outdoor-gear shop | The photo on the page is of a cricket field. It fills the block, but it doesn't show trails or gear. |
 | Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. Taking them needs the theme editor, which needs an admin sign-in; a way to take them without touching the home page is under [Empty blocks](#empty-blocks). |
 
+## After merging 13.2: the connected main theme
+
+PR #3 was merged into `main` with a merge commit (`56cb967`, parents `95cb321` and `0dc5462`), so Shopify's editor
+commits for the home page are in `main`'s history. `templates/index.json` on `main` is byte for byte Shopify's
+`7b50521`, and `config/settings_data.json` keeps the merchant's `110rem` and `#E8EFE5`.
+
+Shopify synced `main` to **trailhead-gear-theme/main** (#190893654249). It is still **unpublished**, as is
+**trailhead-gear-theme/assignment-13-2**; Horizon is still live. On that theme's preview:
+
+- The home page is the one built in the editor. The light section comes first, with the photo
+  (`alt="Green cricket field surrounded by trees under a blue sky."`) and no Footwear button. The dark section has
+  "Built for the Drakensberg", the gear pick (Only 3 left, Sale) and "Shop Camping" to `/collections/camping`.
+- The stats show the unit smaller: 1.6 kg, 20 000 mm, 2 years, matching the saved values
+  ([check](docs/evidence/13.2/post-merge-check-home.txt)).
+- The merchant's settings apply: `--page-width: 110rem` and `--color-background: #E8EFE5`.
+- 13.1 still works: `/collections/all` shows "Showing 1–12 of 30", and the audit page lists all 30 products.
+- `shopify theme check` on `main`: no offenses.
+
+| Desktop | Phone |
+| --- | --- |
+| ![main theme, desktop](docs/evidence/13.2/11-main-theme-home-desktop.png) | ![main theme, phone](docs/evidence/13.2/12-main-theme-home-phone.png) |
+
+The partner test, two of the three photos and the editor screenshots of the empty blocks are still incomplete,
+as recorded under [Still open](#still-open).
+
 ## Legacy
 
 Trailhead Gear's last developer left this badge snippet and the collection page that used it. It is kept here for
