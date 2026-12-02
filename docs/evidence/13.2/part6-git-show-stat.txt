@@ -1,0 +1,17 @@
+$ git show --stat de69982   (the unit change)
+de69982 feat(stat): the unit smaller than the number on every stat; saved values still read, no id renamed; optional unit setting for new stats
+
+ blocks/stat.liquid             | 62 ++++++++++++++++++++++++++++++++++++++++--
+ locales/en.default.schema.json |  4 ++-
+ tools/check_home.py            |  3 +-
+ 3 files changed, 64 insertions(+), 5 deletions(-)
+
+$ git show --stat -m --first-parent cc43d06   (its merge into assignment-13-2)
+cc43d06 Merge twist/stat-unit: the unit smaller than the number on every stat; check_home.py keeps both the saved-file input and the unit setting
+
+ blocks/stat.liquid             | 62 ++++++++++++++++++++++++++++++++++++++++--
+ locales/en.default.schema.json |  4 ++-
+ tools/check_home.py            |  3 +-
+ 3 files changed, 64 insertions(+), 5 deletions(-)
+
+No templates/ file in either.
