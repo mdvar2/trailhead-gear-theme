@@ -120,8 +120,8 @@
             "button_9mphc9": {
               "type": "button",
               "settings": {
-                "label": "Shop now",
-                "link": "/collections/all",
+                "label": "Shop Footwear",
+                "link": "shopify://collections/footwear",
                 "style": "primary"
               },
               "blocks": {}
