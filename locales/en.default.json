@@ -93,6 +93,15 @@
       "add_to_cart": "Add to cart",
       "sold_out": "Sold out",
       "also_in_collection": "Also in this collection"
+    },
+    "specs": {
+      "title": "Specs",
+      "weight": "Weight",
+      "waterproof_rating": "Waterproof rating",
+      "materials": "Materials",
+      "size_chart": "Size chart",
+      "weight_g": "{{ value }} g",
+      "weight_kg": "{{ value }} kg"
     }
   },
   "audit": {

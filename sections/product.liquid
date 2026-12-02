@@ -1,5 +1,6 @@
 {% comment %}
   The product page: media, the selected variant's price and badges, the
+  description, the product's specs from its metafields (product-specs), the
   add-to-cart form, and up to four other products from the product's first
   collection.
 
@@ -53,6 +54,8 @@
     </div>
 
     <div class="product__description">{{ product.description }}</div>
+
+    {% render 'product-specs', product: product %}
 
     {% form 'product', product, class: 'product__form' %}
       {%- unless product.has_only_default_variant -%}
