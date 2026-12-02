@@ -40,6 +40,7 @@
             },
             "button_9mphc9": {
               "type": "button",
+              "disabled": true,
               "settings": {
                 "label": "Shop Footwear",
                 "link": "shopify://collections/footwear",
