@@ -52,11 +52,20 @@
             "stat_tBRMDG"
           ]
         },
+        "gear_pick_RYRRga": {
+          "type": "gear-pick",
+          "name": "t:blocks.gear_pick.name",
+          "settings": {
+            "eyebrow": "Gear pick",
+            "product": "trek-pack-45-l"
+          },
+          "blocks": {}
+        },
         "button_aNYKVp": {
           "type": "button",
           "settings": {
-            "label": "Shop the range",
-            "link": "/collections/all",
+            "label": "Shop Camping",
+            "link": "shopify://collections/camping",
             "style": "primary"
           },
           "blocks": {}
@@ -65,7 +74,7 @@
           "type": "heading",
           "static": true,
           "settings": {
-            "heading": "Built for the trail",
+            "heading": "Built for the Drakensberg",
             "size": "large",
             "alignment": "left"
           },
@@ -74,6 +83,7 @@
       },
       "block_order": [
         "group_f4gaVJ",
+        "gear_pick_RYRRga",
         "button_aNYKVp"
       ],
       "name": "t:sections.trail_ready.preset_stats",
