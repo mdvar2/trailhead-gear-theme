@@ -1,0 +1,58 @@
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\blocks\group.liquid                      │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  145  "settings": { "value": "1.6 kg", "label": "Pack weight" }              │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  149  "settings": { "value": "20 000 mm", "label": "Waterproof rating" }     │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  153  "settings": { "value": "2 years", "label": "Warranty" }                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\sections\trail-ready.liquid              │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  239  "settings": { "value": "1.6 kg", "label": "Pack weight" }              │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  243  "settings": { "value": "20 000 mm", "label": "Waterproof rating" }     │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidSettingsKey                                                   │
+│  Setting 'value' does not exist in 'blocks/stat.liquid'.                     │
+│                                                                              │
+│  247  "settings": { "value": "2 years", "label": "Warranty" }                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  53 files inspected with 6 total offenses found across 2 files.              │
+│  6 errors.                                                                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

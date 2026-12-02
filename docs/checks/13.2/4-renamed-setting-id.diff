@@ -1,0 +1,68 @@
+diff --git a/blocks/group.liquid b/blocks/group.liquid
+index 072cbfb..c8b2b07 100644
+--- a/blocks/group.liquid
++++ b/blocks/group.liquid
+@@ -142,15 +142,15 @@
+       "blocks": {
+         "stat_1": {
+           "type": "stat",
+-          "settings": { "value": "1.6 kg", "label": "Pack weight" }
++          "settings": { "stat_value": "1.6 kg", "label": "Pack weight" }
+         },
+         "stat_2": {
+           "type": "stat",
+-          "settings": { "value": "20 000 mm", "label": "Waterproof rating" }
++          "settings": { "stat_value": "20 000 mm", "label": "Waterproof rating" }
+         },
+         "stat_3": {
+           "type": "stat",
+-          "settings": { "value": "2 years", "label": "Warranty" }
++          "settings": { "stat_value": "2 years", "label": "Warranty" }
+         }
+       },
+       "block_order": ["stat_1", "stat_2", "stat_3"]
+diff --git a/blocks/stat.liquid b/blocks/stat.liquid
+index b853f23..d1a6429 100644
+--- a/blocks/stat.liquid
++++ b/blocks/stat.liquid
+@@ -23,7 +23,7 @@
+ {% enddoc %}
+ 
+ {%- liquid
+-  assign value = block.settings.value | strip
++  assign value = block.settings.stat_value | strip
+   assign number = value
+   assign unit = block.settings.unit | strip
+ 
+@@ -103,7 +103,7 @@
+   "settings": [
+     {
+       "type": "text",
+-      "id": "value",
++      "id": "stat_value",
+       "label": "t:blocks.stat.value",
+       "info": "t:blocks.stat.value_info",
+       "default": "1.6 kg"
+diff --git a/sections/trail-ready.liquid b/sections/trail-ready.liquid
+index 981b3fa..fd268cf 100644
+--- a/sections/trail-ready.liquid
++++ b/sections/trail-ready.liquid
+@@ -236,15 +236,15 @@
+           "blocks": {
+             "stat_1": {
+               "type": "stat",
+-              "settings": { "value": "1.6 kg", "label": "Pack weight" }
++              "settings": { "stat_value": "1.6 kg", "label": "Pack weight" }
+             },
+             "stat_2": {
+               "type": "stat",
+-              "settings": { "value": "20 000 mm", "label": "Waterproof rating" }
++              "settings": { "stat_value": "20 000 mm", "label": "Waterproof rating" }
+             },
+             "stat_3": {
+               "type": "stat",
+-              "settings": { "value": "2 years", "label": "Warranty" }
++              "settings": { "stat_value": "2 years", "label": "Warranty" }
+             }
+           },
+           "block_order": ["stat_1", "stat_2", "stat_3"]

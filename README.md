@@ -346,7 +346,7 @@ added by the merchant: it isn't in a preset, because a preset that shows nothing
 | `blocks/text.liquid` | `text`, `text_style`, `alignment` (Skeleton's) |
 | `blocks/image.liquid` | `image`, `aspect_ratio` |
 | `blocks/button.liquid` | `label`, `link`, `style` |
-| `blocks/stat.liquid` | `value`, `label` |
+| `blocks/stat.liquid` | `value`, `label`; `unit` (new in Part 6, optional) |
 | `blocks/gear-pick.liquid` | `eyebrow`, `product` |
 | `blocks/group.liquid` | `layout_direction`, `alignment`, `padding` (Skeleton's), `gap` |
 
@@ -374,12 +374,12 @@ asked for every stat, and an opt-in would leave their own page unchanged until s
 
 | Theme Check doesn't check | How I check it |
 | --- | --- |
-| A **renamed setting id**: the template still holds the old id, Theme Check reads both files and says nothing, and the block silently shows its default `tools/check_home.py`: it reads `templates/index.json` and checks that every saved stat value and label appears on the rendered home page. And looking at the page. |
+| A **renamed setting id**: the template still holds the old id, Theme Check reads both files and says nothing about the template, and the block silently shows its default | `tools/check_home.py`: it reads `templates/index.json` and checks that every saved stat value and label appears on the rendered home page. And looking at the page. **Seen for real** ([Checks I've seen fail](#assignment-132)): with `value` renamed to `stat_value`, Theme Check flagged only my own presets (**ValidSettingsKey**). Once those were renamed too, it reported no offenses, while all three of the merchant's stats showed "1.6 kg". `check_home.py` failed on two of them. The first passed only because its saved value happens to equal the default, which is why the page has to be looked at as well. |
 | That **a person can build the brief** with the editor | The partner test: someone who has never seen the code, from the brief only, logged ([Partner test](#partner-test)). |
 | **Empty states**: what a shopper sees when every field is cleared | Each block with its fields cleared, viewed as a shopper (no `design_mode`) and in the editor; screenshots in the PR. |
 | **Contrast** of a scheme | The contrast numbers in question 3, from a script (WCAG formula) run on every scheme's text/background and label/button. |
 | That `visible_if` hides the right setting | Switching layout in the editor and watching the sidebar. |
-| That every block **can be selected** | Clicking each block in the preview; it opens its settings. Blocks with `"tag": null` (none here) would need `block.shopify_attributes` by hand; every block here puts it on its root element. |
+| That every block **can be selected** | Clicking each block in the preview; it opens its settings. Every block here sets `"tag": null`, so Shopify adds no wrapper, and each puts `block.shopify_attributes` on its own root element (and on its editor note when it is empty). |
 | That a preset **looks finished** | Adding each preset to an empty page and looking at it, desktop and phone. |
 | A **trailing comma** in a schema | The editor refuses the file on upload (`shopify theme dev` reports it); I read the JSON. |
 | That my commit **didn't change the merchant's page** | `git show --stat` on every commit: no `templates/index.json`. |
@@ -400,28 +400,88 @@ asked for every stat, and an opt-in would leave their own page unchanged until s
 | --- | --- |
 | ![Part 4, desktop](docs/evidence/13.2/01-part4-home-desktop.png) | ![Part 4, phone](docs/evidence/13.2/02-part4-home-phone.png) |
 
+## The finished page
+
+After Part 4, the brief was built on the same page in the connected theme's editor, keeping both sections:
+
+- the heading changed to "Built for the Drakensberg";
+- a gear pick showing the Trek Pack 45 L added below the stats;
+- the buttons pointed at the Camping and Footwear collections;
+- a photo set on the image block;
+- the light section moved above the dark one, and the Footwear button hidden, not deleted.
+
+Shopify committed each save (`3e72f07` to `7b50521`), each changing only `templates/index.json`, and they were
+pulled into the branch.
+
+Checked on the connected theme's preview (#190906040553), against the brief:
+
+| Brief | On the page |
+| --- | --- |
+| Dark scheme, heading "Built for the Drakensberg", three stats in a row | Night camp; the `h2`; 1.6 kg / Pack weight, 20 000 mm / Waterproof rating, 2 years / Warranty, matching the saved values ([check](docs/evidence/13.2/part6-before-check-home.txt)) |
+| A gear pick showing the Trek Pack 45 L, below the stats | The 13.1 card: R 2,199.00, R 2,599.00 struck through, **Only 3 left** and **Sale**, from `stock-badges.liquid` |
+| A button to the Camping collection | "Shop Camping", `href="/collections/camping"` |
+| Second section, light scheme: a photo, a paragraph, a button to Footwear | Trail light; the photo; the paragraph; the Footwear button saved with `"disabled": true` |
+| Second section moved above the first, its button hidden | It is first. "Shop Footwear" isn't in the page's HTML at all. |
+
+| Desktop, 1920px | Phone, 390px |
+| --- | --- |
+| ![Finished page, desktop](docs/evidence/13.2/03-final-desktop-before-unit.png) | ![Finished page, phone](docs/evidence/13.2/04-final-phone-before-unit.png) |
+
+## Empty blocks
+
+A test template ([empty-blocks-template.json](docs/evidence/13.2/empty-blocks-template.json)) holds one Trail-ready
+section with every block empty: heading, text, image, button, gear pick, and a group with an empty stat. It was
+rendered by `shopify theme dev` and was never in `templates/`.
+
+- **As a shopper:** nothing. The section has no `<img>`, no `<a>`, no `<svg>`, no heading, no editor note and no
+  empty band, so the page shows only the header and the footer
+  ([HTML](docs/evidence/13.2/empty-blocks-shopper.txt), [desktop](docs/evidence/13.2/05-empty-blocks-shopper-desktop.png),
+  [phone](docs/evidence/13.2/06-empty-blocks-shopper-phone.png)).
+  This found a bug: an empty group still left a 128px empty band of section padding. It is fixed in
+  `blocks/group.liquid`: for shoppers, a group whose blocks render nothing now outputs nothing.
+- **In the editor:** the image block's "choose a photo" note was checked by hand in the connected theme's editor
+  while its image was empty. **No editor screenshot of the empty blocks was taken**, so the other five notes are
+  shown only by the code (`request.design_mode`), not by a screenshot.
+
+## The unit twist (Part 6)
+
+The owner asked for the unit smaller than the number on every stat. The change was written on its own branch,
+`twist/stat-unit` (`de69982`). It was merged into `assignment-13-2` (`cc43d06`) only after the finished page above
+had been saved and photographed. Between the two screenshots nobody opened the editor: the page changed because the
+code changed.
+
+| Before: the stats as saved | After: the same saved stats, with no editor change |
+| --- | --- |
+| ![stats before](docs/evidence/13.2/09-stats-before.png) | ![stats after](docs/evidence/13.2/10-stats-after.png) |
+
+Whole pages: [before, desktop](docs/evidence/13.2/03-final-desktop-before-unit.png),
+[after, desktop](docs/evidence/13.2/07-final-desktop-after-unit.png), [after, phone](docs/evidence/13.2/08-final-phone-after-unit.png).
+
+- **No setting id renamed or removed.** `value` and `label` are read as before; `unit` is new and optional.
+- **The saved page still looks right without the editor.** "1.6 kg" now renders as 1.6 with a smaller kg, read from
+  the same saved value ([check after](docs/evidence/13.2/part6-after-check-home.txt)). Why this and not an opt-in:
+  Editor decisions, question 7.
+- **A new stat can use the smaller unit from the editor,** through the Unit field. A stat saved as value "5" and unit
+  "kg" renders as 5 with a small kg ([render](docs/evidence/13.2/part6-new-stat-unit.txt)).
+- **`templates/index.json` isn't in the change:** see [git show --stat](docs/evidence/13.2/part6-git-show-stat.txt) for
+  the commit and for its merge. The template on the branch is byte for byte Shopify's last commit (`7b50521`).
+- **The wrong way**, on a throwaway branch: [Checks I've seen fail](#assignment-132), last row.
+
 ## Partner test
 
-Not run yet. It needs a second trainee who has never seen this code, building the brief in the editor of the
-connected `assignment-13-2` theme. Both logs go here: what they were trying to do, where they got stuck or asked,
-and what I changed in code.
+**Not done.** No partner built the page, so there are **no partner logs**, no fix commit from a first log, and no
+second run. The finished page above was built by the developer, who knows the code, so it doesn't show that someone
+who has never seen the code could build it from the brief.
 
-The partner gets only [docs/partner-test/brief.md](docs/partner-test/brief.md). How the run is set up and logged:
-[docs/partner-test/observer.md](docs/partner-test/observer.md).
+What is ready for the test when it runs:
 
-### First run
+- the handout the partner would get, with only the brief: [docs/partner-test/brief.md](docs/partner-test/brief.md);
+- the observer's sheet, with the log table and the steps before and after: [docs/partner-test/observer.md](docs/partner-test/observer.md).
 
-| # | Trying to do | What happened | What I'll change |
-| --- | --- | --- | --- |
-| | | | |
+The sheet lists where I expect a partner to get stuck, written before any run. Those are guesses, not findings.
 
-### What changed between the runs
-
-### Second run (from an empty page)
-
-| # | Trying to do | What happened | What I'll change |
-| --- | --- | --- | --- |
-| | | | |
+What this leaves unverified: that the labels, info lines, presets and the "stats only in a group" rule are clear to a
+merchant (Editor decisions, questions 1, 2, 5 and 6), and question 8's "a person can build the brief".
 
 ## Checks I've seen fail
 
@@ -443,8 +503,8 @@ Full output in [docs/checks/13.2](docs/checks/13.2).
 | --- | --- |
 | The stats preset's button named `buton`, a block type that doesn't exist | `shopify theme check`: **ValidBlockTarget** (2 errors): "Theme block 'blocks/buton.liquid' does not exist", and it isn't in the section's `blocks` |
 | The stat's `t:blocks.stat.value_info` key removed from `en.default.schema.json` | `shopify theme check`: **ValidSchemaTranslations** (error) |
-| `blocks/stat.liquid` renamed after the partner's page uses it | **Not run yet**: needs the partner's `templates/index.json` (expected: **JSONMissingBlock**) |
-| A stat setting id renamed (Part 6's wrong way), on a throwaway branch | **Not run yet**: needs the partner's page. Theme Check is expected to say nothing; `tools/check_home.py` and the page itself are what catch it (question 8) |
+| `blocks/stat.liquid` renamed to `stat-item.liquid` after the home page uses it (the page was saved in the editor by the developer, not a partner) | `shopify theme check`: **JSONMissingBlock** (3 errors), "Theme block 'blocks/stat.liquid' does not exist", one for each stat in `templates/index.json`; plus **ValidBlockTarget** (6 errors) for the stats in my own presets |
+| A stat setting id renamed, `value` to `stat_value` (Part 6's wrong way), on a throwaway branch, with the template untouched | Renamed in the block only: Theme Check flagged **my presets** (**ValidSettingsKey**, 6 errors in `group.liquid` and `trail-ready.liquid`) and nothing in `templates/index.json`. Renamed in the presets too: **no offenses**. What caught it was **the page**, where all three saved stats show the default "1.6 kg" ([screenshot](docs/checks/13.2/4-renamed-setting-id-stats.png)), and **`tools/check_home.py`**, which failed on "20 000 mm" and "2 years" ([output](docs/checks/13.2/4-renamed-setting-id-check-home.txt)). Undone, and the throwaway branch deleted. Added to Editor decisions, question 8. |
 
 ## After merging: the connected theme
 
@@ -470,6 +530,15 @@ The audit page and a phone, on the connected theme: [audit](docs/evidence/14-con
 To finish: add two photos with alt text (the Amatola Hiking Boot and the Basecamp Dome Tent are good choices: the first is
 card 1 on `/collections/all` and in Footwear, the second is in Camping). Then rerun the storefront checks, which test every
 `<img>` for `srcset`, `sizes`, `width`, `height` and eager/lazy, and add the screenshots.
+
+### Assignment 13.2
+
+| Requirement | Status |
+| --- | --- |
+| **Partner test** (Part 5): two runs by someone who has never seen the code, both logs, and the fix between them | **Not done.** No logs exist. See [Partner test](#partner-test). |
+| **Three photos of my own** for the image blocks, with alt text | **Partly verified.** Three photos were uploaded to the store's files. **One** is on the page, in the light section's image block, and on the storefront it renders with **`alt=""`**: Shopify serves no alt text for that file, so a screen reader announces nothing for it. The other two aren't used on any page (the home page and all three pages of `/collections/all` have no other `<img>`), so they can't be checked from the storefront. To finish: add the alt text to that file (Content, Files, or the image picker's Edit in the editor), save, and check that `alt` is filled in the page's HTML. |
+| The photo fits the brief's "a photo" beside text about an outdoor-gear shop | The photo on the page is of a cricket field. It fills the block, but it doesn't show trails or gear. |
+| Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. See [Empty blocks](#empty-blocks). |
 
 ## Legacy
 

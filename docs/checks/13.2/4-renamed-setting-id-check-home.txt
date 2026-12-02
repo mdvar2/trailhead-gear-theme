@@ -1,0 +1,5 @@
+3 stats saved in templates/index.json, 3 rendered at the theme dev preview with the id renamed (value -> stat_value)
+  ok   stat_jQ8Na9: saved ('1.6 kg', 'Pack weight'), shown ('1.6 kg', 'Pack weight')
+  FAIL stat_7WXGR7: saved ('20 000 mm', 'Waterproof rating'), shown ('1.6 kg', 'Waterproof rating')
+  FAIL stat_tBRMDG: saved ('2 years', 'Warranty'), shown ('1.6 kg', 'Warranty')
+2 problem(s)
