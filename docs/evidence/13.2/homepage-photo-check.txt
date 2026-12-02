@@ -1,0 +1,16 @@
+The homepage photo on the connected theme (#190906040553), checked 2026-12-02 after alt text was added in Shopify.
+
+alt: Green cricket field surrounded by trees under a blue sky.
+width: 2400
+height: 3200
+sizes: (min-width: 750px) 60vw, 100vw
+class: image-block__img
+
+Every srcset candidate (HEAD request):
+  375w 200 image/jpeg 49518 bytes
+  550w 200 image/jpeg 109274 bytes
+  750w 200 image/jpeg 206177 bytes
+ 1100w 200 image/jpeg 460921 bytes
+ 1500w 200 image/jpeg 720217 bytes
+ 1800w 200 image/jpeg 1027766 bytes
+ 2400w 200 image/jpeg 1756033 bytes

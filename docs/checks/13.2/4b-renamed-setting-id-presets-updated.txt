@@ -1,0 +1,9 @@
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ success ────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  53 files inspected with no offenses found.                                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

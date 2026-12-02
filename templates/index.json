@@ -9,12 +9,170 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "trail_ready_fJRPWk": {
+      "type": "trail-ready",
+      "blocks": {
+        "image_A3t7ye": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-02_at_07.13.43.jpg",
+            "aspect_ratio": "landscape"
+          },
+          "blocks": {}
+        },
+        "group_ELDLNx": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 24
+          },
+          "blocks": {
+            "text_Adcw7E": {
+              "type": "text",
+              "settings": {
+                "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "button_9mphc9": {
+              "type": "button",
+              "disabled": true,
+              "settings": {
+                "label": "Shop Footwear",
+                "link": "shopify://collections/footwear",
+                "style": "primary"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_Adcw7E",
+            "button_9mphc9"
+          ]
+        },
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Made for the mountains",
+            "size": "large",
+            "alignment": "left"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_A3t7ye",
+        "group_ELDLNx"
+      ],
+      "name": "t:sections.trail_ready.preset_image_text",
+      "settings": {
+        "color_scheme": "trail-light",
+        "layout": "split",
+        "content_width": "full",
+        "split_ratio": "equal",
+        "vertical_alignment": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "gap": 32
+      }
+    },
+    "trail_ready_zhC46h": {
+      "type": "trail-ready",
+      "blocks": {
+        "group_f4gaVJ": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 32
+          },
+          "blocks": {
+            "stat_jQ8Na9": {
+              "type": "stat",
+              "settings": {
+                "value": "1.6 kg",
+                "label": "Pack weight"
+              },
+              "blocks": {}
+            },
+            "stat_7WXGR7": {
+              "type": "stat",
+              "settings": {
+                "value": "20 000 mm",
+                "label": "Waterproof rating"
+              },
+              "blocks": {}
+            },
+            "stat_tBRMDG": {
+              "type": "stat",
+              "settings": {
+                "value": "2 years",
+                "label": "Warranty"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "stat_jQ8Na9",
+            "stat_7WXGR7",
+            "stat_tBRMDG"
+          ]
+        },
+        "gear_pick_RYRRga": {
+          "type": "gear-pick",
+          "name": "t:blocks.gear_pick.name",
+          "settings": {
+            "eyebrow": "Gear pick",
+            "product": "trek-pack-45-l"
+          },
+          "blocks": {}
+        },
+        "button_aNYKVp": {
+          "type": "button",
+          "settings": {
+            "label": "Shop Camping",
+            "link": "shopify://collections/camping",
+            "style": "primary"
+          },
+          "blocks": {}
+        },
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Built for the Drakensberg",
+            "size": "large",
+            "alignment": "left"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_f4gaVJ",
+        "gear_pick_RYRRga",
+        "button_aNYKVp"
+      ],
+      "name": "t:sections.trail_ready.preset_stats",
+      "settings": {
+        "color_scheme": "night-camp",
+        "layout": "stacked",
+        "content_width": "full",
+        "split_ratio": "equal",
+        "vertical_alignment": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "gap": 32
+      }
     }
   },
   "order": [
-    "main"
+    "trail_ready_fJRPWk",
+    "trail_ready_zhC46h"
   ]
 }

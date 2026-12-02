@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "empty": {
+      "type": "trail-ready",
+      "blocks": {
+        "heading": { "type": "heading", "static": true, "settings": { "heading": "" } },
+        "e_text": { "type": "text", "settings": { "text": "" } },
+        "e_image": { "type": "image", "settings": {} },
+        "e_button": { "type": "button", "settings": { "label": "", "link": "" } },
+        "e_pick": { "type": "gear-pick", "settings": { "eyebrow": "" } },
+        "e_group": {
+          "type": "group",
+          "settings": { "layout_direction": "group--horizontal" },
+          "blocks": { "e_stat": { "type": "stat", "settings": { "value": "", "label": "" } } },
+          "block_order": ["e_stat"]
+        }
+      },
+      "block_order": ["e_text", "e_image", "e_button", "e_pick", "e_group"],
+      "settings": { "color_scheme": "trail-light", "layout": "stacked" }
+    }
+  },
+  "order": ["empty"]
+}

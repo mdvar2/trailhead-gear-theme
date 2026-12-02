@@ -1,0 +1,71 @@
+{% doc %}
+  Renders one product the merchant picks, with the product card from 13.1:
+  photo, category, title, price and badges. The badges come from
+  snippets/stock-badges.liquid, through the card, like every other card in the
+  theme. This block passes the product and nothing else; it never reads stock.
+
+  The card is at most 22rem wide, so sizes says so.
+
+  Empty: it needs a product. Without one, a shopper sees nothing; the editor
+  shows a note (README, Editor decisions, question 1).
+
+  @example
+  {% content_for 'block', type: 'gear-pick', id: 'gear_pick' %}
+{% enddoc %}
+
+{%- assign product = block.settings.product -%}
+
+{%- if product != blank -%}
+  <div class="gear-pick" {{ block.shopify_attributes }}>
+    {%- if block.settings.eyebrow != blank -%}
+      <p class="gear-pick__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {% render 'product-card',
+      product: product,
+      heading_level: 3,
+      sizes: '(min-width: 400px) 352px, calc(100vw - 40px)'
+    %}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="editor-note" {{ block.shopify_attributes }}>{{ 'editor.gear_pick_empty' | t }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .gear-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .gear-pick__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.gear_pick.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:blocks.gear_pick.eyebrow",
+      "info": "t:blocks.gear_pick.eyebrow_info",
+      "default": "Gear pick"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.gear_pick.product",
+      "info": "t:blocks.gear_pick.product_info"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.gear_pick.name" }]
+}
+{% endschema %}

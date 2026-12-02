@@ -128,3 +128,13 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+/* A note only the theme editor shows (request.design_mode), for a block with nothing to show yet. */
+.editor-note {
+  padding: 0.75rem 1rem;
+  border: 1px dashed currentcolor;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}

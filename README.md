@@ -58,6 +58,7 @@ The store starts empty: it was created from the Dev Dashboard with **Generate te
 | --- | --- | --- |
 | `main` | **trailhead-gear-theme/main**, connected through Online Store, Themes, Add theme, Connect from GitHub. Unpublished. | Merged pull requests, and Shopify itself whenever someone saves in the theme editor |
 | `assignment-13-1` | A development theme made by `shopify theme dev` | The developer |
+| `assignment-13-2` | **trailhead-gear-theme/assignment-13-2**, a second theme connected to this branch (Connect from GitHub). Unpublished. | The developer, and Shopify whenever someone saves in that theme's editor (the partner's home page) |
 
 ## Theme decisions
 
@@ -224,6 +225,269 @@ check whether it is "in audit mode".
 | That a translation reads right, and that plural forms are complete | Reading the locale file, and the audit page for products with 1 and 4 left. |
 | That the merchant's settings survived a merge | `git log --oneline --graph` and `git diff` on `config/settings_data.json` after merging `main`. |
 
+## Editor decisions
+
+Assignment 13.2: the home page is built by the merchant in the theme editor, from a **Trail-ready** section and
+theme blocks. Written before any schema. A partner and a reviewer check the section against these answers.
+
+### 1. Every block: its settings, what it needs, and what an empty one shows
+
+"Needs" is the setting without which the block has nothing sensible to show. When it is empty, a shopper sees
+**nothing at all** (no empty box, no broken image, no dead button), and the merchant sees, in the editor only
+(`request.design_mode`), a dashed note saying what to fill in, so the block can still be found and clicked.
+
+| Block (file) | Settings (id: type, default) | Needs | Empty, as a shopper sees it | Empty, in the editor |
+| --- | --- | --- | --- | --- |
+| Heading (`blocks/heading.liquid`, new) | `heading`: text, "Built for the trail"; `size`: select large/medium, large; `alignment`: text alignment, left | `heading` | Nothing | Note: "Heading: add a heading, or hide this block" |
+| Text (`blocks/text.liquid`, Skeleton's) | `text`: text, "Text"; `text_style`: select, title; `alignment`: text alignment, left. **Unchanged ids.** A second preset, **Paragraph**, starts as normal text. | `text` | Nothing | Note: "Text: add some text" |
+| Image (`blocks/image.liquid`, new) | `image`: image picker (no default possible); `aspect_ratio`: select original/landscape/square/portrait, landscape | `image` | Nothing (never a broken `<img>`) | Shopify's landscape placeholder drawing, in the chosen shape, with the note "Image: choose a photo" |
+| Button (`blocks/button.liquid`, new) | `label`: text, "Shop now"; `link`: URL, `/collections/all`; `style`: select primary/secondary, primary | `label` **and** `link` | Nothing (a button without both is a dead button) | Note: "Button: add a label and a link" |
+| Stat (`blocks/stat.liquid`, new) | `value`: text, "1.6 kg"; `label`: text, "Pack weight" | `value` | Nothing (a label without a number says nothing) | Note: "Stat: add a value, such as 1.6 kg" |
+| Gear pick (`blocks/gear-pick.liquid`, new) | `eyebrow`: text, "Gear pick"; `product`: product (Shopify allows no default for a product) | `product` | Nothing | Note: "Gear pick: choose a product" |
+| Group (`blocks/group.liquid`, Skeleton's) | `layout_direction`, `alignment`, `padding`: **unchanged ids**; `gap`: range 0–64px, 24 (new) | nothing: it is a container | Its blocks; an empty group takes no space | An empty group shows Shopify's own "add block" target |
+
+The gear pick renders the product card from 13.1 (`snippets/product-card.liquid`), so its badges come from
+`snippets/stock-badges.liquid` like every other card. The block passes the product and nothing else; it never reads
+stock. Clearing an optional setting (a stat's `label`, the gear pick's `eyebrow`) just leaves that line out.
+
+### 2. Which blocks may go where
+
+| Container | Accepts | Why |
+| --- | --- | --- |
+| **Trail-ready section** | `heading`, `text`, `image`, `button`, `gear-pick`, `group` (named, not `@theme`) | A list, not `@theme`, so a block added to the theme later doesn't appear here by accident. **No `stat`:** a single stat loose in the section is a big number with no row around it. Stats go in a group. |
+| The section's own heading | Static `heading`, id `heading` | Always first (question 6). |
+| **Group** (Skeleton's) | `@theme`: every public block, stats included | A group is the general container: a row of stats, a column of text and a button. That is where a stat is at home. Group presets: Column, Row, and a new **Stats row** (a row with three stats in it), so the merchant never builds a row by hand. |
+| Private blocks | **None** | Every block here is useful on its own in a group, so none is hidden behind an `_` name. |
+
+### 3. Colour schemes
+
+A `color_scheme_group` (`color_schemes`) in `config/settings_schema.json`, under Colours. Each scheme has four
+colours: `background`, `text`, `button`, `button_label`. `snippets/css-variables.liquid` turns every scheme into a
+class, `.color-<scheme id>`, that sets `--color-background`, `--color-foreground`, `--color-button` and
+`--color-button-label` (and the badge colours, below). That is the only place scheme colours are written. A section
+adds the class and nothing else.
+
+| Scheme (id) | Background | Text | Button | Button label | Text on background | Button label on button | Button against background |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Trail light** (`trail-light`) | `#F5F2EA` | `#1F2A22` | `#2F5D3A` | `#FFFFFF` | **13.29:1** | **7.64:1** | 6.83:1 |
+| **Night camp** (`night-camp`) | `#14201A` | `#EEF2EA` | `#E3A64F` | `#14201A` | **14.80:1** | **7.86:1** | 7.86:1 |
+
+(WCAG 2 contrast. 4.5:1 is the floor for text; the button against its background only needs 3:1.)
+
+**The 13.1 card inside a scheme.** The badge and sale colours were typed for a light page (`#9A3412` and friends).
+On Night camp they would fail, so each scheme also gets badge colours, chosen in the same one place by the
+background's brightness (`color_brightness`): the 13.1 colours on a light scheme (6.5:1 or more on `#F5F2EA`), and
+light ones on a dark scheme (`#FDBA74` low stock 9.95:1, `#93C5FD` back-order 9.31:1, `#FCA5A5` sale 8.84:1 on
+`#14201A`). That holds for any scheme the merchant makes later, too. The card's image box and placeholder now use
+`currentcolor`, not black, for the same reason.
+
+**Skeleton's `background_color` and `foreground_color`: kept.** They colour the page outside the sections (header,
+footer, collection and product pages), and the merchant has already saved `#E8EFE5` under `background_color`
+(question 7 of Theme decisions). Removing the ids would throw that choice away; replacing them with a scheme would
+recolour pages this assignment doesn't touch. The schemes colour sections; the two settings colour the page.
+
+**What a scheme can't promise:** the merchant can edit a scheme's colours in Theme settings. The two schemes as
+shipped pass; a scheme they change is checked with the same contrast script (question 8), and the info line on the
+setting says so.
+
+**Found while building:** Shopify refuses a scheme group whose background role has no gradient
+(`role: background.gradient must refer to a definition with type: color_background`, from the upload, not from Theme
+Check). So each scheme also has an optional `background_gradient`, empty in both schemes. It is used, not just
+declared: when set, `css-variables.liquid` draws it over the background colour; its info line asks for a gradient
+close to that colour so the contrast above still holds.
+
+**Why `config/settings_data.json` changed on this branch:** a scheme's colours are stored there, under
+`current.color_schemes` (the schema only describes the fields). The commit only adds `trail-light` and `night-camp`;
+the merchant's saved `max_page_width` and `background_color` are kept byte for byte.
+
+### 4. The layout setting
+
+`layout` (select), on the section:
+
+| Option | What it does | Settings that only appear for it (`visible_if`) |
+| --- | --- | --- |
+| **Stacked** (`stacked`, default) | The heading, then each block below the last, full width | `content_width`: full or narrow (48rem, for reading text) |
+| **Split** (`split`) | The heading across the top, then the blocks in **two columns** from 750px wide, in order: block 1 left, block 2 right, block 3 left… On a phone it stacks, whatever is chosen (an info line says so). | `split_ratio`: equal, wider left, wider right; `vertical_alignment`: top or centre |
+
+So "stats beside a gear pick" is Split with the stats row first and the gear pick second; "a photo beside text" is
+Split with the image first and a column group second.
+
+The section also has `color_scheme` and, under **Spacing**, `padding_top`, `padding_bottom` (0–160px) and `gap`
+(between blocks). Header settings group the sidebar: **Colour**, **Layout**, **Spacing**.
+
+### 5. Presets
+
+| Preset | Starts with | For |
+| --- | --- | --- |
+| **Trail-ready: stats** | Night camp, Stacked. Heading "Built for the trail"; a Stats row (a group, Row) with 1.6 kg / Pack weight, 20 000 mm / Waterproof rating, 2 years / Warranty; a button "Shop the range" to `/collections/all` | The home page, a "why our gear" band; a collection page's intro |
+| **Trail-ready: image and text** | Trail light, Split, equal, centred. Heading "Made for the mountains"; an image; a column group with a paragraph about the shop and a button "Shop now" to `/collections/all` | The home page's "about us" band; a landing page |
+
+Shopify allows no default image or product, so on the first add the image shows the placeholder drawing **in the
+editor only** (a shopper sees the rest of the section and no image until one is chosen), and a gear pick has to be
+added by the merchant: it isn't in a preset, because a preset that shows nothing to shoppers isn't finished.
+
+### 6. What the merchant can't do, on purpose
+
+| Limit | Why |
+| --- | --- |
+| The heading is a **static block**: editable and hideable, but it can't be removed or moved, and it is always first | Every Trail-ready band says what it is about before it shows numbers. It is an `h2`, so the page's outline stays right however blocks are moved. Hide it if a band really needs no heading. |
+| **At most 8 blocks** directly in a section (`max_blocks`; the heading doesn't count) | A home-page band with more than eight things is a page. Split pairs blocks into rows, and past eight the band is taller than a phone screen several times over. Shopify's own ceiling is 50. |
+| **No stat outside a group** | A stat is one of a row. Alone it is a big unexplained number. |
+| **No colour pickers on sections or blocks**, only the scheme | Every colour on a section comes from a scheme that has been checked for contrast. |
+| **No heading level setting** | The section heading is always `h2`, under the page's own title. |
+
+### 7. Every setting id, and the rule when a design changes
+
+| File | Setting ids |
+| --- | --- |
+| `config/settings_schema.json` | `color_schemes` (group; each scheme `background`, `background_gradient`, `text`, `button`, `button_label`); scheme ids `trail-light`, `night-camp`; Skeleton's ids unchanged |
+| `sections/trail-ready.liquid` | `color_scheme`, `layout`, `content_width`, `split_ratio`, `vertical_alignment`, `padding_top`, `padding_bottom`, `gap` |
+| `blocks/heading.liquid` | `heading`, `size`, `alignment` |
+| `blocks/text.liquid` | `text`, `text_style`, `alignment` (Skeleton's) |
+| `blocks/image.liquid` | `image`, `aspect_ratio` |
+| `blocks/button.liquid` | `label`, `link`, `style` |
+| `blocks/stat.liquid` | `value`, `label`; `unit` (new in Part 6, optional) |
+| `blocks/gear-pick.liquid` | `eyebrow`, `product` |
+| `blocks/group.liquid` | `layout_direction`, `alignment`, `padding` (Skeleton's), `gap` |
+
+Block **file names** are ids too: a template stores `"type": "stat"`, so `blocks/stat.liquid` is never renamed.
+
+**The rule, once a merchant may have saved a page with it:**
+
+1. Never rename or remove a setting id, a block file, or a select option's `value`. The editor saved values under
+   them in a file I don't own (`templates/*.json`), and Theme Check won't notice (question 8).
+2. A new idea gets a **new id**, with a default that leaves every saved page looking as it did, unless the change is
+   one the owner asked for on every page.
+3. A setting's type only changes to one that reads the same value (text to textarea), never to one that doesn't.
+4. Labels, info lines and defaults may change. A default only affects blocks added after it.
+5. My commits never touch `templates/index.json`: that is the merchant's page, changed in the editor and committed
+   by Shopify.
+
+**The unit twist (Part 6), decided now:** the owner wants "1.6" large and "kg" small **on every stat**, so the saved
+stats change **without anyone opening the editor**. `value` stays as it is and is still read. The stat splits it at
+its last space when the part before contains a digit and the last word contains none: "1.6 kg" → 1.6 + kg,
+"20 000 mm" → 20 000 + mm, "2 years" → 2 + years, while "Free returns" stays whole. A new optional `unit` setting
+(default empty) lets a new stat give its unit explicitly. I chose "changes on its own" over "opt in" because the owner
+asked for every stat, and an opt-in would leave their own page unchanged until someone edits each block.
+
+### 8. What Theme Check can't tell me, and how I check it instead
+
+| Theme Check doesn't check | How I check it |
+| --- | --- |
+| A **renamed setting id**: the template still holds the old id, Theme Check reads both files and says nothing about the template, and the block silently shows its default | `tools/check_home.py`: it reads `templates/index.json` and checks that every saved stat value and label appears on the rendered home page. And looking at the page. **Seen for real** ([Checks I've seen fail](#assignment-132)): with `value` renamed to `stat_value`, Theme Check flagged only my own presets (**ValidSettingsKey**). Once those were renamed too, it reported no offenses, while all three of the merchant's stats showed "1.6 kg". `check_home.py` failed on two of them. The first passed only because its saved value happens to equal the default, which is why the page has to be looked at as well. |
+| That **a person can build the brief** with the editor | The partner test: someone who has never seen the code, from the brief only, logged ([Partner test](#partner-test)). |
+| **Empty states**: what a shopper sees when every field is cleared | Each block with its fields cleared, viewed as a shopper (no `design_mode`) and in the editor; screenshots in the PR. |
+| **Contrast** of a scheme | The contrast numbers in question 3, from a script (WCAG formula) run on every scheme's text/background and label/button. |
+| That `visible_if` hides the right setting | Switching layout in the editor and watching the sidebar. |
+| That every block **can be selected** | Clicking each block in the preview; it opens its settings. Every block here sets `"tag": null`, so Shopify adds no wrapper, and each puts `block.shopify_attributes` on its own root element (and on its editor note when it is empty). |
+| That a preset **looks finished** | Adding each preset to an empty page and looking at it, desktop and phone. |
+| A **trailing comma** in a schema | The editor refuses the file on upload (`shopify theme dev` reports it); I read the JSON. |
+| That my commit **didn't change the merchant's page** | `git show --stat` on every commit: no `templates/index.json`. |
+
+## The home page in the editor (Part 4)
+
+- `assignment-13-2` is connected to a second theme, **trailhead-gear-theme/assignment-13-2** (#190906040553),
+  **unpublished**; Horizon is still live and `main` is unchanged (still `95cb321`). Nothing is merged.
+- In that theme's editor, Hello World was removed and both Trail-ready presets were added, then saved. Shopify
+  committed it as `ffa1302` ("Update from Shopify for theme trailhead-gear-theme/assignment-13-2"), which changes
+  only `templates/index.json`, and it was pulled into the branch (fast-forward).
+- The connected theme's preview renders both sections from that template, with no Hello World left on the page.
+  Its three stats match the saved values
+  ([check output](docs/evidence/13.2/part4-check-home.txt)). The image block has no photo yet, so shoppers see
+  nothing there, and the editor shows its "choose a photo" guidance (checked in the editor).
+
+| Desktop, 1920px | Phone, 390px |
+| --- | --- |
+| ![Part 4, desktop](docs/evidence/13.2/01-part4-home-desktop.png) | ![Part 4, phone](docs/evidence/13.2/02-part4-home-phone.png) |
+
+## The finished page
+
+After Part 4, the brief was built on the same page in the connected theme's editor, keeping both sections:
+
+- the heading changed to "Built for the Drakensberg";
+- a gear pick showing the Trek Pack 45 L added below the stats;
+- the buttons pointed at the Camping and Footwear collections;
+- a photo set on the image block;
+- the light section moved above the dark one, and the Footwear button hidden, not deleted.
+
+Shopify committed each save (`3e72f07` to `7b50521`), each changing only `templates/index.json`, and they were
+pulled into the branch.
+
+Checked on the connected theme's preview (#190906040553), against the brief:
+
+| Brief | On the page |
+| --- | --- |
+| Dark scheme, heading "Built for the Drakensberg", three stats in a row | Night camp; the `h2`; 1.6 kg / Pack weight, 20 000 mm / Waterproof rating, 2 years / Warranty, matching the saved values ([check](docs/evidence/13.2/part6-before-check-home.txt)) |
+| A gear pick showing the Trek Pack 45 L, below the stats | The 13.1 card: R 2,199.00, R 2,599.00 struck through, **Only 3 left** and **Sale**, from `stock-badges.liquid` |
+| A button to the Camping collection | "Shop Camping", `href="/collections/camping"` |
+| Second section, light scheme: a photo, a paragraph, a button to Footwear | Trail light; the photo; the paragraph; the Footwear button saved with `"disabled": true` |
+| Second section moved above the first, its button hidden | It is first. "Shop Footwear" isn't in the page's HTML at all. |
+
+| Desktop, 1920px | Phone, 390px |
+| --- | --- |
+| ![Finished page, desktop](docs/evidence/13.2/03-final-desktop-before-unit.png) | ![Finished page, phone](docs/evidence/13.2/04-final-phone-before-unit.png) |
+
+## Empty blocks
+
+A test template ([empty-blocks-template.json](docs/evidence/13.2/empty-blocks-template.json)) holds one Trail-ready
+section with every block empty: heading, text, image, button, gear pick, and a group with an empty stat. It was
+rendered by `shopify theme dev` and was never in `templates/`.
+
+- **As a shopper:** nothing. The section has no `<img>`, no `<a>`, no `<svg>`, no heading, no editor note and no
+  empty band, so the page shows only the header and the footer
+  ([HTML](docs/evidence/13.2/empty-blocks-shopper.txt), [desktop](docs/evidence/13.2/05-empty-blocks-shopper-desktop.png),
+  [phone](docs/evidence/13.2/06-empty-blocks-shopper-phone.png)).
+  This found a bug: an empty group still left a 128px empty band of section padding. It is fixed in
+  `blocks/group.liquid`: for shoppers, a group whose blocks render nothing now outputs nothing.
+- **In the editor:** the image block's "choose a photo" note was checked by hand in the connected theme's editor
+  while its image was empty. **No editor screenshot of the empty blocks was taken**, so the other five notes are
+  shown only by the code (`request.design_mode`), not by a screenshot.
+
+  To take them without changing the saved home page: copy the test template to `templates/index.empty-blocks.json`
+  (don't commit it), run `shopify theme dev`, and open the **development** theme's editor on
+  `previewPath=/?view=empty-blocks`. That edits the development theme only, never the connected theme or
+  `templates/index.json`.
+
+## The unit twist (Part 6)
+
+The owner asked for the unit smaller than the number on every stat. The change was written on its own branch,
+`twist/stat-unit` (`de69982`). It was merged into `assignment-13-2` (`cc43d06`) only after the finished page above
+had been saved and photographed. Between the two screenshots nobody opened the editor: the page changed because the
+code changed.
+
+| Before: the stats as saved | After: the same saved stats, with no editor change |
+| --- | --- |
+| ![stats before](docs/evidence/13.2/09-stats-before.png) | ![stats after](docs/evidence/13.2/10-stats-after.png) |
+
+Whole pages: [before, desktop](docs/evidence/13.2/03-final-desktop-before-unit.png),
+[after, desktop](docs/evidence/13.2/07-final-desktop-after-unit.png), [after, phone](docs/evidence/13.2/08-final-phone-after-unit.png).
+
+- **No setting id renamed or removed.** `value` and `label` are read as before; `unit` is new and optional.
+- **The saved page still looks right without the editor.** "1.6 kg" now renders as 1.6 with a smaller kg, read from
+  the same saved value ([check after](docs/evidence/13.2/part6-after-check-home.txt)). Why this and not an opt-in:
+  Editor decisions, question 7.
+- **A new stat can use the smaller unit from the editor,** through the Unit field. A stat saved as value "5" and unit
+  "kg" renders as 5 with a small kg ([render](docs/evidence/13.2/part6-new-stat-unit.txt)).
+- **`templates/index.json` isn't in the change:** see [git show --stat](docs/evidence/13.2/part6-git-show-stat.txt) for
+  the commit and for its merge. The template on the branch is byte for byte Shopify's last commit (`7b50521`).
+- **The wrong way**, on a throwaway branch: [Checks I've seen fail](#assignment-132), last row.
+
+## Partner test
+
+**Not done.** No partner built the page, so there are **no partner logs**, no fix commit from a first log, and no
+second run. The finished page above was built by the developer, who knows the code, so it doesn't show that someone
+who has never seen the code could build it from the brief.
+
+What is ready for the test when it runs:
+
+- the handout the partner would get, with only the brief: [docs/partner-test/brief.md](docs/partner-test/brief.md);
+- the observer's sheet, with the log table and the steps before and after: [docs/partner-test/observer.md](docs/partner-test/observer.md).
+
+The sheet lists where I expect a partner to get stuck, written before any run. Those are guesses, not findings.
+
+What this leaves unverified: that the labels, info lines, presets and the "stats only in a group" rule are clear to a
+merchant (Editor decisions, questions 1, 2, 5 and 6), and question 8's "a person can build the brief".
+
 ## Checks I've seen fail
 
 Each rule was broken on purpose, one at a time, and undone before the next. The full output is in
@@ -235,6 +499,17 @@ Each rule was broken on purpose, one at a time, and undone before the next. The 
 | The card pulled in with `include` from a new snippet | `shopify theme check`: **DeprecatedTag** (warning), "Use the 'render' tag instead of 'include'" |
 | A variable assigned and never used | `shopify theme check`: **UnusedAssign** (warning) |
 | The card rendered without its `product` | `shopify theme check`: **no offenses**. The VS Code Shopify Liquid extension: **MissingRenderSnippetArguments**. See question 8. |
+
+### Assignment 13.2
+
+Full output in [docs/checks/13.2](docs/checks/13.2).
+
+| Broken on purpose | What reported it |
+| --- | --- |
+| The stats preset's button named `buton`, a block type that doesn't exist | `shopify theme check`: **ValidBlockTarget** (2 errors): "Theme block 'blocks/buton.liquid' does not exist", and it isn't in the section's `blocks` |
+| The stat's `t:blocks.stat.value_info` key removed from `en.default.schema.json` | `shopify theme check`: **ValidSchemaTranslations** (error) |
+| `blocks/stat.liquid` renamed to `stat-item.liquid` after the home page uses it (the page was saved in the editor by the developer, not a partner) | `shopify theme check`: **JSONMissingBlock** (3 errors), "Theme block 'blocks/stat.liquid' does not exist", one for each stat in `templates/index.json`; plus **ValidBlockTarget** (6 errors) for the stats in my own presets |
+| A stat setting id renamed, `value` to `stat_value` (Part 6's wrong way), on a throwaway branch, with the template untouched | Renamed in the block only: Theme Check flagged **my presets** (**ValidSettingsKey**, 6 errors in `group.liquid` and `trail-ready.liquid`) and nothing in `templates/index.json`. Renamed in the presets too: **no offenses**. What caught it was **the page**, where all three saved stats show the default "1.6 kg" ([screenshot](docs/checks/13.2/4-renamed-setting-id-stats.png)), and **`tools/check_home.py`**, which failed on "20 000 mm" and "2 years" ([output](docs/checks/13.2/4-renamed-setting-id-check-home.txt)). Undone, and the throwaway branch deleted. Added to Editor decisions, question 8. |
 
 ## After merging: the connected theme
 
@@ -260,6 +535,15 @@ The audit page and a phone, on the connected theme: [audit](docs/evidence/14-con
 To finish: add two photos with alt text (the Amatola Hiking Boot and the Basecamp Dome Tent are good choices: the first is
 card 1 on `/collections/all` and in Footwear, the second is in Camping). Then rerun the storefront checks, which test every
 `<img>` for `srcset`, `sizes`, `width`, `height` and eager/lazy, and add the screenshots.
+
+### Assignment 13.2
+
+| Requirement | Status |
+| --- | --- |
+| **Partner test** (Part 5): two runs by someone who has never seen the code, both logs, and the fix between them | **Not done.** No logs exist. See [Partner test](#partner-test). |
+| **Three photos of my own** for the image blocks, with alt text | **One of three verified.** Three photos were uploaded to the store's files. **One** is on the page, in the light section's image block. It first rendered with `alt=""`. After alt text was added to the file in Shopify, it renders `alt="Green cricket field surrounded by trees under a blue sky."`, with `width`, `height` and `sizes`, and all seven `srcset` sizes load ([check](docs/evidence/13.2/homepage-photo-check.txt)). **The other two are not verified.** They aren't used on any page (the home page and all three pages of `/collections/all` have no other `<img>`), and the store's Files list needs an admin sign-in, so their alt text and rendering weren't checked. |
+| The photo fits the brief's "a photo" beside text about an outdoor-gear shop | The photo on the page is of a cricket field. It fills the block, but it doesn't show trails or gear. |
+| Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. Taking them needs the theme editor, which needs an admin sign-in; a way to take them without touching the home page is under [Empty blocks](#empty-blocks). |
 
 ## Legacy
 

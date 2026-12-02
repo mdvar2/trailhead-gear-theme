@@ -1,0 +1,82 @@
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\blocks\group.liquid                      │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  148  "type": "stat",                                                        │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  144  "type": "stat",                                                        │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  152  "type": "stat",                                                        │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\sections\trail-ready.liquid              │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  238  "type": "stat",                                                        │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  246  "type": "stat",                                                        │
+│                                                                              │
+│                                                                              │
+│  [error]: ValidBlockTarget                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  242  "type": "stat",                                                        │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  :\Users\gwiny\trailhead-gear-theme\templates\index.json                     │
+│                                                                              │
+│                                                                              │
+│  [error]: JSONMissingBlock                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  97  "type": "stat",                                                         │
+│                                                                              │
+│                                                                              │
+│  [error]: JSONMissingBlock                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  105  "type": "stat",                                                        │
+│                                                                              │
+│                                                                              │
+│  [error]: JSONMissingBlock                                                   │
+│  Theme block 'blocks/stat.liquid' does not exist.                            │
+│                                                                              │
+│  113  "type": "stat",                                                        │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  53 files inspected with 9 total offenses found across 3 files.              │
+│  9 errors.                                                                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

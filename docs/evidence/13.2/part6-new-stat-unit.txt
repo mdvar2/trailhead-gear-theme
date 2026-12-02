@@ -1,0 +1,8 @@
+A new stat using the unit setting, rendered by shopify theme dev from units-template.json (a test template, kept out of templates/).
+Stat e is saved as value "5" and unit "kg" (the editor's Unit field); a to d have no unit and are split automatically.
+
+<p class="stat__value"><span class="stat__number">1.6</span> <span class="stat__unit">kg</span></p><p class="stat__label">Pack weight</p>
+<p class="stat__value"><span class="stat__number">20 000</span> <span class="stat__unit">mm</span></p><p class="stat__label">Waterproof rating</p>
+<p class="stat__value"><span class="stat__number">2</span> <span class="stat__unit">years</span></p><p class="stat__label">Warranty</p>
+<p class="stat__value"><span class="stat__number">Free returns</span></p><p class="stat__label">Always</p>
+<p class="stat__value"><span class="stat__number">5</span> <span class="stat__unit">kg</span></p><p class="stat__label">Explicit unit</p>

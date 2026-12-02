@@ -1,0 +1,7 @@
+{"sections":{"s":{"type":"trail-ready","blocks":{"heading":{"type":"heading","static":true,"settings":{"heading":"Units"}},"g":{"type":"group","settings":{"layout_direction":"group--horizontal"},"blocks":{
+"a":{"type":"stat","settings":{"value":"1.6 kg","label":"Pack weight"}},
+"b":{"type":"stat","settings":{"value":"20 000 mm","label":"Waterproof rating"}},
+"c":{"type":"stat","settings":{"value":"2 years","label":"Warranty"}},
+"d":{"type":"stat","settings":{"value":"Free returns","label":"Always"}},
+"e":{"type":"stat","settings":{"value":"5","unit":"kg","label":"Explicit unit"}}},
+"block_order":["a","b","c","d","e"]}},"block_order":["g"],"settings":{"color_scheme":"night-camp"}}},"order":["s"]}

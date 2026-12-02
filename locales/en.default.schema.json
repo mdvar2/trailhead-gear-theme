@@ -8,6 +8,7 @@
     "collection": "Collection",
     "collections": "Collections",
     "collection_card": "Collection card",
+    "color_schemes": "Colour schemes",
     "collections_grid": "Collections grid",
     "colors": "Colors",
     "column": "Column",
@@ -26,6 +27,7 @@
     "row": "Row",
     "search": "Search",
     "secondary": "Secondary",
+    "stats_row": "Stats row",
     "section": "Section",
     "stock_audit": "Stock audit",
     "settings": "Settings",
@@ -37,7 +39,12 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "background_gradient": "Background gradient",
+    "button": "Button",
+    "button_label": "Button label",
+    "color_scheme": "Colour scheme",
     "foreground": "Foreground",
+    "gap": "Space between blocks",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
     "input_corner_radius": "Input corner radius",
@@ -47,6 +54,7 @@
     "page_margin": "Page margin",
     "page_width": "Page width",
     "show_payment_icons": "Show payment icons",
+    "size": "Size",
     "text_style": "Text style",
     "text": "Text"
   },
@@ -66,12 +74,90 @@
     },
     "size": {
       "large": "Large",
+      "medium": "Medium",
       "small": "Small"
     },
     "text_style": {
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
+    }
+  },
+  "info": {
+    "background_gradient": "Optional. Drawn over the background colour; keep it close to that colour so text stays readable.",
+    "color_schemes": "Sections pick one of these. Keep text and button labels readable: at least 4.5:1 against their background.",
+    "color_scheme": "Edit the schemes in Theme settings, Colors.",
+    "group_gap": "Space between the blocks in this group. A row wraps onto a new line when the screen is too narrow."
+  },
+  "blocks": {
+    "heading": {
+      "name": "Heading",
+      "heading": "Heading"
     },
+    "text": {
+      "paragraph": "Paragraph"
+    },
+    "image": {
+      "name": "Image",
+      "image": "Image",
+      "image_info": "Alt text comes from the image's details in Content, Files.",
+      "aspect_ratio": "Shape",
+      "ratio_original": "Original",
+      "ratio_landscape": "Landscape (4:3)",
+      "ratio_square": "Square",
+      "ratio_portrait": "Portrait (4:5)"
+    },
+    "button": {
+      "name": "Button",
+      "label": "Label",
+      "link": "Link",
+      "style": "Style",
+      "style_primary": "Filled",
+      "style_secondary": "Outline"
+    },
+    "stat": {
+      "name": "Stat",
+      "value": "Value",
+      "value_info": "The number and its unit, such as 1.6 kg. The unit is shown smaller.",
+      "unit": "Unit",
+      "unit_info": "Optional, such as kg. Leave empty to use the last word of the value.",
+      "label": "Label"
+    },
+    "gear_pick": {
+      "name": "Gear pick",
+      "eyebrow": "Small heading",
+      "eyebrow_info": "Shown above the product. Leave empty for none.",
+      "product": "Product",
+      "product_info": "Shown with its price and stock badges, as on the collection page."
+    }
+  },
+  "sections": {
+    "trail_ready": {
+      "name": "Trail-ready",
+      "category": "Trailhead Gear",
+      "colour": "Colour",
+      "layout": "Layout",
+      "layout_info": "Split puts blocks side by side in two columns: the first block left, the second right. Phones always show one column.",
+      "layout_stacked": "Stacked",
+      "layout_split": "Split",
+      "content_width": "Width",
+      "content_width_info": "Narrow is easier to read for a paragraph of text.",
+      "width_full": "Full",
+      "width_narrow": "Narrow",
+      "split_ratio": "Column widths",
+      "split_ratio_info": "Which column is wider, on screens 750px and up.",
+      "ratio_equal": "Equal",
+      "ratio_wide_left": "Wider left",
+      "ratio_wide_right": "Wider right",
+      "vertical_alignment": "Vertical alignment",
+      "align_top": "Top",
+      "align_center": "Centre",
+      "spacing": "Spacing",
+      "padding_top": "Space above",
+      "padding_bottom": "Space below",
+      "gap_info": "Space between the heading and blocks, and between blocks.",
+      "preset_stats": "Trail-ready: stats",
+      "preset_image_text": "Trail-ready: image and text"
+    }
   }
 }

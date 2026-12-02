@@ -11,6 +11,24 @@
   "current": {
     "max_page_width": "110rem",
     "background_color": "#E8EFE5",
-    "content_for_index": []
+    "content_for_index": [],
+    "color_schemes": {
+      "trail-light": {
+        "settings": {
+          "background": "#F5F2EA",
+          "text": "#1F2A22",
+          "button": "#2F5D3A",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "night-camp": {
+        "settings": {
+          "background": "#14201A",
+          "text": "#EEF2EA",
+          "button": "#E3A64F",
+          "button_label": "#14201A"
+        }
+      }
+    }
   }
 }
