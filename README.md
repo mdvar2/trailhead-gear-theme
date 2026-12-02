@@ -384,11 +384,30 @@ asked for every stat, and an opt-in would leave their own page unchanged until s
 | A **trailing comma** in a schema | The editor refuses the file on upload (`shopify theme dev` reports it); I read the JSON. |
 | That my commit **didn't change the merchant's page** | `git show --stat` on every commit: no `templates/index.json`. |
 
+## The home page in the editor (Part 4)
+
+- `assignment-13-2` is connected to a second theme, **trailhead-gear-theme/assignment-13-2** (#190906040553),
+  **unpublished**; Horizon is still live and `main` is unchanged (still `95cb321`). Nothing is merged.
+- In that theme's editor, Hello World was removed and both Trail-ready presets were added, then saved. Shopify
+  committed it as `ffa1302` ("Update from Shopify for theme trailhead-gear-theme/assignment-13-2"), which changes
+  only `templates/index.json`, and it was pulled into the branch (fast-forward).
+- The connected theme's preview renders both sections from that template, with no Hello World left on the page.
+  Its three stats match the saved values
+  ([check output](docs/evidence/13.2/part4-check-home.txt)). The image block has no photo yet, so shoppers see
+  nothing there, and the editor shows its "choose a photo" guidance (checked in the editor).
+
+| Desktop, 1920px | Phone, 390px |
+| --- | --- |
+| ![Part 4, desktop](docs/evidence/13.2/01-part4-home-desktop.png) | ![Part 4, phone](docs/evidence/13.2/02-part4-home-phone.png) |
+
 ## Partner test
 
 Not run yet. It needs a second trainee who has never seen this code, building the brief in the editor of the
 connected `assignment-13-2` theme. Both logs go here: what they were trying to do, where they got stuck or asked,
 and what I changed in code.
+
+The partner gets only [docs/partner-test/brief.md](docs/partner-test/brief.md). How the run is set up and logged:
+[docs/partner-test/observer.md](docs/partner-test/observer.md).
 
 ### First run
 

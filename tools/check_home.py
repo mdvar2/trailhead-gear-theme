@@ -4,8 +4,11 @@ Theme Check reads templates/index.json and the block schemas, but not whether a 
 a stat's setting id and the template keeps the old id, Theme Check says nothing, and the stat silently shows its
 default. This script compares what the merchant saved with what a shopper gets.
 
-Usage: python -I tools/check_home.py <home page URL> [template path]
+Usage: python -I tools/check_home.py <home page URL or saved HTML file> [template path]
     python -I tools/check_home.py http://127.0.0.1:9292/
+    python -I tools/check_home.py home.html
+The connected theme's preview is behind the storefront password, so for it, save the page's HTML from a signed-in
+browser and pass the file.
 Exit code 0 when every saved stat value and label is rendered, 1 otherwise.
 """
 import html
@@ -62,8 +65,11 @@ def main():
     url = sys.argv[1]
     template_path = sys.argv[2] if len(sys.argv) > 2 else "templates/index.json"
     saved = saved_stats(load_template(template_path))
-    with urllib.request.urlopen(url, timeout=60) as response:
-        page = response.read().decode("utf-8")
+    if Path(url).is_file():
+        page = Path(url).read_text(encoding="utf-8")
+    else:
+        with urllib.request.urlopen(url, timeout=60) as response:
+            page = response.read().decode("utf-8")
     rendered = rendered_stats(page)
 
     print(f"{len(saved)} stats saved in {template_path}, {len(rendered)} rendered at {url}")

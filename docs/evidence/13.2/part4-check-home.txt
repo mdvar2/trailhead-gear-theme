@@ -1,0 +1,5 @@
+3 stats saved in templates/index.json, 3 rendered at home-desktop.html (the connected theme 190906040553, saved from a signed-in browser on 2026-12-02)
+  ok   stat_jQ8Na9: saved ('1.6 kg', 'Pack weight'), shown ('1.6 kg', 'Pack weight')
+  ok   stat_7WXGR7: saved ('20 000 mm', 'Waterproof rating'), shown ('20 000 mm', 'Waterproof rating')
+  ok   stat_tBRMDG: saved ('2 years', 'Warranty'), shown ('2 years', 'Warranty')
+all saved stats are shown
