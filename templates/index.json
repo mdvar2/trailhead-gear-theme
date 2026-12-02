@@ -9,6 +9,77 @@
  */
 {
   "sections": {
+    "trail_ready_fJRPWk": {
+      "type": "trail-ready",
+      "blocks": {
+        "image_A3t7ye": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-02_at_07.13.43.jpg",
+            "aspect_ratio": "landscape"
+          },
+          "blocks": {}
+        },
+        "group_ELDLNx": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 24
+          },
+          "blocks": {
+            "text_Adcw7E": {
+              "type": "text",
+              "settings": {
+                "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "button_9mphc9": {
+              "type": "button",
+              "settings": {
+                "label": "Shop Footwear",
+                "link": "shopify://collections/footwear",
+                "style": "primary"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_Adcw7E",
+            "button_9mphc9"
+          ]
+        },
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Made for the mountains",
+            "size": "large",
+            "alignment": "left"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_A3t7ye",
+        "group_ELDLNx"
+      ],
+      "name": "t:sections.trail_ready.preset_image_text",
+      "settings": {
+        "color_scheme": "trail-light",
+        "layout": "split",
+        "content_width": "full",
+        "split_ratio": "equal",
+        "vertical_alignment": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "gap": 32
+      }
+    },
     "trail_ready_zhC46h": {
       "type": "trail-ready",
       "blocks": {
@@ -97,81 +168,10 @@
         "padding_bottom": 64,
         "gap": 32
       }
-    },
-    "trail_ready_fJRPWk": {
-      "type": "trail-ready",
-      "blocks": {
-        "image_A3t7ye": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-12-02_at_07.13.43.jpg",
-            "aspect_ratio": "landscape"
-          },
-          "blocks": {}
-        },
-        "group_ELDLNx": {
-          "type": "group",
-          "settings": {
-            "layout_direction": "group--vertical",
-            "alignment": "flex-start",
-            "padding": 0,
-            "gap": 24
-          },
-          "blocks": {
-            "text_Adcw7E": {
-              "type": "text",
-              "settings": {
-                "text": "Trailhead Gear is a small outdoor shop that tests every pack, tent and boot on South African trails before it goes on the shelf.",
-                "text_style": "text--normal",
-                "alignment": "left"
-              },
-              "blocks": {}
-            },
-            "button_9mphc9": {
-              "type": "button",
-              "settings": {
-                "label": "Shop Footwear",
-                "link": "shopify://collections/footwear",
-                "style": "primary"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "text_Adcw7E",
-            "button_9mphc9"
-          ]
-        },
-        "heading": {
-          "type": "heading",
-          "static": true,
-          "settings": {
-            "heading": "Made for the mountains",
-            "size": "large",
-            "alignment": "left"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "image_A3t7ye",
-        "group_ELDLNx"
-      ],
-      "name": "t:sections.trail_ready.preset_image_text",
-      "settings": {
-        "color_scheme": "trail-light",
-        "layout": "split",
-        "content_width": "full",
-        "split_ratio": "equal",
-        "vertical_alignment": "center",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "gap": 32
-      }
     }
   },
   "order": [
-    "trail_ready_zhC46h",
-    "trail_ready_fJRPWk"
+    "trail_ready_fJRPWk",
+    "trail_ready_zhC46h"
   ]
 }
