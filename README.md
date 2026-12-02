@@ -443,6 +443,11 @@ rendered by `shopify theme dev` and was never in `templates/`.
   while its image was empty. **No editor screenshot of the empty blocks was taken**, so the other five notes are
   shown only by the code (`request.design_mode`), not by a screenshot.
 
+  To take them without changing the saved home page: copy the test template to `templates/index.empty-blocks.json`
+  (don't commit it), run `shopify theme dev`, and open the **development** theme's editor on
+  `previewPath=/?view=empty-blocks`. That edits the development theme only, never the connected theme or
+  `templates/index.json`.
+
 ## The unit twist (Part 6)
 
 The owner asked for the unit smaller than the number on every stat. The change was written on its own branch,
@@ -536,9 +541,9 @@ card 1 on `/collections/all` and in Footwear, the second is in Camping). Then re
 | Requirement | Status |
 | --- | --- |
 | **Partner test** (Part 5): two runs by someone who has never seen the code, both logs, and the fix between them | **Not done.** No logs exist. See [Partner test](#partner-test). |
-| **Three photos of my own** for the image blocks, with alt text | **Partly verified.** Three photos were uploaded to the store's files. **One** is on the page, in the light section's image block, and on the storefront it renders with **`alt=""`**: Shopify serves no alt text for that file, so a screen reader announces nothing for it. The other two aren't used on any page (the home page and all three pages of `/collections/all` have no other `<img>`), so they can't be checked from the storefront. To finish: add the alt text to that file (Content, Files, or the image picker's Edit in the editor), save, and check that `alt` is filled in the page's HTML. |
+| **Three photos of my own** for the image blocks, with alt text | **One of three verified.** Three photos were uploaded to the store's files. **One** is on the page, in the light section's image block. It first rendered with `alt=""`. After alt text was added to the file in Shopify, it renders `alt="Green cricket field surrounded by trees under a blue sky."`, with `width`, `height` and `sizes`, and all seven `srcset` sizes load ([check](docs/evidence/13.2/homepage-photo-check.txt)). **The other two are not verified.** They aren't used on any page (the home page and all three pages of `/collections/all` have no other `<img>`), and the store's Files list needs an admin sign-in, so their alt text and rendering weren't checked. |
 | The photo fits the brief's "a photo" beside text about an outdoor-gear shop | The photo on the page is of a cricket field. It fills the block, but it doesn't show trails or gear. |
-| Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. See [Empty blocks](#empty-blocks). |
+| Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. Taking them needs the theme editor, which needs an admin sign-in; a way to take them without touching the home page is under [Empty blocks](#empty-blocks). |
 
 ## Legacy
 
