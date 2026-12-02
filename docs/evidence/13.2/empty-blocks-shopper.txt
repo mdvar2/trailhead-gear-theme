@@ -1,0 +1,6 @@
+Shopper HTML of a Trail-ready section whose heading, text, image, button, gear pick and stat (in a group) are all empty,
+rendered by shopify theme dev from empty-blocks-template.json (a test template, kept out of templates/):
+
+<section id="shopify-section-template--28683571069161__empty" class="shopify-section trail-ready-section"> <div class="trail-ready full-width color-trail-light trail-ready--shopper" style=" --trail-padding-top: 64px; --trail-padding-bottom: 64px; --trail-gap: 32px; --trail-columns: 1fr 1fr; " > <div class="trail-ready__inner trail-ready--stacked trail-ready--full trail-ready--align-center"> <div class="trail-ready__blocks"> </div> </div> </div> 
+
+In that section: <img> 0, <a> 0, <svg> 0, <h2> 0, editor notes 0. The band itself is hidden (display: none), so the page shows the header and footer only.

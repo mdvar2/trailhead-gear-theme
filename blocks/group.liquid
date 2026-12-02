@@ -16,8 +16,20 @@
   {% content_for 'block', type: 'group', id: 'group' %}
 {% enddoc %}
 
+{%- capture children -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- comment -%}
+  For shoppers, a group whose blocks all have nothing to show outputs nothing, so it leaves no empty box or gap.
+  The editor always gets the group, so the merchant can find it and add blocks.
+{%- endcomment -%}
+{%- assign show_group = true -%}
+{%- if children == blank and request.design_mode == false -%}
+  {%- assign show_group = false -%}
+{%- endif -%}
+
+{%- if show_group -%}
 <div
-  class="group {{ block.settings.layout_direction }}{% unless request.design_mode %} group--shopper{% endunless %}"
+  class="group {{ block.settings.layout_direction }}"
   style="
     --padding: {{ block.settings.padding }}px;
     --gap: {{ block.settings.gap }}px;
@@ -25,8 +37,9 @@
   "
   {{ block.shopify_attributes }}
 >
-  {% content_for 'blocks' %}
+  {{ children }}
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .group {
@@ -34,11 +47,6 @@
     flex-wrap: wrap;
     gap: var(--gap);
     width: 100%;
-  }
-
-  /* For shoppers, a group whose blocks all have nothing to show takes no space. */
-  .group--shopper:not(:has(> *)) {
-    display: none;
   }
 
   .group--horizontal {
