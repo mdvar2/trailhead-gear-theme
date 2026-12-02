@@ -1,0 +1,67 @@
+{
+  "data": {
+    "products": {
+      "nodes": [
+        {
+          "title": "Slides",
+          "handle": "slides",
+          "priceRange": {
+            "minVariantPrice": {
+              "amount": "25.0",
+              "currencyCode": "CAD"
+            }
+          },
+          "variants": {
+            "nodes": [
+              {
+                "availableForSale": true
+              }
+            ]
+          },
+          "weight": null
+        },
+        {
+          "title": "Sweatpants",
+          "handle": "sweatpants",
+          "priceRange": {
+            "minVariantPrice": {
+              "amount": "35.0",
+              "currencyCode": "CAD"
+            }
+          },
+          "variants": {
+            "nodes": [
+              {
+                "availableForSale": true
+              }
+            ]
+          },
+          "weight": null
+        },
+        {
+          "title": "Men's T-shirt",
+          "handle": "men-t-shirt",
+          "priceRange": {
+            "minVariantPrice": {
+              "amount": "40.0",
+              "currencyCode": "CAD"
+            }
+          },
+          "variants": {
+            "nodes": [
+              {
+                "availableForSale": true
+              }
+            ]
+          },
+          "weight": null
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 15
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# StorefrontProducts
+# What: the first three products on mock.shop, Shopify's public demo
+#   storefront, through the Storefront API: title, price range, the first
+#   variant's availability, and whether a product has a custom.weight. mock.shop
+#   needs no token, so it can be run from anywhere:
+#   curl -s https://mock.shop/api -H 'Content-Type: application/json' \
+#     -d '{"query": "<this file>", "variables": {"first": 3}}'
+# It sees what a shopper may see: published products, prices, availability,
+# and only the metafields exposed to storefronts. It can't see inventory
+# counts, costs, orders or unpublished products. README, Two APIs.
+# Variables: {"first": 3}
+# Seen: docs/evidence/13.3/storefront-mockshop.json
+query StorefrontProducts($first: Int!) {
+  products(first: $first) {
+    nodes {
+      title
+      handle
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+      variants(first: 1) {
+        nodes {
+          availableForSale
+        }
+      }
+      weight: metafield(namespace: "custom", key: "weight") {
+        value
+        type
+      }
+    }
+  }
+}

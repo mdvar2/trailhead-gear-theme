@@ -1,0 +1,94 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/<ridgeline-rain-jacket>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 420, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<summit-down-jacket>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 380, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<fynbos-fleece>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 350, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<karoo-windbreaker>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 180, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<drakensberg-insulated-vest>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 260, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<coastal-softshell>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 450, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<basecamp-dome-tent>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 3.2, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<ultralight-trail-tent>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.1, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<family-cabin-tent>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 9.5, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<bivvy-shelter>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 600, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<storm-tarp>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 700, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<amatola-hiking-boot>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.3, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trail-runner>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 640, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<otter-approach-shoe>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 800, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<camp-slide>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 300, \"unit\": \"grams\"}"
+    }
+  ]
+}

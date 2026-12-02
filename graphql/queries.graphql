@@ -1,0 +1,194 @@
+# Trailhead Gear: Admin API operations, version 2026-10.
+#
+# Run in the Shopify GraphiQL App on the dev store (scopes: products and
+# metaobjects, read and write). Every value comes from a variables file in
+# graphql/variables/. Those committed files hold placeholders such as
+# <trek-pack-45-l>, never real ids: tools/gql.py fills them into
+# graphql/local/ (git-ignored), and that filled copy is what gets pasted
+# into GraphiQL. README, Custom data decisions, questions 5 to 8.
+#
+# Cost: "requested" is extensions.cost.requestedQueryCost, worked out before
+# the operation runs from the most it could return. "actual" is
+# actualQueryCost, what it really touched. README, question 5.
+#
+# Every write names its namespace ("custom"). Leave it out and the metafield
+# lands in the GraphiQL app's own namespace, where the theme never looks.
+
+
+# ProductsWithoutWeight
+# What: one page of products, 20 at a time, each with its custom.weight
+#   (null when the product has none). Search can't filter on a metafield, so
+#   the "no weight" list is the nodes whose weight is null, and every page is
+#   read: run with variables/products-page-1.json, then again with
+#   "after" set to the endCursor of that page, until hasNextPage is false.
+#   30 products = two pages (20 + 10).
+# Variables: variables/products-page-1.json; page 2 adds "after".
+# Cost: requested TO FILL, actual TO FILL (page 1); requested TO FILL,
+#   actual TO FILL (page 2).
+# Error seen: TO FILL
+query ProductsWithoutWeight($first: Int!, $after: String) {
+  products(first: $first, after: $after, sortKey: TITLE) {
+    nodes {
+      id
+      handle
+      title
+      weight: metafield(namespace: "custom", key: "weight") {
+        value
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+
+# SetProductMetafields
+# What: sets up to 25 metafields in one call, all or nothing. Used for:
+#   - the waterproof rating on three products: variables/waterproof-ratings.json
+#   - the Boots size chart linked to four products: variables/link-boots-chart.json
+#   - the warehouse weights, two calls of 15: variables/weights-1.json and
+#     variables/weights-2.json (the typo is in weights-2)
+#   - the Trek Pack 45 L's weight changed once: variables/trek-pack-weight-change.json
+# type is left out: every key has a definition, which decides the type. A
+# refusal still answers HTTP 200: check userErrors is empty and metafields
+# has one entry per input, then read back with ProductMetafields.
+# Cost: requested TO FILL, actual TO FILL
+# Error seen: TO FILL
+mutation SetProductMetafields($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields {
+      namespace
+      key
+      type
+      value
+      owner {
+        ... on Product {
+          handle
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+      elementIndex
+    }
+  }
+}
+
+
+# CreateSizeChart
+# What: creates one Size chart entry (Boots), active, with a fixed handle so
+#   it can be found again by handle.
+# Variables: variables/size-chart-boots.json
+# Cost: requested TO FILL, actual TO FILL
+# Error seen: TO FILL
+mutation CreateSizeChart($metaobject: MetaobjectCreateInput!) {
+  metaobjectCreate(metaobject: $metaobject) {
+    metaobject {
+      id
+      handle
+      type
+      displayName
+      capabilities {
+        publishable {
+          status
+        }
+      }
+      fields {
+        key
+        value
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+      elementIndex
+    }
+  }
+}
+
+
+# SizeChart
+# What: one Size chart entry by its handle, its fields, its status, and the
+#   products whose metafields point to it. Proves CreateSizeChart and the
+#   links landed.
+# Variables: variables/size-chart-by-handle.json
+# Cost: requested TO FILL, actual TO FILL
+# Error seen: TO FILL
+query SizeChart($handle: MetaobjectHandleInput!) {
+  metaobjectByHandle(handle: $handle) {
+    id
+    handle
+    displayName
+    capabilities {
+      publishable {
+        status
+      }
+    }
+    fields {
+      key
+      value
+    }
+    referencedBy(first: 25) {
+      nodes {
+        namespace
+        key
+        referencer {
+          ... on Product {
+            handle
+          }
+        }
+      }
+    }
+  }
+}
+
+
+# ProductMetafields
+# What: one product's metafields with their namespaces. With "namespace":
+#   "custom" it reads back what SetProductMetafields wrote. With namespace
+#   left out it lists every namespace, which is how the write with no
+#   namespace was found (README, Checks I've seen fail, Assignment 13.3).
+# Variables: variables/product-metafields.json
+# Cost: requested TO FILL, actual TO FILL
+# Error seen: TO FILL
+query ProductMetafields($id: ID!, $namespace: String) {
+  product(id: $id) {
+    handle
+    metafields(first: 25, namespace: $namespace) {
+      nodes {
+        namespace
+        key
+        type
+        value
+        updatedAt
+      }
+    }
+  }
+}
+
+
+# DeleteMetafields
+# What: deletes metafields by owner, namespace and key. Used once, to remove
+#   the metafield the no-namespace write put in the GraphiQL app's namespace.
+# Variables: variables/delete-stray-metafield.json (its namespace is the one
+#   ProductMetafields showed)
+# Cost: requested TO FILL, actual TO FILL
+# Error seen: TO FILL
+mutation DeleteMetafields($metafields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $metafields) {
+    deletedMetafields {
+      ownerId
+      namespace
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
