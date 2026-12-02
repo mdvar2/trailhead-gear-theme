@@ -118,7 +118,9 @@
     "stat": {
       "name": "Stat",
       "value": "Value",
-      "value_info": "The number and its unit, such as 1.6 kg.",
+      "value_info": "The number and its unit, such as 1.6 kg. The unit is shown smaller.",
+      "unit": "Unit",
+      "unit_info": "Optional, such as kg. Leave empty to use the last word of the value.",
       "label": "Label"
     },
     "gear_pick": {
