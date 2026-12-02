@@ -94,6 +94,7 @@
         "image_A3t7ye": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-02_at_07.13.43.jpg",
             "aspect_ratio": "landscape"
           },
           "blocks": {}
