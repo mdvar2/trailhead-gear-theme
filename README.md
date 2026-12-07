@@ -414,6 +414,9 @@ shows grams ("420 g"). From 1 000 g up it shows kilograms with one decimal, and 
 rounds before choosing, so 999.6 g reads "1 kg", not "1000 g". The words around the number come from the locale file
 (`products.specs.weight_g`, `products.specs.weight_kg`). The product page and the card both use this one snippet.
 
+In the admin: [all four](docs/evidence/13.3/admin-definitions.png), [weight](docs/evidence/13.3/admin-definition-weight.png), [waterproof rating](docs/evidence/13.3/admin-definition-waterproof-rating.png),
+[materials](docs/evidence/13.3/admin-definition-materials.png), [size chart](docs/evidence/13.3/admin-definition-size-chart.png).
+
 ### 2. The size chart
 
 A **Size chart** metaobject definition, type `size_chart`:
@@ -432,6 +435,9 @@ theme splits each line. The first cell of each row is the row's heading (the siz
 Options: **Storefronts access** on, and **Active/Draft status** (publishable) on, so a chart can be prepared as a
 draft before shoppers see it. Entries: **Jackets**, **Packs** and **Boots**, made with
 `metaobjectCreate`.
+
+In the admin: [the definition](docs/evidence/13.3/admin-definition-size-chart-metaobject.png), [the entries](docs/evidence/13.3/admin-size-chart-entries.png), [Jackets](docs/evidence/13.3/admin-entry-jackets.png),
+[Boots](docs/evidence/13.3/admin-entry-boots.png), [Packs](docs/evidence/13.3/admin-entry-packs.png).
 
 **How a product points to one.** The product's `custom.size_chart` metafield holds the entry's id: one reference, not
 a copy. The theme reads `product.metafields.custom.size_chart.value`, which *is* the entry. It never loops over all
@@ -795,7 +801,6 @@ The definitions, entries and values are on the store, and every operation has be
 
 | Requirement | Status |
 | --- | --- |
-| Screenshots of the definitions and size chart entries **in the admin** | **Missing.** They need an admin sign-in. [The API's answer](docs/evidence/13.3/definitions-and-entries.json) shows the same definitions, validations, access and entries. |
 | Six products' values **by hand**, and the Jackets edit **in the admin** | **Done through the Admin API instead.** The data and the pages are the same. |
 | The operations in the **GraphiQL App** | **Run with `shopify store execute` instead.** So the no-namespace write landed in the CLI app's namespace, not GraphiQL's, and GraphiQL's spelling suggestion and the HTTP status weren't seen. |
 
