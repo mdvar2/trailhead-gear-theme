@@ -1,0 +1,155 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":420.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "ridgeline-rain-jacket"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":380.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "summit-down-jacket"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":350.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "fynbos-fleece"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":180.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "karoo-windbreaker"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":260.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "drakensberg-insulated-vest"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":450.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "coastal-softshell"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":3.2,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "basecamp-dome-tent"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":1.1,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "ultralight-trail-tent"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":9.5,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "family-cabin-tent"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":600.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "bivvy-shelter"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":700.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "storm-tarp"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":1.3,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "amatola-hiking-boot"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":640.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "trail-runner"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":800.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "otter-approach-shoe"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":300.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "camp-slide"
+          }
+        }
+      ],
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 71,
+      "actualQueryCost": 71,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19929,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

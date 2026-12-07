@@ -1,0 +1,30 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [],
+      "userErrors": [
+        {
+          "field": [
+            "metafields",
+            "0",
+            "value"
+          ],
+          "message": "Value does not exist in provided choices: [\"Not waterproof\", \"Water-resistant\", \"Waterproof 10 000 mm\", \"Waterproof 20 000 mm\"].",
+          "code": "INVALID_VALUE",
+          "elementIndex": null
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 15,
+      "actualQueryCost": 15,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19985,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

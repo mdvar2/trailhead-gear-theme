@@ -1,0 +1,20 @@
+{
+  "definition": {
+    "name": "Waterproof rating",
+    "namespace": "custom",
+    "key": "waterproof_rating",
+    "type": "single_line_text_field",
+    "ownerType": "PRODUCT",
+    "description": "How well it keeps water out.",
+    "pin": true,
+    "access": {
+      "storefront": "PUBLIC_READ"
+    },
+    "validations": [
+      {
+        "name": "choices",
+        "value": "[\"Not waterproof\", \"Water-resistant\", \"Waterproof 10 000 mm\", \"Waterproof 20 000 mm\"]"
+      }
+    ]
+  }
+}

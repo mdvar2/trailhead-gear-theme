@@ -1,0 +1,48 @@
+{% doc %}
+  Outputs a weight the way a shopper says it: "420 g" under a kilogram, "1.6
+  kg" from a kilogram up, whatever unit the merchant typed it in. 1600 g is
+  "1.6 kg", 0.42 kg is "420 g", 2.0 kg is "2 kg". Outputs nothing for a
+  product with no weight. README, Custom data decisions, question 1.
+
+  The value is a weight metafield's value, a measurement: its value is the
+  number and its unit is "g", "kg", "oz" or "lb". Ounces and pounds are
+  turned into grams first, so every product in a grid reads in the same units.
+
+  The words around the number ("{{ value }} g") come from the locale file.
+
+  @param {object} weight - A weight metafield's value (product.metafields.custom.weight.value)
+
+  @example
+  {% render 'weight', weight: product.metafields.custom.weight.value %}
+{% enddoc %}
+
+{%- liquid
+  if weight != blank
+    assign amount = weight.value | times: 1.0
+    assign unit = weight.unit | downcase
+
+    case unit
+      when 'kg', 'kilograms'
+        assign grams = amount | times: 1000
+      when 'lb', 'pounds'
+        assign grams = amount | times: 453.59237
+      when 'oz', 'ounces'
+        assign grams = amount | times: 28.349523125
+      else
+        assign grams = amount
+    endcase
+
+    # Round first, so 999.6 g reads "1 kg", not "1000 g".
+    assign grams = grams | round
+    if grams >= 1000
+      assign kilograms = grams | divided_by: 1000.0 | round: 1
+      assign whole = kilograms | floor
+      if kilograms == whole
+        assign kilograms = whole
+      endif
+      echo 'products.specs.weight_kg' | t: value: kilograms
+    else
+      echo 'products.specs.weight_g' | t: value: grams
+    endif
+  endif
+-%}

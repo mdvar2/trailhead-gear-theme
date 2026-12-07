@@ -1,0 +1,22 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/<ultralight-trail-tent>",
+      "namespace": "custom",
+      "key": "waterproof_rating",
+      "value": "Waterproof 20 000 mm"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<storm-tarp>",
+      "namespace": "custom",
+      "key": "waterproof_rating",
+      "value": "Waterproof 10 000 mm"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<dry-bag-set>",
+      "namespace": "custom",
+      "key": "waterproof_rating",
+      "value": "Waterproof 20 000 mm"
+    }
+  ]
+}

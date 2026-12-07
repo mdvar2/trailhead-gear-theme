@@ -1,0 +1,94 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/<daypack-25-l>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 750, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trek-pack-45-l>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.6, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<expedition-pack-65-l>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 2.1, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<hydration-pack-10-l>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 450, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<dry-bag-set>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 300, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trail-headlamp>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 90, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<camp-stove>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 400, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<titanium-spork>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 20, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trekking-poles>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 520, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<sleeping-mat>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 480, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<sleeping-bag-5-c>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.4, \"unit\": \"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<water-filter>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 110, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<gaiters>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 200, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<first-aid-kit>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 350, \"unit\": \"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trail-map-drakensberg-north>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 60, \"unit\": \"grams\"}"
+    }
+  ]
+}

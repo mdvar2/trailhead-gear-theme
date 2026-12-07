@@ -1,0 +1,29 @@
+{
+  "metaobject": {
+    "type": "size_chart",
+    "handle": "jackets",
+    "capabilities": {
+      "publishable": {
+        "status": "ACTIVE"
+      }
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value": "Jackets"
+      },
+      {
+        "key": "columns",
+        "value": "[\"Size\", \"Chest (cm)\", \"Waist (cm)\", \"Sleeve (cm)\"]"
+      },
+      {
+        "key": "rows",
+        "value": "[\"S | 88–94 | 74–80 | 84\", \"M | 96–102 | 82–88 | 86\", \"L | 104–110 | 90–96 | 88\"]"
+      },
+      {
+        "key": "note",
+        "value": "Measure over a light base layer."
+      }
+    ]
+  }
+}

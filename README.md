@@ -384,6 +384,237 @@ asked for every stat, and an opt-in would leave their own page unchanged until s
 | A **trailing comma** in a schema | The editor refuses the file on upload (`shopify theme dev` reports it); I read the JSON. |
 | That my commit **didn't change the merchant's page** | `git show --stat` on every commit: no `templates/index.json`. |
 
+## Custom data decisions
+
+Assignment 13.3. Written before any definition was created. A product's specs live on the product, as metafields
+with rules, and size charts live in one shared place that many products point to. The theme reads them, and so does
+the Admin API ([graphql/queries.graphql](graphql/queries.graphql)).
+
+### 1. Each spec: metafield or metaobject, which type, which validation, and why
+
+| Spec | Where | Type | Validation | Why |
+| --- | --- | --- | --- | --- |
+| Weight | Product metafield `custom.weight` | `weight` | Minimum **1 g**, maximum **50 kg** | A weight is a number with a unit, so the merchant picks the unit from a list and can't type "about 2 kilos". Liquid gets a measurement (`value` 1.6, `unit` "kg"), so the theme can do arithmetic on it. The minimum is above zero: 0 g and 0.5 g are refused ("Value has a minimum of 1 g."). 50 kg is far above the heaviest product (the Family Cabin Tent, 9.5 kg) and still refuses a slip of the keyboard such as 1 600 kg (tried with 51 kg: "Value has a maximum of 50 kg."). |
+| Waterproof rating | Product metafield `custom.waterproof_rating` | Single line text | **Preset choices**: `Not waterproof`, `Water-resistant`, `Waterproof 10 000 mm`, `Waterproof 20 000 mm` | The merchant picks from a list, so "waterproof 10000mm" and "Waterproof 10 000 mm" can't both exist. Week 14's storefront filters on these exact values. They are words, not a number, because "Water-resistant" has no millimetre figure. The space in "10 000" is an ordinary space, so the API value is typed the same way. |
+| Materials | Product metafield `custom.materials` | List of single line text | Each item at most 60 characters | One item per material, so the page can show a list without splitting on commas. Free text, because materials don't come from a fixed set. |
+| Size chart | **Metaobject** `size_chart` (Size chart), and a product metafield `custom.size_chart` | Metafield: metaobject reference, **limited to the Size chart definition** | Entries need a title, columns and rows | Many products share one chart (every jacket uses the Jackets chart). Copying it onto 6 jackets would mean 6 places to fix. The reference is limited to Size chart, so a product can't point to some other kind of entry. |
+
+Every definition has **Storefronts access** turned on. Liquid needs it to read the metaobject, and Week 14's headless
+storefront needs it for all four.
+
+**Why a weight metafield when every variant has a shipping weight.** The shipping weight is per variant and is for
+couriers and shipping rates. It is the parcel, packed, and it is often rounded up. The merchant can change it for a
+courier's rules without changing what the shopper reads. The weight spec is for the shopper: the product's own weight,
+the number they compare between two tents. It is one value per product, so it doesn't change with size. Mixing the two
+would show a shopper the box's weight, or charge shipping on the product without its packaging.
+
+**How the weight reads naturally** ([snippets/weight.liquid](snippets/weight.liquid)). The snippet turns the value
+into grams whatever unit the merchant typed it in (kg × 1000, lb and oz converted), then rounds. Under 1 000 g it
+shows grams ("420 g"). From 1 000 g up it shows kilograms with one decimal, and drops ".0" ("1.6 kg", "2 kg"). It
+rounds before choosing, so 999.6 g reads "1 kg", not "1000 g". The words around the number come from the locale file
+(`products.specs.weight_g`, `products.specs.weight_kg`). The product page and the card both use this one snippet.
+
+In the admin: [all four](docs/evidence/13.3/admin-definitions.png), [weight](docs/evidence/13.3/admin-definition-weight.png), [waterproof rating](docs/evidence/13.3/admin-definition-waterproof-rating.png),
+[materials](docs/evidence/13.3/admin-definition-materials.png), [size chart](docs/evidence/13.3/admin-definition-size-chart.png).
+
+### 2. The size chart
+
+A **Size chart** metaobject definition, type `size_chart`:
+
+| Field | Key | Type | Required | Example (Jackets) |
+| --- | --- | --- | --- | --- |
+| Title (the entry's display name) | `title` | Single line text | Yes | Jackets |
+| Column headings | `columns` | List of single line text | Yes | Size · Chest (cm) · Waist (cm) · Sleeve (cm) |
+| Rows | `rows` | List of single line text, one row each, cells separated by `\|` | Yes | `M \| 96–102 \| 82–88 \| 86` |
+| Note | `note` | Multi-line text | No | Measure over a light base layer. |
+
+A table doesn't fit in one metafield type the merchant can edit comfortably. A JSON field would make them edit
+brackets and quotes. One line per row, with `|` between cells, is a list they edit row by row in the admin, and the
+theme splits each line. The first cell of each row is the row's heading (the size).
+
+Options: **Storefronts access** on, and **Active/Draft status** (publishable) on, so a chart can be prepared as a
+draft before shoppers see it. Entries: **Jackets**, **Packs** and **Boots**, made with
+`metaobjectCreate`.
+
+In the admin: [the definition](docs/evidence/13.3/admin-definition-size-chart-metaobject.png), [the entries](docs/evidence/13.3/admin-size-chart-entries.png), [Jackets](docs/evidence/13.3/admin-entry-jackets.png),
+[Boots](docs/evidence/13.3/admin-entry-boots.png), [Packs](docs/evidence/13.3/admin-entry-packs.png).
+
+**How a product points to one.** The product's `custom.size_chart` metafield holds the entry's id: one reference, not
+a copy. The theme reads `product.metafields.custom.size_chart.value`, which *is* the entry. It never loops over all
+entries to find one.
+
+**What happens to the products when the entry is:**
+
+- **Edited:** every product pointing to it shows the change on its next page load, with nothing done to the products.
+  That is the second twist: one edit to Jackets, two jacket pages updated.
+- **Made a draft:** on the storefront a draft entry is `nil`. Every product pointing to it shows **no chart** (no
+  empty table: the snippet checks for rows). The products still point to it, so making it active again brings the
+  chart back everywhere.
+- **Deleted:** Shopify clears `custom.size_chart` on every product that pointed to it, so the page shows no chart, the
+  same as a product that never had one. Making the entry again doesn't bring the links back. Draft is the safe way.
+
+Draft, active again and deleted were each tried on a throwaway entry linked to the Gaiters: the chart went, came back
+and went, and after the delete the product's metafield read `null`.
+
+### 3. What the product page shows, for every spec, some, and none
+
+The specs sit under the description ([snippets/product-specs.liquid](snippets/product-specs.liquid)). A row appears
+only when its spec has a value, and the whole section only when at least one spec has one.
+
+| Product | Its specs | The product page shows |
+| --- | --- | --- |
+| **Trek Pack 45 L**: every spec | Weight 1.6 kg, Water-resistant, materials (210D ripstop nylon, aluminium frame, recycled mesh back panel), Packs size chart | "Specs": Weight 1.6 kg, Waterproof rating Water-resistant, Materials as a list, then the Packs size chart as a table. The weight stat band below the product, and "1.6 kg" on its card. |
+| **Camp Slide**: some | Weight 300 g and materials (EVA foam footbed, rubber outsole), then the Boots size chart linked through the API (Part 3). No waterproof rating. | "Specs": Weight 300 g, Materials, the Boots chart. **No** waterproof rating row, not an empty one. |
+| **Trail Map: Drakensberg North**: none | Nothing, until the warehouse weights (Part 4) give it 60 g | **No "Specs" heading, no box, no stat band**, and no weight line on its card. The page looks like any product page with a description. After Part 4 it shows one row: Weight 60 g. |
+
+The first six products given values: Trek Pack 45 L, Camp Slide, Ridgeline Rain Jacket, Summit Down Jacket (both with
+the Jackets chart, for the second twist), Amatola Hiking Boot, Basecamp Dome Tent. Their values were entered in the
+admin, on each product's metafields page: [trek-pack-45-l](docs/evidence/13.3/admin-product-trek-pack-45-l.png), [camp-slide](docs/evidence/13.3/admin-product-camp-slide.png), [ridgeline-rain-jacket](docs/evidence/13.3/admin-product-ridgeline-rain-jacket.png), [summit-down-jacket](docs/evidence/13.3/admin-product-summit-down-jacket.png), [amatola-hiking-boot](docs/evidence/13.3/admin-product-amatola-hiking-boot.png), [basecamp-dome-tent](docs/evidence/13.3/admin-product-basecamp-dome-tent.png).
+
+Seen: [Trek Pack 45 L](docs/evidence/13.3/02-trek-pack-every-spec.png), [Camp Slide](docs/evidence/13.3/03-camp-slide-some.png),
+the Trail Map with [none](docs/evidence/13.3/04-trail-map-none-full-page.png) and then
+[its 60 g](docs/evidence/13.3/09-trail-map-after-weights.png).
+
+### 4. Which specs in Liquid, which through dynamic sources
+
+| Where | How | Why |
+| --- | --- | --- |
+| The specs list and the size chart (product page) | **Liquid**, in a snippet | The rules are code: a row only when there is a value, no box when there are none, the weight in g or kg, the table built from the rows. A merchant moving these pieces could leave an empty row, so the layout is mine. |
+| The weight on the card | **Liquid** | The card is a snippet rendered in loops. Snippets have no settings, so there is nothing to connect. |
+| The weight stat (product template) | **Dynamic source**: the 13.2 stat block's `value` setting connected to `product.metafields.custom.weight.value` | It's a highlight the merchant should be able to move, relabel or remove in the theme editor without me. The value is never typed: each product page shows its own product's weight. |
+
+Skeleton's product section takes no blocks, so the stat sits in a 13.2 **Trail-ready** section added to
+`templates/product.json`, inside a group. Its heading is left empty, so a product with no weight shows no band at all:
+an empty stat outputs nothing, an empty group outputs nothing, and the section hides when it has no heading and no
+blocks (13.2's empty rules).
+
+**Which setting types can connect to a weight:** a **text** setting (`text`). The theme editor offers a weight
+metafield only to settings that can show it as text. A whole number or single line text can connect to a text setting
+too, and multi-line text needs a rich text setting. The stat's `value` is a text setting, so it connects. The editor
+shows the weight as Shopify formats it, and the stat's own rule then makes the unit small.
+
+### 5. What each operation costs, and why requested and actual differ
+
+Every operation spends points from one bucket. This store is on Plus, and its responses report a bucket of 20 000 that
+refills at 1 000 a second; a standard plan refills at 100. `extensions.cost` gives two numbers. **Requested** is worked
+out before the operation runs, from the most it could return. **Actual** is what it really returned, and the difference
+goes back to the bucket.
+
+| Operation | Requested | Actual | Why |
+| --- | --- | --- | --- |
+| `ProductsWithoutWeight`, page 1 | 12 | 12 | A full page: all 20 products came back. |
+| `ProductsWithoutWeight`, page 2 | 12 | 7 | 20 were asked for, 10 were left. |
+| `SetProductMetafields`, one product | 15 | 15 | A mutation returns one entry per input, so there is nothing to refund. |
+| `SetProductMetafields`, 3 ratings | 23 | 23 | The same. Here each extra product added 4. |
+| `SetProductMetafields`, 15 weights | 71 | 71 | The same, even when refused. Fifteen single calls would cost 225. |
+| `CreateSizeChart` | 12 | 12 | 10 when refused: no entry came back. |
+| `SizeChart` | 17 | 7 | It allows for 25 products pointing to the chart; 4 do. |
+| `ProductMetafields` | 9 | 4 | It allows for 25 metafields; the product has 4. |
+| `DeleteMetafields` | 10 | 10 | The mutation's starting cost. |
+| `CreateSizeChartDefinition` | 15 | 15 | 10 when refused. |
+| `CreateProductDefinition` | 13 | 13 | 10 when refused. |
+
+### 6. Thirty weights in calls of at most 25
+
+`metafieldsSet` takes 25 metafields at most, and each call saves all of them or none. Thirty weights are **two calls of
+15**, split the way the warehouse table is: the left column (jackets, tents, footwear) in
+[weights-1.json](graphql/variables/weights-1.json), the right column (packs and accessories) in
+[weights-2.json](graphql/variables/weights-2.json). Neither is close to 25. A half-sized second call would make it
+harder to see which products a refusal covered.
+
+**When one value is wrong:** that whole call is refused. Its `userErrors` name the bad element by its place in
+the list (`field`: `["metafields", "14", "value"]`, counted from 0; `elementIndex` came back `null`) and why, and **none** of its 15 values are saved, not even
+the 14 correct ones. The other call is separate and isn't affected: if it succeeded, its 15 values stay. So I fix the one
+value in that call's file and run **the same call** again. Nothing is half-done, and no product needs checking one at a
+time. Here the wrong value is the Trail Map's −60 g (it weighs 60 g). The message was "Value must be a
+non-negative number.", not the definition's "Value has a minimum of 1 g.", so Shopify's own rule for weights seems to have
+answered first. The minimum is what refuses 0 g and 0.5 g (question 1).
+
+### 7. How I know a write landed
+
+A refused write still answers **HTTP 200**. So the status code proves nothing, and in each response I check:
+
+1. there is **no top-level `errors`** (with `errors`, the operation didn't run at all);
+2. `userErrors` is **an empty list**;
+3. the returned `metafields` has **one entry per input**, each with `namespace: "custom"`, the right `key` and the value
+   I sent (for `metaobjectCreate`: an `id`, the handle and status ACTIVE).
+
+Then I **read it back** with a separate query: `ProductMetafields` with `namespace: "custom"` for a product,
+`SizeChart` for the entry and which products point to it, and `ProductsWithoutWeight` across every page for the
+weights. Last, the product page. Every write names `namespace: "custom"`. A write without one goes into the calling
+app's own namespace, answers without an error, and the page never shows it (seen on purpose:
+[Checks I've seen fail](#assignment-133)).
+
+### 8. What Theme Check and GraphiQL can't tell me, and how I check it instead
+
+| Not checked | How I check it |
+| --- | --- |
+| That a **metafield exists** on the store, or has the type the Liquid expects (`custom.weight` could be a number, or missing): Theme Check reads only the theme | The product pages in the preview, for the three products in question 3. **Seen for real:** Theme Check passed `templates/product.json` with the stat connected to `custom.weight` before the definition existed. **Shopify refused to upload it**: "Dynamic source 'product.metafields.custom.weight.value' does not exist." The template change was committed after the definitions existed. |
+| **Empty states**: a product with no specs, or some | The Trail Map's page (no box), the Camp Slide's (no rating row), and the snippet without its checks, seen on purpose. |
+| That the weight **reads naturally** | Looking at "420 g", "1.6 kg" and "9.5 kg" on real pages. |
+| That a **draft** size chart disappears from the page | Making a throwaway entry a draft and loading a product that points to it. |
+| GraphiQL checks the query **against the schema** as I type (field names, argument types), not **the store's rules**: a rating outside the choices, −60 g, more than 25 metafields | Only the run tells: the `userErrors` in the response, with HTTP 200 (checks seen fail). |
+| GraphiQL can't tell that a write **with no namespace** lands somewhere I'm not looking | Reading every namespace with `ProductMetafields` (no `namespace` variable). |
+| That a **write landed**, or that **all** products were read | Reading back after every write, and following `endCursor` until `hasNextPage` is false (question 7). |
+| That **no real id** is committed | `tools/gql.py` keeps ids in `graphql/local/` (git-ignored); before each commit, `git grep -E "gid://shopify/[A-Za-z]+/[0-9]"` finds nothing. |
+
+## Two APIs
+
+The **Admin API** is the store owner's API: it reads and writes everything the admin can, including products in draft,
+inventory, orders, customers and every metafield, and it is how this assignment writes metafields and metaobjects. It
+takes an **Admin API access token** (`X-Shopify-Access-Token`), from an installed app (here the GraphiQL app, with the
+products and metaobjects scopes). That token can change the store, so it may only run on a **server or a trusted tool**,
+never in a browser or a mobile app. The **Storefront API** sees what a shopper may see: published products, prices,
+availability, collections, a cart and checkout, and only the metafields and metaobjects with Storefronts access. It
+can't see inventory counts, costs, orders of other customers, or anything unpublished, and it can't change the
+catalogue. It takes a **Storefront access token** (`X-Shopify-Storefront-Access-Token`), which is public by design and
+may run **in the browser** (a private Storefront token is for servers). [mock.shop](https://mock.shop) is a demo
+Storefront API that needs no token: [graphql/storefront-mockshop.graphql](graphql/storefront-mockshop.graphql) asks
+it for three products. It answered with titles, prices in CAD and availability, and `null` for `custom.weight`,
+because mock.shop's products expose no such metafield
+([response](docs/evidence/13.3/storefront-mockshop.json); the evidence keeps `data` and `extensions.cost`, and drops
+mock.shop's own advertising extension).
+
+## The twists (Assignment 13.3)
+
+**Twenty-five at a time.** Before: 24 of the 30 products had no weight ([page 1](docs/evidence/13.3/no-weight-before-page-1.json),
+[page 2](docs/evidence/13.3/no-weight-before-page-2.json)). Two calls of 15, in GraphiQL. The first [saved](docs/evidence/13.3/weights-1-saved.json). The second was
+[refused as a whole](docs/evidence/13.3/weights-2-refused.json) because of the Trail Map's −60 g
+([in GraphiQL](docs/evidence/13.3/weights-2-refused-graphiql.png)), and left 14 of its products with no weight (the fifteenth,
+the Trek Pack, already had one): [page 1](docs/evidence/13.3/no-weight-after-refusal-page-1.json),
+[page 2](docs/evidence/13.3/no-weight-after-refusal-page-2.json). With 60 g it [saved](docs/evidence/13.3/weights-2-saved.json), and no
+product of the 30 has a null weight: [page 1](docs/evidence/13.3/no-weight-final-page-1.json), [page 2](docs/evidence/13.3/no-weight-final-page-2.json).
+
+**Change it once.** [One call](docs/evidence/13.3/trek-pack-weight-change.json) took the Trek Pack from 1.6 kg to 1.5 kg. Every theme file had the same
+checksum before and after, and no editor was opened. It was put back to the warehouse's 1.6 kg afterwards.
+
+| | Specs | Stat | Card |
+| --- | --- | --- | --- |
+| Before | ![1.6 kg](docs/evidence/13.3/05-weight-before-1-specs.png) | ![1.6 kg](docs/evidence/13.3/05-weight-before-2-stat.png) | ![1.6 kg](docs/evidence/13.3/05-weight-before-3-card.png) |
+| After | ![1.5 kg](docs/evidence/13.3/06-weight-after-1-specs.png) | ![1.5 kg](docs/evidence/13.3/06-weight-after-2-stat.png) | ![1.5 kg](docs/evidence/13.3/06-weight-after-3-card.png) |
+
+[One edit in the admin](docs/evidence/13.3/admin-jackets-edit.png) to the Jackets chart, size S's sleeve from 84 to 85 cm:
+
+| | Ridgeline Rain Jacket | Summit Down Jacket |
+| --- | --- | --- |
+| Before | ![84 cm](docs/evidence/13.3/07-jackets-before-ridgeline-rain-jacket.png) | ![84 cm](docs/evidence/13.3/07-jackets-before-summit-down-jacket.png) |
+| After | ![85 cm](docs/evidence/13.3/08-jackets-after-ridgeline-rain-jacket.png) | ![85 cm](docs/evidence/13.3/08-jackets-after-summit-down-jacket.png) |
+
+## Running the Admin API operations (Assignment 13.3)
+
+The operations in [queries.graphql](graphql/queries.graphql) run in the **Shopify GraphiQL App**, Admin API 2026-10, with read and write
+for products and metaobjects. [definitions.graphql](graphql/definitions.graphql) is run once, first. It also needs the metaobject definitions scopes,
+so it was run with Shopify CLI (`shopify store auth`, then `shopify store execute`). The size limits in question 1 and the
+draft and delete test in question 2 were run that way too. Real ids never enter the repo:
+
+```bash
+python tools/gql.py ids graphql/local/products-1.json graphql/local/products-2.json   # saved responses
+python tools/gql.py fill                                  # graphql/local/variables/*.json, with the real ids
+python tools/gql.py redact graphql/local/x.json docs/evidence/13.3/x.json             # before committing one
+```
+
+`graphql/` is in `.shopifyignore`: it isn't theme code and is never uploaded to a theme.
+
 ## The home page in the editor (Part 4)
 
 - `assignment-13-2` is connected to a second theme, **trailhead-gear-theme/assignment-13-2** (#190906040553),
@@ -511,6 +742,18 @@ Full output in [docs/checks/13.2](docs/checks/13.2).
 | `blocks/stat.liquid` renamed to `stat-item.liquid` after the home page uses it (the page was saved in the editor by the developer, not a partner) | `shopify theme check`: **JSONMissingBlock** (3 errors), "Theme block 'blocks/stat.liquid' does not exist", one for each stat in `templates/index.json`; plus **ValidBlockTarget** (6 errors) for the stats in my own presets |
 | A stat setting id renamed, `value` to `stat_value` (Part 6's wrong way), on a throwaway branch, with the template untouched | Renamed in the block only: Theme Check flagged **my presets** (**ValidSettingsKey**, 6 errors in `group.liquid` and `trail-ready.liquid`) and nothing in `templates/index.json`. Renamed in the presets too: **no offenses**. What caught it was **the page**, where all three saved stats show the default "1.6 kg" ([screenshot](docs/checks/13.2/4-renamed-setting-id-stats.png)), and **`tools/check_home.py`**, which failed on "20 000 mm" and "2 years" ([output](docs/checks/13.2/4-renamed-setting-id-check-home.txt)). Undone, and the throwaway branch deleted. Added to Editor decisions, question 8. |
 
+### Assignment 13.3
+
+Each rule is broken on purpose, one at a time, and undone before the next. Output goes in
+[docs/checks/13.3](docs/checks/13.3).
+
+| Broken on purpose | What reported it |
+| --- | --- |
+| A waterproof rating that isn't one of the choices (`Waterproof 15 000 mm`), in `metafieldsSet` | `userErrors`, **INVALID_VALUE**: "Value does not exist in provided choices", followed by the four choices ([response](docs/checks/13.3/1-rating-not-a-choice.json)). The HTTP status was **200** ([GraphiQL](docs/checks/13.3/1-rating-not-a-choice-graphiql.png)). Nothing was saved. |
+| A misspelt field (`productKind`) in a query | Top-level `errors`, **undefinedField**, and no data: "Field 'productKind' doesn't exist on type 'Product'" ([response](docs/checks/13.3/2-misspelt-field.json)). As it was typed, GraphiQL underlined it: "Did you mean "productType"?" ([GraphiQL](docs/checks/13.3/2-misspelt-field-graphiql.png)). |
+| A weight written with no `namespace` (so it needs `type`) | **Nothing**: [no error](docs/checks/13.3/3a-write-with-no-namespace.json), and the page still said 1.6 kg, not the 1.2 kg written. `ProductMetafields` with no namespace [found it](docs/checks/13.3/3b-found-in-another-namespace.json) in the GraphiQL app's own `app--` namespace. [Deleted](docs/checks/13.3/3c-deleted.json), and [gone](docs/checks/13.3/3d-after.json). Without `type` it was refused: "Type can't be blank". |
+| The specs snippet without its empty checks (every check replaced by `if true`), on the Trail Map, which has no specs | **Nothing reports the empty box.** Theme Check found one warning, **UnusedAssign** for `has_specs`, which is only a side effect of the edit, and says nothing about what the shopper sees ([output](docs/checks/13.3/4-specs-without-empty-checks-theme-check.txt)). The page renders without an error. The shopper sees a "Specs" heading, the labels Weight, Waterproof rating and Materials with nothing beside them, and a "Size chart" heading over an empty table ([screenshot](docs/checks/13.3/4-specs-without-empty-checks.png), [HTML](docs/checks/13.3/4-specs-without-empty-checks.html)). Undone: with the checks back, the page has no specs section at all ([screenshot](docs/evidence/13.3/01-trail-map-no-specs.png)). |
+
 ## After merging: the connected theme
 
 PR #1 was merged into `main` with a merge commit (`8029014`, parents `8310ade` and `d7b5621`). Shopify synced `main` to
@@ -544,6 +787,10 @@ card 1 on `/collections/all` and in Footwear, the second is in Camping). Then re
 | **Three photos of my own** for the image blocks, with alt text | **One of three verified.** Three photos were uploaded to the store's files. **One** is on the page, in the light section's image block. It first rendered with `alt=""`. After alt text was added to the file in Shopify, it renders `alt="Green cricket field surrounded by trees under a blue sky."`, with `width`, `height` and `sizes`, and all seven `srcset` sizes load ([check](docs/evidence/13.2/homepage-photo-check.txt)). **The other two are not verified.** They aren't used on any page (the home page and all three pages of `/collections/all` have no other `<img>`), and the store's Files list needs an admin sign-in, so their alt text and rendering weren't checked. |
 | The photo fits the brief's "a photo" beside text about an outdoor-gear shop | The photo on the page is of a cricket field. It fills the block, but it doesn't show trails or gear. |
 | Each block empty **in the editor**, as a screenshot | **Missing.** Checked by hand for the image block only. Taking them needs the theme editor, which needs an admin sign-in; a way to take them without touching the home page is under [Empty blocks](#empty-blocks). |
+
+### Assignment 13.3
+
+Nothing is open.
 
 ## After merging 13.2: the connected main theme
 

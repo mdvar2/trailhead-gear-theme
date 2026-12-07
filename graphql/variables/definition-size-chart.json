@@ -1,0 +1,42 @@
+{
+  "definition": {
+    "name": "Size chart",
+    "type": "size_chart",
+    "displayNameKey": "title",
+    "access": {
+      "storefront": "PUBLIC_READ"
+    },
+    "capabilities": {
+      "publishable": {
+        "enabled": true
+      }
+    },
+    "fieldDefinitions": [
+      {
+        "name": "Title",
+        "key": "title",
+        "type": "single_line_text_field",
+        "required": true
+      },
+      {
+        "name": "Column headings",
+        "key": "columns",
+        "type": "list.single_line_text_field",
+        "required": true
+      },
+      {
+        "name": "Rows",
+        "key": "rows",
+        "type": "list.single_line_text_field",
+        "required": true,
+        "description": "One line per row, cells separated by |"
+      },
+      {
+        "name": "Note",
+        "key": "note",
+        "type": "multi_line_text_field",
+        "required": false
+      }
+    ]
+  }
+}

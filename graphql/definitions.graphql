@@ -1,0 +1,76 @@
+# Trailhead Gear: the custom data definitions, Admin API 2026-10. Run once, in
+# this order, before anything in queries.graphql.
+
+
+# CreateSizeChartDefinition
+# What: the Size chart metaobject definition, with Storefronts access and
+#   active/draft status.
+# Variables: variables/definition-size-chart.json
+# Cost: requested 15, actual 15
+# Error seen: run a second time: userErrors TAKEN, "Type has already
+#   been taken" (actual 10).
+mutation CreateSizeChartDefinition($definition: MetaobjectDefinitionCreateInput!) {
+  metaobjectDefinitionCreate(definition: $definition) {
+    metaobjectDefinition {
+      id
+      name
+      type
+      access {
+        storefront
+      }
+      capabilities {
+        publishable {
+          enabled
+        }
+      }
+      fieldDefinitions {
+        key
+        required
+        type {
+          name
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}
+
+
+# CreateProductDefinition
+# What: one product metafield definition, with its validations and Storefronts
+#   access. Run four times.
+# Variables: variables/definition-weight.json, definition-waterproof-rating.json,
+#   definition-materials.json, definition-product-size-chart.json (this one
+#   after CreateSizeChartDefinition: it is limited to that type)
+# Cost: requested 13, actual 13
+# Error seen: size_chart limited by metaobject_definition_type:
+#   userErrors INVALID_OPTION, "Validations require that you select a
+#   metaobject." It takes metaobject_definition_id.
+mutation CreateProductDefinition($definition: MetafieldDefinitionInput!) {
+  metafieldDefinitionCreate(definition: $definition) {
+    createdDefinition {
+      name
+      namespace
+      key
+      type {
+        name
+      }
+      validations {
+        name
+        value
+      }
+      access {
+        storefront
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

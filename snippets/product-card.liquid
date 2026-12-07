@@ -1,6 +1,8 @@
 {% doc %}
   Renders a product card for a grid: the image (or a placeholder), the
-  category, the title, the price and the badges.
+  category, the title, the price, the product's weight (custom.weight, when
+  it has one, so a shopper comparing packs sees it in the grid) and the
+  badges.
 
   Everything on the card comes from one variant,
   product.selected_or_first_available_variant: on a collection page that is
@@ -92,6 +94,13 @@
     </h{{ level }}>
 
     {% render 'price', variant: variant %}
+    {%- capture card_weight -%}{% render 'weight', weight: product.metafields.custom.weight.value %}{%- endcapture -%}
+    {%- if card_weight != blank -%}
+      <p class="product-card__weight">
+        <span class="visually-hidden">{{ 'products.specs.weight' | t }}</span>
+        {{ card_weight }}
+      </p>
+    {%- endif -%}
     {% render 'stock-badges', variant: variant %}
   </div>
 </article>
@@ -147,6 +156,11 @@
     line-height: 1.35;
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+
+  .product-card__weight {
+    font-size: 0.875rem;
+    opacity: 0.85;
   }
 
   .product-card__link {

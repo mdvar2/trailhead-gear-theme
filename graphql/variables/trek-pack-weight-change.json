@@ -1,0 +1,10 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/<trek-pack-45-l>",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.5, \"unit\": \"kilograms\"}"
+    }
+  ]
+}

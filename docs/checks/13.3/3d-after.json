@@ -1,0 +1,50 @@
+{
+  "data": {
+    "product": {
+      "handle": "trek-pack-45-l",
+      "metafields": {
+        "nodes": [
+          {
+            "namespace": "custom",
+            "key": "materials",
+            "type": "list.single_line_text_field",
+            "value": "[\"210D ripstop nylon\",\"Aluminium frame\",\"Recycled mesh back panel\"]",
+            "updatedAt": "2026-12-07T20:56:01Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "waterproof_rating",
+            "type": "single_line_text_field",
+            "value": "Water-resistant",
+            "updatedAt": "2026-12-07T20:56:01Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "weight",
+            "type": "weight",
+            "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}",
+            "updatedAt": "2026-12-07T20:56:01Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "type": "metaobject_reference",
+            "value": "gid://shopify/Metaobject/<size-chart-packs>",
+            "updatedAt": "2026-12-07T20:56:49Z"
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 9,
+      "actualQueryCost": 4,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19996,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

@@ -11,3 +11,6 @@
 #
 # Ignore templates and sections with a regular expression:
 #   /(templates|sections)/.*\.json/
+
+# Admin API operations and their variables: not theme code (Assignment 13.3).
+graphql/

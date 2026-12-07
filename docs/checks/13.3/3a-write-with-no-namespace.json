@@ -1,0 +1,29 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "namespace": "<calling-app-namespace>",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":1.2,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "trek-pack-45-l"
+          }
+        }
+      ],
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 15,
+      "actualQueryCost": 15,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19985,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

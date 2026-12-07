@@ -1,0 +1,28 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/<amatola-hiking-boot>",
+      "namespace": "custom",
+      "key": "size_chart",
+      "value": "gid://shopify/Metaobject/<size-chart-boots>"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<trail-runner>",
+      "namespace": "custom",
+      "key": "size_chart",
+      "value": "gid://shopify/Metaobject/<size-chart-boots>"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<otter-approach-shoe>",
+      "namespace": "custom",
+      "key": "size_chart",
+      "value": "gid://shopify/Metaobject/<size-chart-boots>"
+    },
+    {
+      "ownerId": "gid://shopify/Product/<camp-slide>",
+      "namespace": "custom",
+      "key": "size_chart",
+      "value": "gid://shopify/Metaobject/<size-chart-boots>"
+    }
+  ]
+}

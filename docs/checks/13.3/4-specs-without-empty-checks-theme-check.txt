@@ -1,0 +1,23 @@
+$ shopify theme check   (snippets/product-specs.liquid with every empty check replaced by `if true`)
+<claude-code-hint v="1" type="plugin" value="shopify-ai-toolkit@claude-plugins-official" />
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  snippets\product-specs.liquid            │
+│                                                                              │
+│                                                                              │
+│  [warning]: UnusedAssign                                                     │
+│  The variable 'has_specs' is assigned but not used                           │
+│                                                                              │
+│  46  assign has_specs = true                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  66 files inspected with 1 total offenses found across 1 files.              │
+│  1 warnings.                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
