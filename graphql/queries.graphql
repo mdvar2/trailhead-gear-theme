@@ -1,8 +1,7 @@
 # Trailhead Gear: Admin API operations, version 2026-10.
 #
 # Run one at a time, in the Shopify GraphiQL App or with
-# `shopify store execute` (README, Running the Admin API operations). The
-# costs and errors below are from `shopify store execute`. Every value comes from a variables file in
+# `shopify store execute` (README, Running the Admin API operations). Every value comes from a variables file in
 # graphql/variables/. Those committed files hold placeholders such as
 # <trek-pack-45-l>, never real ids: tools/gql.py fills them into
 # graphql/local/ (git-ignored), and that filled copy is what gets pasted
@@ -49,7 +48,6 @@ query ProductsWithoutWeight($first: Int!, $after: String) {
 
 # SetProductMetafields
 # What: sets up to 25 metafields in one call, all or nothing. Used for:
-#   - the first six products' specs: variables/first-six-products.json
 #   - the waterproof rating on three products: variables/waterproof-ratings.json
 #   - the Boots size chart linked to four products: variables/link-boots-chart.json
 #   - the warehouse weights, two calls of 15: variables/weights-1.json and
@@ -201,32 +199,6 @@ mutation DeleteMetafields($metafields: [MetafieldIdentifierInput!]!) {
     userErrors {
       field
       message
-    }
-  }
-}
-
-
-# UpdateSizeChart
-# What: changes fields of one Size chart entry. Every product that points to
-#   the entry shows the change; no product is written to.
-# Variables: variables/jackets-edit.json
-# Cost: requested 11, actual 11 (10 when refused)
-# Error seen: a misspelt field key: userErrors UNDEFINED_OBJECT_FIELD,
-#   "Field definition "row" does not exist".
-mutation UpdateSizeChart($id: ID!, $metaobject: MetaobjectUpdateInput!) {
-  metaobjectUpdate(id: $id, metaobject: $metaobject) {
-    metaobject {
-      handle
-      fields {
-        key
-        value
-      }
-    }
-    userErrors {
-      field
-      message
-      code
-      elementIndex
     }
   }
 }

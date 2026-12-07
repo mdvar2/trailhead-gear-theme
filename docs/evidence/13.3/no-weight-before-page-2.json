@@ -1,0 +1,87 @@
+{
+  "data": {
+    "products": {
+      "nodes": [
+        {
+          "id": "gid://shopify/Product/<storm-tarp>",
+          "handle": "storm-tarp",
+          "title": "Storm Tarp",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<summit-down-jacket>",
+          "handle": "summit-down-jacket",
+          "title": "Summit Down Jacket",
+          "weight": {
+            "value": "{\"value\":380.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<titanium-spork>",
+          "handle": "titanium-spork",
+          "title": "Titanium Spork",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<trail-headlamp>",
+          "handle": "trail-headlamp",
+          "title": "Trail Headlamp",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<trail-map-drakensberg-north>",
+          "handle": "trail-map-drakensberg-north",
+          "title": "Trail Map: Drakensberg North",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<trail-runner>",
+          "handle": "trail-runner",
+          "title": "Trail Runner",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<trek-pack-45-l>",
+          "handle": "trek-pack-45-l",
+          "title": "Trek Pack 45 L",
+          "weight": {
+            "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<trekking-poles>",
+          "handle": "trekking-poles",
+          "title": "Trekking Poles",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<ultralight-trail-tent>",
+          "handle": "ultralight-trail-tent",
+          "title": "Ultralight Trail Tent",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<water-filter>",
+          "handle": "water-filter",
+          "title": "Water Filter",
+          "weight": null
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "<cursor>"
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 12,
+      "actualQueryCost": 7,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19993,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

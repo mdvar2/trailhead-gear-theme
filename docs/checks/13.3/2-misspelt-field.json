@@ -4,12 +4,12 @@
       "message": "Field 'productKind' doesn't exist on type 'Product'",
       "locations": [
         {
-          "line": 1,
-          "column": 40
+          "line": 5,
+          "column": 7
         }
       ],
       "path": [
-        "query A",
+        "query MisspeltField",
         "products",
         "nodes",
         "productKind"

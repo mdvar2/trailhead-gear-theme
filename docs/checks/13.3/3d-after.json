@@ -6,31 +6,31 @@
         "nodes": [
           {
             "namespace": "custom",
-            "key": "weight",
-            "type": "weight",
-            "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}",
-            "updatedAt": "2026-12-07T20:13:17Z"
+            "key": "materials",
+            "type": "list.single_line_text_field",
+            "value": "[\"210D ripstop nylon\",\"Aluminium frame\",\"Recycled mesh back panel\"]",
+            "updatedAt": "2026-12-07T20:56:01Z"
           },
           {
             "namespace": "custom",
             "key": "waterproof_rating",
             "type": "single_line_text_field",
             "value": "Water-resistant",
-            "updatedAt": "2026-12-07T20:13:17Z"
+            "updatedAt": "2026-12-07T20:56:01Z"
           },
           {
             "namespace": "custom",
-            "key": "materials",
-            "type": "list.single_line_text_field",
-            "value": "[\"210D ripstop nylon\",\"Aluminium frame\",\"Recycled mesh back panel\"]",
-            "updatedAt": "2026-12-07T20:13:17Z"
+            "key": "weight",
+            "type": "weight",
+            "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}",
+            "updatedAt": "2026-12-07T20:56:01Z"
           },
           {
             "namespace": "custom",
             "key": "size_chart",
             "type": "metaobject_reference",
             "value": "gid://shopify/Metaobject/<size-chart-packs>",
-            "updatedAt": "2026-12-07T20:13:17Z"
+            "updatedAt": "2026-12-07T20:56:49Z"
           }
         ]
       }

@@ -468,8 +468,8 @@ only when its spec has a value, and the whole section only when at least one spe
 | **Trail Map: Drakensberg North**: none | Nothing, until the warehouse weights (Part 4) give it 60 g | **No "Specs" heading, no box, no stat band**, and no weight line on its card. The page looks like any product page with a description. After Part 4 it shows one row: Weight 60 g. |
 
 The first six products given values: Trek Pack 45 L, Camp Slide, Ridgeline Rain Jacket, Summit Down Jacket (both with
-the Jackets chart, for the second twist), Amatola Hiking Boot, Basecamp Dome Tent. They were set with one `metafieldsSet` call
-([first-six-products.json](graphql/variables/first-six-products.json)), not typed in the admin.
+the Jackets chart, for the second twist), Amatola Hiking Boot, Basecamp Dome Tent. Their values were entered in the
+admin, on each product's metafields page: [trek-pack-45-l](docs/evidence/13.3/admin-product-trek-pack-45-l.png), [camp-slide](docs/evidence/13.3/admin-product-camp-slide.png), [ridgeline-rain-jacket](docs/evidence/13.3/admin-product-ridgeline-rain-jacket.png), [summit-down-jacket](docs/evidence/13.3/admin-product-summit-down-jacket.png), [amatola-hiking-boot](docs/evidence/13.3/admin-product-amatola-hiking-boot.png), [basecamp-dome-tent](docs/evidence/13.3/admin-product-basecamp-dome-tent.png).
 
 Seen: [Trek Pack 45 L](docs/evidence/13.3/02-trek-pack-every-spec.png), [Camp Slide](docs/evidence/13.3/03-camp-slide-some.png),
 the Trail Map with [none](docs/evidence/13.3/04-trail-map-none-full-page.png) and then
@@ -508,7 +508,6 @@ goes back to the bucket.
 | `SetProductMetafields`, 3 ratings | 23 | 23 | The same. Here each extra product added 4. |
 | `SetProductMetafields`, 15 weights | 71 | 71 | The same, even when refused. Fifteen single calls would cost 225. |
 | `CreateSizeChart` | 12 | 12 | 10 when refused: no entry came back. |
-| `UpdateSizeChart` | 11 | 11 | 10 when refused. |
 | `SizeChart` | 17 | 7 | It allows for 25 products pointing to the chart; 4 do. |
 | `ProductMetafields` | 9 | 4 | It allows for 25 metafields; the product has 4. |
 | `DeleteMetafields` | 10 | 10 | The mutation's starting cost. |
@@ -563,8 +562,8 @@ app's own namespace, answers without an error, and the page never shows it (seen
 
 The **Admin API** is the store owner's API: it reads and writes everything the admin can, including products in draft,
 inventory, orders, customers and every metafield, and it is how this assignment writes metafields and metaobjects. It
-takes an **Admin API access token** (`X-Shopify-Access-Token`), from an installed app (here Shopify's CLI app, with the
-products, metaobjects and metaobject definitions scopes). That token can change the store, so it may only run on a **server or a trusted tool**,
+takes an **Admin API access token** (`X-Shopify-Access-Token`), from an installed app (here the GraphiQL app, with the
+products and metaobjects scopes). That token can change the store, so it may only run on a **server or a trusted tool**,
 never in a browser or a mobile app. The **Storefront API** sees what a shopper may see: published products, prices,
 availability, collections, a cart and checkout, and only the metafields and metaobjects with Storefronts access. It
 can't see inventory counts, costs, orders of other customers, or anything unpublished, and it can't change the
@@ -578,8 +577,10 @@ mock.shop's own advertising extension).
 
 ## The twists (Assignment 13.3)
 
-**Twenty-five at a time.** Two calls of 15. The first [saved](docs/evidence/13.3/weights-1-saved.json). The second was
-[refused as a whole](docs/evidence/13.3/weights-2-refused.json) because of the Trail Map's −60 g, and left 14 of its products with no weight (the fifteenth,
+**Twenty-five at a time.** Before: 24 of the 30 products had no weight ([page 1](docs/evidence/13.3/no-weight-before-page-1.json),
+[page 2](docs/evidence/13.3/no-weight-before-page-2.json)). Two calls of 15, in GraphiQL. The first [saved](docs/evidence/13.3/weights-1-saved.json). The second was
+[refused as a whole](docs/evidence/13.3/weights-2-refused.json) because of the Trail Map's −60 g
+([in GraphiQL](docs/evidence/13.3/weights-2-refused-graphiql.png)), and left 14 of its products with no weight (the fifteenth,
 the Trek Pack, already had one): [page 1](docs/evidence/13.3/no-weight-after-refusal-page-1.json),
 [page 2](docs/evidence/13.3/no-weight-after-refusal-page-2.json). With 60 g it [saved](docs/evidence/13.3/weights-2-saved.json), and no
 product of the 30 has a null weight: [page 1](docs/evidence/13.3/no-weight-final-page-1.json), [page 2](docs/evidence/13.3/no-weight-final-page-2.json).
@@ -592,27 +593,19 @@ checksum before and after, and no editor was opened. It was put back to the ware
 | Before | ![1.6 kg](docs/evidence/13.3/05-weight-before-1-specs.png) | ![1.6 kg](docs/evidence/13.3/05-weight-before-2-stat.png) | ![1.6 kg](docs/evidence/13.3/05-weight-before-3-card.png) |
 | After | ![1.5 kg](docs/evidence/13.3/06-weight-after-1-specs.png) | ![1.5 kg](docs/evidence/13.3/06-weight-after-2-stat.png) | ![1.5 kg](docs/evidence/13.3/06-weight-after-3-card.png) |
 
-[One edit](docs/evidence/13.3/jackets-edit.json) to the Jackets chart (size L's sleeve, 88 to 89 cm), made with `metaobjectUpdate`:
+[One edit in the admin](docs/evidence/13.3/admin-jackets-edit.png) to the Jackets chart, size S's sleeve from 84 to 85 cm:
 
 | | Ridgeline Rain Jacket | Summit Down Jacket |
 | --- | --- | --- |
-| Before | ![88](docs/evidence/13.3/07-jackets-before-ridgeline-rain-jacket.png) | ![88](docs/evidence/13.3/07-jackets-before-summit-down-jacket.png) |
-| After | ![89](docs/evidence/13.3/08-jackets-after-ridgeline-rain-jacket.png) | ![89](docs/evidence/13.3/08-jackets-after-summit-down-jacket.png) |
+| Before | ![84 cm](docs/evidence/13.3/07-jackets-before-ridgeline-rain-jacket.png) | ![84 cm](docs/evidence/13.3/07-jackets-before-summit-down-jacket.png) |
+| After | ![85 cm](docs/evidence/13.3/08-jackets-after-ridgeline-rain-jacket.png) | ![85 cm](docs/evidence/13.3/08-jackets-after-summit-down-jacket.png) |
 
 ## Running the Admin API operations (Assignment 13.3)
 
-The operations run in the Shopify GraphiQL App. They were run here with Shopify CLI, against the same Admin API
-(2026-10), after the store owner approved its access in the browser:
-
-```bash
-shopify store auth --store <your-store>.myshopify.com \
-  --scopes read_products,write_products,read_metaobjects,write_metaobjects,read_metaobject_definitions,write_metaobject_definitions
-# One operation per file, with its filled variables. Mutations also need --allow-mutations.
-shopify store execute --store <your-store>.myshopify.com --version 2026-10 --json \
-  --query-file graphql/local/op.graphql --variable-file graphql/local/variables/weights-1.json
-```
-
-[definitions.graphql](graphql/definitions.graphql) comes first, then [queries.graphql](graphql/queries.graphql). Real ids never enter the repo:
+The operations in [queries.graphql](graphql/queries.graphql) run in the **Shopify GraphiQL App**, Admin API 2026-10, with read and write
+for products and metaobjects. [definitions.graphql](graphql/definitions.graphql) is run once, first. It also needs the metaobject definitions scopes,
+so it was run with Shopify CLI (`shopify store auth`, then `shopify store execute`). The size limits in question 1 and the
+draft and delete test in question 2 were run that way too. Real ids never enter the repo:
 
 ```bash
 python tools/gql.py ids graphql/local/products-1.json graphql/local/products-2.json   # saved responses
@@ -756,9 +749,9 @@ Each rule is broken on purpose, one at a time, and undone before the next. Outpu
 
 | Broken on purpose | What reported it |
 | --- | --- |
-| A waterproof rating that isn't one of the choices (`Waterproof 15 000 mm`), in `metafieldsSet` | `userErrors`, **INVALID_VALUE**: "Value does not exist in provided choices", followed by the four choices ([response](docs/checks/13.3/1-rating-not-a-choice.json)). The CLI treated it as a success; it doesn't print the HTTP status. Read back: still Water-resistant. |
-| A misspelt field (`productKind`) in a query | Top-level `errors`, **undefinedField**, and no data: "Field 'productKind' doesn't exist on type 'Product'" ([response](docs/checks/13.3/2-misspelt-field.json)). The API gave no suggestion. |
-| A weight written with no `namespace` (so it needs `type`) | **Nothing**: [no error](docs/checks/13.3/3a-write-with-no-namespace.json), and the page still said 1.6 kg, not the 1.2 kg written. `ProductMetafields` with no namespace [found it](docs/checks/13.3/3b-found-in-another-namespace.json) in the calling app's own `app--` namespace. [Deleted](docs/checks/13.3/3c-deleted.json), and [gone](docs/checks/13.3/3d-after.json). Without `type` it was refused: "Type can't be blank". |
+| A waterproof rating that isn't one of the choices (`Waterproof 15 000 mm`), in `metafieldsSet` | `userErrors`, **INVALID_VALUE**: "Value does not exist in provided choices", followed by the four choices ([response](docs/checks/13.3/1-rating-not-a-choice.json)). The HTTP status was **200** ([GraphiQL](docs/checks/13.3/1-rating-not-a-choice-graphiql.png)). Nothing was saved. |
+| A misspelt field (`productKind`) in a query | Top-level `errors`, **undefinedField**, and no data: "Field 'productKind' doesn't exist on type 'Product'" ([response](docs/checks/13.3/2-misspelt-field.json)). As it was typed, GraphiQL underlined it: "Did you mean "productType"?" ([GraphiQL](docs/checks/13.3/2-misspelt-field-graphiql.png)). |
+| A weight written with no `namespace` (so it needs `type`) | **Nothing**: [no error](docs/checks/13.3/3a-write-with-no-namespace.json), and the page still said 1.6 kg, not the 1.2 kg written. `ProductMetafields` with no namespace [found it](docs/checks/13.3/3b-found-in-another-namespace.json) in the GraphiQL app's own `app--` namespace. [Deleted](docs/checks/13.3/3c-deleted.json), and [gone](docs/checks/13.3/3d-after.json). Without `type` it was refused: "Type can't be blank". |
 | The specs snippet without its empty checks (every check replaced by `if true`), on the Trail Map, which has no specs | **Nothing reports the empty box.** Theme Check found one warning, **UnusedAssign** for `has_specs`, which is only a side effect of the edit, and says nothing about what the shopper sees ([output](docs/checks/13.3/4-specs-without-empty-checks-theme-check.txt)). The page renders without an error. The shopper sees a "Specs" heading, the labels Weight, Waterproof rating and Materials with nothing beside them, and a "Size chart" heading over an empty table ([screenshot](docs/checks/13.3/4-specs-without-empty-checks.png), [HTML](docs/checks/13.3/4-specs-without-empty-checks.html)). Undone: with the checks back, the page has no specs section at all ([screenshot](docs/evidence/13.3/01-trail-map-no-specs.png)). |
 
 ## After merging: the connected theme
@@ -797,12 +790,7 @@ card 1 on `/collections/all` and in Footwear, the second is in Camping). Then re
 
 ### Assignment 13.3
 
-The definitions, entries and values are on the store, and every operation has been run. These differ from the brief:
-
-| Requirement | Status |
-| --- | --- |
-| Six products' values **by hand**, and the Jackets edit **in the admin** | **Done through the Admin API instead.** The data and the pages are the same. |
-| The operations in the **GraphiQL App** | **Run with `shopify store execute` instead.** So the no-namespace write landed in the CLI app's namespace, not GraphiQL's, and GraphiQL's spelling suggestion and the HTTP status weren't seen. |
+Nothing is open.
 
 ## After merging 13.2: the connected main theme
 
