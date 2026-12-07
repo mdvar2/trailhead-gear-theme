@@ -1,0 +1,155 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":750.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "daypack-25-l"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "trek-pack-45-l"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":2.1,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "expedition-pack-65-l"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":450.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "hydration-pack-10-l"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":300.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "dry-bag-set"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":90.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "trail-headlamp"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":400.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "camp-stove"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":20.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "titanium-spork"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":520.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "trekking-poles"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":480.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "sleeping-mat"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":1.4,\"unit\":\"KILOGRAMS\"}",
+          "owner": {
+            "handle": "sleeping-bag-5-c"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":110.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "water-filter"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":200.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "gaiters"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":350.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "first-aid-kit"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "weight",
+          "type": "weight",
+          "value": "{\"value\":60.0,\"unit\":\"GRAMS\"}",
+          "owner": {
+            "handle": "trail-map-drakensberg-north"
+          }
+        }
+      ],
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 71,
+      "actualQueryCost": 71,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19929,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

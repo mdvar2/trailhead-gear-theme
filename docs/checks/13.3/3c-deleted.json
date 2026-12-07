@@ -1,0 +1,25 @@
+{
+  "data": {
+    "metafieldsDelete": {
+      "deletedMetafields": [
+        {
+          "ownerId": "gid://shopify/Product/<trek-pack-45-l>",
+          "namespace": "<calling-app-namespace>",
+          "key": "weight"
+        }
+      ],
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 10,
+      "actualQueryCost": 10,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19990,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

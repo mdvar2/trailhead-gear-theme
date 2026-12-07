@@ -1,0 +1,226 @@
+{
+  "data": {
+    "metafieldDefinitions": {
+      "nodes": [
+        {
+          "name": "Weight",
+          "namespace": "custom",
+          "key": "weight",
+          "type": {
+            "name": "weight"
+          },
+          "validations": [
+            {
+              "name": "min",
+              "value": "{\"value\":1.0,\"unit\":\"GRAMS\"}"
+            },
+            {
+              "name": "max",
+              "value": "{\"value\":50.0,\"unit\":\"KILOGRAMS\"}"
+            }
+          ],
+          "access": {
+            "storefront": "PUBLIC_READ"
+          },
+          "metafieldsCount": 30
+        },
+        {
+          "name": "Waterproof rating",
+          "namespace": "custom",
+          "key": "waterproof_rating",
+          "type": {
+            "name": "single_line_text_field"
+          },
+          "validations": [
+            {
+              "name": "choices",
+              "value": "[\"Not waterproof\",\"Water-resistant\",\"Waterproof 10 000 mm\",\"Waterproof 20 000 mm\"]"
+            }
+          ],
+          "access": {
+            "storefront": "PUBLIC_READ"
+          },
+          "metafieldsCount": 8
+        },
+        {
+          "name": "Materials",
+          "namespace": "custom",
+          "key": "materials",
+          "type": {
+            "name": "list.single_line_text_field"
+          },
+          "validations": [
+            {
+              "name": "max",
+              "value": "60"
+            }
+          ],
+          "access": {
+            "storefront": "PUBLIC_READ"
+          },
+          "metafieldsCount": 6
+        },
+        {
+          "name": "Size chart",
+          "namespace": "custom",
+          "key": "size_chart",
+          "type": {
+            "name": "metaobject_reference"
+          },
+          "validations": [
+            {
+              "name": "metaobject_definition_id",
+              "value": "gid://shopify/MetaobjectDefinition/<size-chart-definition>"
+            }
+          ],
+          "access": {
+            "storefront": "PUBLIC_READ"
+          },
+          "metafieldsCount": 7
+        }
+      ]
+    },
+    "metaobjectDefinitionByType": {
+      "name": "Size chart",
+      "type": "size_chart",
+      "access": {
+        "storefront": "PUBLIC_READ"
+      },
+      "capabilities": {
+        "publishable": {
+          "enabled": true
+        }
+      },
+      "fieldDefinitions": [
+        {
+          "name": "Title",
+          "key": "title",
+          "required": true,
+          "type": {
+            "name": "single_line_text_field"
+          }
+        },
+        {
+          "name": "Column headings",
+          "key": "columns",
+          "required": true,
+          "type": {
+            "name": "list.single_line_text_field"
+          }
+        },
+        {
+          "name": "Rows",
+          "key": "rows",
+          "required": true,
+          "type": {
+            "name": "list.single_line_text_field"
+          }
+        },
+        {
+          "name": "Note",
+          "key": "note",
+          "required": false,
+          "type": {
+            "name": "multi_line_text_field"
+          }
+        }
+      ],
+      "metaobjects": {
+        "nodes": [
+          {
+            "handle": "jackets",
+            "displayName": "Jackets",
+            "capabilities": {
+              "publishable": {
+                "status": "ACTIVE"
+              }
+            },
+            "fields": [
+              {
+                "key": "title",
+                "value": "Jackets"
+              },
+              {
+                "key": "columns",
+                "value": "[\"Size\",\"Chest (cm)\",\"Waist (cm)\",\"Sleeve (cm)\"]"
+              },
+              {
+                "key": "rows",
+                "value": "[\"S | 88–94 | 74–80 | 84\",\"M | 96–102 | 82–88 | 86\",\"L | 104–110 | 90–96 | 89\"]"
+              },
+              {
+                "key": "note",
+                "value": "Measure over a light base layer."
+              }
+            ]
+          },
+          {
+            "handle": "packs",
+            "displayName": "Packs",
+            "capabilities": {
+              "publishable": {
+                "status": "ACTIVE"
+              }
+            },
+            "fields": [
+              {
+                "key": "title",
+                "value": "Packs"
+              },
+              {
+                "key": "columns",
+                "value": "[\"Volume\",\"Torso length (cm)\",\"Hip belt (cm)\"]"
+              },
+              {
+                "key": "rows",
+                "value": "[\"45 L | 43–51 | 71–127\",\"55 L | 46–53 | 76–132\"]"
+              },
+              {
+                "key": "note",
+                "value": "Measure your torso from the base of your neck to the top of your hips."
+              }
+            ]
+          },
+          {
+            "handle": "boots",
+            "displayName": "Boots",
+            "capabilities": {
+              "publishable": {
+                "status": "ACTIVE"
+              }
+            },
+            "fields": [
+              {
+                "key": "title",
+                "value": "Boots"
+              },
+              {
+                "key": "columns",
+                "value": "[\"UK\",\"EU\",\"US\",\"Foot length (cm)\"]"
+              },
+              {
+                "key": "rows",
+                "value": "[\"7 | 41 | 8 | 25.4\",\"8 | 42 | 9 | 26.2\",\"9 | 43 | 10 | 27.1\",\"10 | 44.5 | 11 | 27.9\"]"
+              },
+              {
+                "key": "note",
+                "value": "Between two sizes? Take the larger one: you'll wear hiking socks."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 38,
+      "actualQueryCost": 21,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19979,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

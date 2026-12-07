@@ -1,0 +1,75 @@
+{
+  "data": {
+    "metaobjectByHandle": {
+      "id": "gid://shopify/Metaobject/<size-chart-boots>",
+      "handle": "boots",
+      "displayName": "Boots",
+      "capabilities": {
+        "publishable": {
+          "status": "ACTIVE"
+        }
+      },
+      "fields": [
+        {
+          "key": "title",
+          "value": "Boots"
+        },
+        {
+          "key": "columns",
+          "value": "[\"UK\",\"EU\",\"US\",\"Foot length (cm)\"]"
+        },
+        {
+          "key": "rows",
+          "value": "[\"7 | 41 | 8 | 25.4\",\"8 | 42 | 9 | 26.2\",\"9 | 43 | 10 | 27.1\",\"10 | 44.5 | 11 | 27.9\"]"
+        },
+        {
+          "key": "note",
+          "value": "Between two sizes? Take the larger one: you'll wear hiking socks."
+        }
+      ],
+      "referencedBy": {
+        "nodes": [
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "referencer": {
+              "handle": "amatola-hiking-boot"
+            }
+          },
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "referencer": {
+              "handle": "trail-runner"
+            }
+          },
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "referencer": {
+              "handle": "otter-approach-shoe"
+            }
+          },
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "referencer": {
+              "handle": "camp-slide"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 17,
+      "actualQueryCost": 7,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19993,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "metaobject": {
+    "type": "size_chart",
+    "handle": "packs",
+    "capabilities": {
+      "publishable": {
+        "status": "ACTIVE"
+      }
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value": "Packs"
+      },
+      {
+        "key": "columns",
+        "value": "[\"Volume\", \"Torso length (cm)\", \"Hip belt (cm)\"]"
+      },
+      {
+        "key": "rows",
+        "value": "[\"45 L | 43–51 | 71–127\", \"55 L | 46–53 | 76–132\"]"
+      },
+      {
+        "key": "note",
+        "value": "Measure your torso from the base of your neck to the top of your hips."
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [
+        {
+          "namespace": "custom",
+          "key": "size_chart",
+          "type": "metaobject_reference",
+          "value": "gid://shopify/Metaobject/<size-chart-boots>",
+          "owner": {
+            "handle": "amatola-hiking-boot"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "size_chart",
+          "type": "metaobject_reference",
+          "value": "gid://shopify/Metaobject/<size-chart-boots>",
+          "owner": {
+            "handle": "trail-runner"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "size_chart",
+          "type": "metaobject_reference",
+          "value": "gid://shopify/Metaobject/<size-chart-boots>",
+          "owner": {
+            "handle": "otter-approach-shoe"
+          }
+        },
+        {
+          "namespace": "custom",
+          "key": "size_chart",
+          "type": "metaobject_reference",
+          "value": "gid://shopify/Metaobject/<size-chart-boots>",
+          "owner": {
+            "handle": "camp-slide"
+          }
+        }
+      ],
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 27,
+      "actualQueryCost": 27,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19973,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "errors": [
+    {
+      "message": "Field 'productKind' doesn't exist on type 'Product'",
+      "locations": [
+        {
+          "line": 1,
+          "column": 40
+        }
+      ],
+      "path": [
+        "query A",
+        "products",
+        "nodes",
+        "productKind"
+      ],
+      "extensions": {
+        "code": "undefinedField",
+        "typeName": "Product",
+        "fieldName": "productKind"
+      }
+    }
+  ]
+}

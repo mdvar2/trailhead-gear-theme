@@ -1,18 +1,19 @@
 # Trailhead Gear: Admin API operations, version 2026-10.
 #
-# Run in the Shopify GraphiQL App on the dev store (scopes: products and
-# metaobjects, read and write). Every value comes from a variables file in
+# Run one at a time, in the Shopify GraphiQL App or with
+# `shopify store execute` (README, Running the Admin API operations). The
+# costs and errors below are from `shopify store execute`. Every value comes from a variables file in
 # graphql/variables/. Those committed files hold placeholders such as
 # <trek-pack-45-l>, never real ids: tools/gql.py fills them into
 # graphql/local/ (git-ignored), and that filled copy is what gets pasted
-# into GraphiQL. README, Custom data decisions, questions 5 to 8.
+# into GraphiQL or passed to the CLI. README, Custom data decisions, questions 5 to 8.
 #
 # Cost: "requested" is extensions.cost.requestedQueryCost, worked out before
 # the operation runs from the most it could return. "actual" is
 # actualQueryCost, what it really touched. README, question 5.
 #
 # Every write names its namespace ("custom"). Leave it out and the metafield
-# lands in the GraphiQL app's own namespace, where the theme never looks.
+# lands in the calling app's own namespace, where the theme never looks.
 
 
 # ProductsWithoutWeight
@@ -23,9 +24,11 @@
 #   "after" set to the endCursor of that page, until hasNextPage is false.
 #   30 products = two pages (20 + 10).
 # Variables: variables/products-page-1.json; page 2 adds "after".
-# Cost: requested TO FILL, actual TO FILL (page 1); requested TO FILL,
-#   actual TO FILL (page 2).
-# Error seen: TO FILL
+# Cost: requested 12, actual 12 (page 1, 20 products); requested 12, actual 7
+#   (page 2, 10 products).
+# Error seen: "first": 251: top-level errors, "first cannot exceed 250".
+#   And productKind, a misspelt field: "Field 'productKind' doesn't exist on
+#   type 'Product'".
 query ProductsWithoutWeight($first: Int!, $after: String) {
   products(first: $first, after: $after, sortKey: TITLE) {
     nodes {
@@ -46,16 +49,20 @@ query ProductsWithoutWeight($first: Int!, $after: String) {
 
 # SetProductMetafields
 # What: sets up to 25 metafields in one call, all or nothing. Used for:
+#   - the first six products' specs: variables/first-six-products.json
 #   - the waterproof rating on three products: variables/waterproof-ratings.json
 #   - the Boots size chart linked to four products: variables/link-boots-chart.json
 #   - the warehouse weights, two calls of 15: variables/weights-1.json and
-#     variables/weights-2.json (the typo is in weights-2)
+#     variables/weights-2.json (-60 g, refused, is in its git history)
 #   - the Trek Pack 45 L's weight changed once: variables/trek-pack-weight-change.json
 # type is left out: every key has a definition, which decides the type. A
 # refusal still answers HTTP 200: check userErrors is empty and metafields
 # has one entry per input, then read back with ProductMetafields.
-# Cost: requested TO FILL, actual TO FILL
-# Error seen: TO FILL
+# Cost: requested = actual: 15 (one product), 23 (three ratings), 27 (four
+#   links), 71 (fifteen weights).
+# Error seen: the Trail Map's -60 g in weights-2: userErrors
+#   INVALID_VALUE at ["metafields", "14", "value"], "Value must be a
+#   non-negative number." None of the 15 saved.
 mutation SetProductMetafields($metafields: [MetafieldsSetInput!]!) {
   metafieldsSet(metafields: $metafields) {
     metafields {
@@ -80,11 +87,13 @@ mutation SetProductMetafields($metafields: [MetafieldsSetInput!]!) {
 
 
 # CreateSizeChart
-# What: creates one Size chart entry (Boots), active, with a fixed handle so
+# What: creates one Size chart entry, active, with a fixed handle so
 #   it can be found again by handle.
-# Variables: variables/size-chart-boots.json
-# Cost: requested TO FILL, actual TO FILL
-# Error seen: TO FILL
+# Variables: variables/size-chart-boots.json (also size-chart-jackets.json and
+#   size-chart-packs.json)
+# Cost: requested 12, actual 12 (10 when refused)
+# Error seen: no rows: userErrors OBJECT_FIELD_REQUIRED, "Rows can't
+#   be blank".
 mutation CreateSizeChart($metaobject: MetaobjectCreateInput!) {
   metaobjectCreate(metaobject: $metaobject) {
     metaobject {
@@ -117,8 +126,9 @@ mutation CreateSizeChart($metaobject: MetaobjectCreateInput!) {
 #   products whose metafields point to it. Proves CreateSizeChart and the
 #   links landed.
 # Variables: variables/size-chart-by-handle.json
-# Cost: requested TO FILL, actual TO FILL
-# Error seen: TO FILL
+# Cost: requested 17, actual 7
+# Error seen: a handle with only its type: top-level errors, "Expected
+#   `String!` value to not be `null`".
 query SizeChart($handle: MetaobjectHandleInput!) {
   metaobjectByHandle(handle: $handle) {
     id
@@ -154,8 +164,9 @@ query SizeChart($handle: MetaobjectHandleInput!) {
 #   left out it lists every namespace, which is how the write with no
 #   namespace was found (README, Checks I've seen fail, Assignment 13.3).
 # Variables: variables/product-metafields.json
-# Cost: requested TO FILL, actual TO FILL
-# Error seen: TO FILL
+# Cost: requested 9, actual 4 (four metafields) or 5 (five)
+# Error seen: a handle where the id goes: top-level errors, "Invalid
+#   global id 'trek-pack-45-l'".
 query ProductMetafields($id: ID!, $namespace: String) {
   product(id: $id) {
     handle
@@ -174,11 +185,12 @@ query ProductMetafields($id: ID!, $namespace: String) {
 
 # DeleteMetafields
 # What: deletes metafields by owner, namespace and key. Used once, to remove
-#   the metafield the no-namespace write put in the GraphiQL app's namespace.
+#   the metafield the no-namespace write put in the calling app's namespace.
 # Variables: variables/delete-stray-metafield.json (its namespace is the one
 #   ProductMetafields showed)
-# Cost: requested TO FILL, actual TO FILL
-# Error seen: TO FILL
+# Cost: requested 10, actual 10
+# Error seen: a wrong ownerId: top-level errors, "Invalid global id
+#   'trek'".
 mutation DeleteMetafields($metafields: [MetafieldIdentifierInput!]!) {
   metafieldsDelete(metafields: $metafields) {
     deletedMetafields {
@@ -189,6 +201,32 @@ mutation DeleteMetafields($metafields: [MetafieldIdentifierInput!]!) {
     userErrors {
       field
       message
+    }
+  }
+}
+
+
+# UpdateSizeChart
+# What: changes fields of one Size chart entry. Every product that points to
+#   the entry shows the change; no product is written to.
+# Variables: variables/jackets-edit.json
+# Cost: requested 11, actual 11 (10 when refused)
+# Error seen: a misspelt field key: userErrors UNDEFINED_OBJECT_FIELD,
+#   "Field definition "row" does not exist".
+mutation UpdateSizeChart($id: ID!, $metaobject: MetaobjectUpdateInput!) {
+  metaobjectUpdate(id: $id, metaobject: $metaobject) {
+    metaobject {
+      handle
+      fields {
+        key
+        value
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+      elementIndex
     }
   }
 }

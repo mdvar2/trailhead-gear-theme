@@ -1,0 +1,20 @@
+{
+  "definition": {
+    "name": "Materials",
+    "namespace": "custom",
+    "key": "materials",
+    "type": "list.single_line_text_field",
+    "ownerType": "PRODUCT",
+    "description": "One material per item.",
+    "pin": true,
+    "access": {
+      "storefront": "PUBLIC_READ"
+    },
+    "validations": [
+      {
+        "name": "max",
+        "value": "60"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "data": {
+    "metaobjectCreate": {
+      "metaobject": {
+        "id": "gid://shopify/Metaobject/<size-chart-boots>",
+        "handle": "boots",
+        "type": "size_chart",
+        "displayName": "Boots",
+        "capabilities": {
+          "publishable": {
+            "status": "ACTIVE"
+          }
+        },
+        "fields": [
+          {
+            "key": "title",
+            "value": "Boots"
+          },
+          {
+            "key": "columns",
+            "value": "[\"UK\",\"EU\",\"US\",\"Foot length (cm)\"]"
+          },
+          {
+            "key": "rows",
+            "value": "[\"7 | 41 | 8 | 25.4\",\"8 | 42 | 9 | 26.2\",\"9 | 43 | 10 | 27.1\",\"10 | 44.5 | 11 | 27.9\"]"
+          },
+          {
+            "key": "note",
+            "value": "Between two sizes? Take the larger one: you'll wear hiking socks."
+          }
+        ]
+      },
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 12,
+      "actualQueryCost": 12,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19988,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

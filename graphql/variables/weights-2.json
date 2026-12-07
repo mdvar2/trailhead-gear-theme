@@ -88,7 +88,7 @@
       "ownerId": "gid://shopify/Product/<trail-map-drakensberg-north>",
       "namespace": "custom",
       "key": "weight",
-      "value": "{\"value\": -60, \"unit\": \"grams\"}"
+      "value": "{\"value\": 60, \"unit\": \"grams\"}"
     }
   ]
 }

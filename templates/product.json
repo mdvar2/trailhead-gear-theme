@@ -12,9 +12,56 @@
     "main": {
       "type": "product",
       "settings": {}
+    },
+    "at_a_glance": {
+      "type": "trail-ready",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "",
+            "size": "medium",
+            "alignment": "left"
+          }
+        },
+        "stats": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "padding": 0,
+            "gap": 32
+          },
+          "blocks": {
+            "weight": {
+              "type": "stat",
+              "settings": {
+                "value": "{{ product.metafields.custom.weight.value }}",
+                "unit": "",
+                "label": "Weight"
+              }
+            }
+          },
+          "block_order": [
+            "weight"
+          ]
+        }
+      },
+      "block_order": [
+        "stats"
+      ],
+      "settings": {
+        "color_scheme": "trail-light",
+        "layout": "stacked",
+        "content_width": "full",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "gap": 16
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "at_a_glance"
   ]
 }

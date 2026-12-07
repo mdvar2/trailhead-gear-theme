@@ -1,0 +1,30 @@
+{
+  "data": {
+    "metafieldsSet": {
+      "metafields": [],
+      "userErrors": [
+        {
+          "field": [
+            "metafields",
+            "14",
+            "value"
+          ],
+          "message": "Value must be a non-negative number.",
+          "code": "INVALID_VALUE",
+          "elementIndex": null
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 71,
+      "actualQueryCost": 71,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19929,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

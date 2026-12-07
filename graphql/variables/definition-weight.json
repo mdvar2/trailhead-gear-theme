@@ -1,0 +1,24 @@
+{
+  "definition": {
+    "name": "Weight",
+    "namespace": "custom",
+    "key": "weight",
+    "type": "weight",
+    "ownerType": "PRODUCT",
+    "description": "What the product itself weighs, for shoppers. Not the shipping weight.",
+    "pin": true,
+    "access": {
+      "storefront": "PUBLIC_READ"
+    },
+    "validations": [
+      {
+        "name": "min",
+        "value": "{\"value\": 1, \"unit\": \"g\"}"
+      },
+      {
+        "name": "max",
+        "value": "{\"value\": 50, \"unit\": \"kg\"}"
+      }
+    ]
+  }
+}

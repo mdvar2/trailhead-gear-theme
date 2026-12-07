@@ -1,13 +1,13 @@
 """Keeps real Shopify ids out of the repo while the GraphiQL runs use them.
 
 The committed variables in graphql/variables/ hold placeholders, such as
-"gid://shopify/Product/<trek-pack-45-l>" or "<graphiql-app-namespace>". Real
+"gid://shopify/Product/<trek-pack-45-l>" or "<calling-app-namespace>". Real
 ids live only in graphql/local/, which git ignores.
 
   python tools/gql.py ids RESPONSE.json [...]
       Reads GraphiQL responses saved as JSON and records every product's id by
       its handle, and every size chart entry's id as size-chart-<handle>, in
-      graphql/local/ids.json. Any other placeholder (the GraphiQL app's
+      graphql/local/ids.json. Any other placeholder (the calling app's
       namespace) can be added to that file by hand.
 
   python tools/gql.py fill
@@ -109,6 +109,7 @@ def redact(src, dst):
         return f"gid://shopify/{match.group(1)}/<{key or 'redacted'}>"
 
     text = GID.sub(hide, text)
+    text = re.sub(r"app--\d+", "<calling-app-namespace>", text)
     data = json.loads(text)
     for node in walk(data):
         for field in ("endCursor", "startCursor", "cursor"):

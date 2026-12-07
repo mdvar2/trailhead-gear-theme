@@ -1,0 +1,165 @@
+{
+  "data": {
+    "products": {
+      "nodes": [
+        {
+          "id": "gid://shopify/Product/<amatola-hiking-boot>",
+          "handle": "amatola-hiking-boot",
+          "title": "Amatola Hiking Boot",
+          "weight": {
+            "value": "{\"value\":1.3,\"unit\":\"KILOGRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<basecamp-dome-tent>",
+          "handle": "basecamp-dome-tent",
+          "title": "Basecamp Dome Tent",
+          "weight": {
+            "value": "{\"value\":3.2,\"unit\":\"KILOGRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<bivvy-shelter>",
+          "handle": "bivvy-shelter",
+          "title": "Bivvy Shelter",
+          "weight": {
+            "value": "{\"value\":600.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<camp-slide>",
+          "handle": "camp-slide",
+          "title": "Camp Slide",
+          "weight": {
+            "value": "{\"value\":300.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<camp-stove>",
+          "handle": "camp-stove",
+          "title": "Camp Stove",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<coastal-softshell>",
+          "handle": "coastal-softshell",
+          "title": "Coastal Softshell",
+          "weight": {
+            "value": "{\"value\":450.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<daypack-25-l>",
+          "handle": "daypack-25-l",
+          "title": "Daypack 25 L",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<drakensberg-insulated-vest>",
+          "handle": "drakensberg-insulated-vest",
+          "title": "Drakensberg Insulated Vest",
+          "weight": {
+            "value": "{\"value\":260.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<dry-bag-set>",
+          "handle": "dry-bag-set",
+          "title": "Dry Bag Set",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<expedition-pack-65-l>",
+          "handle": "expedition-pack-65-l",
+          "title": "Expedition Pack 65 L",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<family-cabin-tent>",
+          "handle": "family-cabin-tent",
+          "title": "Family Cabin Tent",
+          "weight": {
+            "value": "{\"value\":9.5,\"unit\":\"KILOGRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<first-aid-kit>",
+          "handle": "first-aid-kit",
+          "title": "First Aid Kit",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<fynbos-fleece>",
+          "handle": "fynbos-fleece",
+          "title": "Fynbos Fleece",
+          "weight": {
+            "value": "{\"value\":350.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<gaiters>",
+          "handle": "gaiters",
+          "title": "Gaiters",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<hydration-pack-10-l>",
+          "handle": "hydration-pack-10-l",
+          "title": "Hydration Pack 10 L",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<karoo-windbreaker>",
+          "handle": "karoo-windbreaker",
+          "title": "Karoo Windbreaker",
+          "weight": {
+            "value": "{\"value\":180.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<otter-approach-shoe>",
+          "handle": "otter-approach-shoe",
+          "title": "Otter Approach Shoe",
+          "weight": {
+            "value": "{\"value\":800.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<ridgeline-rain-jacket>",
+          "handle": "ridgeline-rain-jacket",
+          "title": "Ridgeline Rain Jacket",
+          "weight": {
+            "value": "{\"value\":420.0,\"unit\":\"GRAMS\"}"
+          }
+        },
+        {
+          "id": "gid://shopify/Product/<sleeping-bag-5-c>",
+          "handle": "sleeping-bag-5-c",
+          "title": "Sleeping Bag -5 C",
+          "weight": null
+        },
+        {
+          "id": "gid://shopify/Product/<sleeping-mat>",
+          "handle": "sleeping-mat",
+          "title": "Sleeping Mat",
+          "weight": null
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "<cursor>"
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 12,
+      "actualQueryCost": 12,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19988,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

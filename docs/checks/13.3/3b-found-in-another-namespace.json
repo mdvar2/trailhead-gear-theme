@@ -1,0 +1,57 @@
+{
+  "data": {
+    "product": {
+      "handle": "trek-pack-45-l",
+      "metafields": {
+        "nodes": [
+          {
+            "namespace": "custom",
+            "key": "weight",
+            "type": "weight",
+            "value": "{\"value\":1.6,\"unit\":\"KILOGRAMS\"}",
+            "updatedAt": "2026-12-07T20:13:17Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "waterproof_rating",
+            "type": "single_line_text_field",
+            "value": "Water-resistant",
+            "updatedAt": "2026-12-07T20:13:17Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "materials",
+            "type": "list.single_line_text_field",
+            "value": "[\"210D ripstop nylon\",\"Aluminium frame\",\"Recycled mesh back panel\"]",
+            "updatedAt": "2026-12-07T20:13:17Z"
+          },
+          {
+            "namespace": "custom",
+            "key": "size_chart",
+            "type": "metaobject_reference",
+            "value": "gid://shopify/Metaobject/<size-chart-packs>",
+            "updatedAt": "2026-12-07T20:13:17Z"
+          },
+          {
+            "namespace": "<calling-app-namespace>",
+            "key": "weight",
+            "type": "weight",
+            "value": "{\"value\":1.2,\"unit\":\"KILOGRAMS\"}",
+            "updatedAt": "2026-12-07T20:17:12Z"
+          }
+        ]
+      }
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 9,
+      "actualQueryCost": 5,
+      "throttleStatus": {
+        "maximumAvailable": 20000,
+        "currentlyAvailable": 19995,
+        "restoreRate": 1000
+      }
+    }
+  }
+}

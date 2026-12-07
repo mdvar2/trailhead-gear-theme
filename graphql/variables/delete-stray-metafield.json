@@ -2,7 +2,7 @@
   "metafields": [
     {
       "ownerId": "gid://shopify/Product/<trek-pack-45-l>",
-      "namespace": "<graphiql-app-namespace>",
+      "namespace": "<calling-app-namespace>",
       "key": "weight"
     }
   ]
